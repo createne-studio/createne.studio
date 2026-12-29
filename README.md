@@ -1,6 +1,6 @@
 # createne.studio
 
-The studio site. One page, plain HTML, CSS and JavaScript. No build step and nothing to install.
+The studio site and its first demo. Plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
 ## Run it
 
@@ -14,28 +14,23 @@ Opening `index.html` by double-clicking won't work, because browsers block JavaS
 
 | File | What it does |
 |---|---|
-| `index.html` | All the words, the project panels and the logo |
-| `site.css` | The look. Each project has its own block under "projects" |
-| `js/press.js` | The big C: opens the lid, makes a thing, draws the pile |
+| `index.html` | All the words, and the logo |
+| `site.css` | The look |
+| `js/main.js` | Connects everything: the big C, its cables, the flavours, the side menu |
+| `js/live.js` | Tangkap playing itself, and the drawing of the bot's brain |
+| `js/tub.js` | The 3D tub. No 3D library, so it works on every phone |
+| `js/heap.js` | The lime band where things land |
 | `js/pile.js` | The physics. Knows nothing about the page |
 | `js/things.js` | What the big C can make |
-| `js/stamp.js` | Signs each project when you scroll to it |
-
-## Add a project
-
-1. Copy the `<article>` template from the comment in `index.html` and give it a new class.
-2. Give that class its own background, text colour, typeface and column span in `site.css`.
-3. Add the typeface to the font links in the `<head>`.
-4. Keep the `signed` mark if it's real. Leave it out if it isn't yet.
-
-## Add a thing the C can make
-
-Add an entry to `js/things.js`: a drawing in a 100 x 100 box, and what the page says when it lands.
+| `js/run.js` | Runs each drawing only while it's on screen |
+| `tangkap/` | The game. Works on its own at `/tangkap/` |
+| `tangkap/train.mjs` | Teaches the bot from zero and writes `bot.js`. Run `node train.mjs` in that folder |
 
 ## House rules
 
 - createne is volt `#baf300`, black and white. Any other colour belongs to a project.
 - Never put volt text on white. It can't be read.
+- Only real, running things go in the windows. No stock pictures, and no made-up clients or numbers.
 - Brands that stand alone don't go on this site.
 
 ## Deploy

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangkap: beat the bot</title>
+<meta name="description" content="Catch the ketupat, dodge the firecrackers, and beat a bot that taught itself to play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="game" class="idle" aria-label="Tangkap, a catching game">
+    <canvas id="stage" tabindex="-1" aria-label="Move the tray left and right with your finger, mouse or arrow keys"></canvas>
+    <p class="side mine"><b id="you">0</b> you</p>
+    <p class="side theirs"><b id="bot">0</b> bot</p>
+    <p id="clock" role="timer">30</p>
+    <button id="mute" type="button" aria-pressed="true">sound on</button>
+
+    <div id="menu" class="panel">
+      <h1>tangkap!</h1>
+      <p>catch more than the bot in 30 seconds. you both get the same drops and the same top speed.</p>
+      <ul class="key">
+        <li><canvas data-thing="ketupat"></canvas>1 point</li>
+        <li><canvas data-thing="duit"></canvas>3 points</li>
+        <li><canvas data-thing="mercun"></canvas>lose 2</li>
+      </ul>
+      <fieldset><legend>who are you up against?</legend><div id="rivals"></div></fieldset>
+      <button id="go" class="big" type="button">play</button>
+      <p class="hint">finger, mouse or arrow keys.</p>
+    </div>
+
+    <div id="end" class="panel" hidden>
+      <h2 id="result" role="status"></h2>
+      <p id="score"></p>
+      <div id="voucher" hidden><b>RM5 off</b><span>sample only. in a real campaign, the brand's voucher goes here.</span></div>
+      <p id="nudge"></p>
+      <button id="again" class="big" type="button">play again</button>
+      <button id="change" class="plain" type="button">choose another bot</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <div>
+      <h2>nobody told the bot how to play.</h2>
+      <p>it sees where its tray is and the next three things about to land. that's all it gets.</p>
+      <p>at first it moved at random. after every batch of games, the best players were kept and slightly changed copies of them played the next batch. <span id="total"></span> practice rounds later, it plays like the champion.</p>
+    </div>
+    <figure>
+      <svg id="chart" viewBox="0 0 700 306" role="img" aria-label="Average score by rounds of practice. It climbs quickly from about 10 to about 38, then levels off."></svg>
+      <figcaption>average points per game, over 60 games it had never practised on. a perfect game averages 43.</figcaption>
+    </figure>
+  </section>
+</main>
+<footer>
+  <svg viewBox="0 0 440 290" aria-hidden="true"><path fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M362 186H259L206 219H141L156 186 66 229 23 281H261z"/><path fill="#baf300" stroke="#fff" stroke-width="12" stroke-linejoin="round" d="M406 42H207L77 126 28 216 155 162 205 111H348z"/></svg>
+  <p><a href="../index.html">made by createne</a></p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
