@@ -3,7 +3,7 @@ export const EMAIL = 'hello@createne.studio';
 export const GITHUB = 'https://github.com/createne-studio';
 
 export const nav = [
-  { href: '/#games', label: 'games' },
+  { href: '/arcade/', label: 'arcade' },
   { href: '/#three', label: '3d' },
   { href: '/#sites', label: 'campaign sites' },
 ];

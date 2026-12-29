@@ -1,0 +1,16 @@
+---
+// Three live windows, one per game.
+import { games } from '../data/games.js';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
+---
+<ul class="arcade">
+  {games.map((g) => (
+    <li style={`--bg:${g.bg};--ink:${g.ink};--font:${g.font};--size:${g.size}`}>
+      <a href={`/play/${g.id}/`}>
+        <div class="glass"><canvas data-live={g.id} aria-hidden="true"></canvas><span class="move">{g.gesture}</span></div>
+        <div class="plate"><H>{g.id}</H><p>{g.line}</p><span class="btn">play, {g.seconds} seconds</span></div>
+      </a>
+    </li>
+  ))}
+</ul>

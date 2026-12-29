@@ -1,8 +1,12 @@
 ---
 import '@fontsource/bagel-fat-one';
+import '@fontsource/shrikhand';
+import '@fontsource/bowlby-one';
 import '../styles/home.css';
+import '../styles/arcade.css';
 import Base from '../layouts/Base.astro';
 import BigC from '../components/BigC.astro';
+import Arcade from '../components/Arcade.astro';
 import { EMAIL } from '../data/site.js';
 ---
 <Base title="createne: we make brands playable" description="A one-person studio in Malaysia making games, 3D products and campaign sites that people actually play with. For brands and agencies in Malaysia and Singapore.">
@@ -23,17 +27,18 @@ import { EMAIL } from '../data/site.js';
     </div>
   </section>
 
+  <section class="games" id="play">
+    <div class="section intro"><h2>go on, play something.</h2><p class="lede">three games, one thumb, under a minute each.</p></div>
+    <Arcade />
+  </section>
+
   <section class="services section">
     <h2>three things i make for brands.</h2>
     <nav class="side" aria-label="Services"><a href="#games">games</a><a href="#three">3d</a><a href="#sites">campaign sites</a></nav>
     <div class="panels">
       <article class="panel" id="games">
         <h3><b>1</b>games</h3>
-        <p class="lead">people play your game to win something from you. in this one, they have to beat a bot that taught itself.</p>
-        <div class="window">
-          <canvas id="duel" role="img" aria-label="Two bots playing the same round of Tangkap. The one with more practice catches more."></canvas>
-          <span class="tag">1,200 rounds of practice</span><span class="tag right">35,600 rounds</span>
-        </div>
+        <p class="lead">people play your game to win something from you. here are three i made up. each takes one thumb and under a minute.</p>
       </article>
       <article class="panel" id="three">
         <h3><b>2</b>3d</h3>

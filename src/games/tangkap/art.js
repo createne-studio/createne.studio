@@ -1,6 +1,7 @@
 // Everything on screen, drawn by hand in the game's own units (the world is 100 wide).
 import { W, H, TRAY_Y } from './sim.js';
-const INK = '#3d0a26';
+import { badge } from '../kit.js';
+const INK = '#3d0a26', FONT = '"Bagel Fat One", sans-serif';
 export const SIDES = {
   you: ['#ff8fb8', '#ffb3d0'], // kuih lapis pink
   bot: ['#8fa8ff', '#b3c4ff'], // bunga telang blue
@@ -63,23 +64,32 @@ function robot(c, hurt) {
   if (hurt) { c.fillRect(-3.6, 11.6, 2.2, 0.8); c.fillRect(1.4, 11.6, 2.2, 0.8); } else { c.fillRect(-3.4, 10.4, 1.6, 2.8); c.fillRect(1.8, 10.4, 1.6, 2.8); }
   path(c, [[-5.4, 7.6], [-4.8, 3.6], [4.8, 3.6], [5.4, 7.6]]); c.fillStyle = '#17171c'; c.fill(); line(c, 0.7); // songkok
 }
-function tray(c) {
+function tray(c, look) {
   path(c, [[-10.6, -0.6], [10.6, -0.6], [7.8, 3.2], [-7.8, 3.2]]); c.fillStyle = '#fff'; c.fill(); c.lineJoin = 'round'; line(c, 0.9);
-  c.beginPath(); c.moveTo(-10.6, -0.6); c.lineTo(10.6, -0.6); line(c, 1.5, '#1f43d6');
+  c.beginPath(); c.moveTo(-10.6, -0.6); c.lineTo(10.6, -0.6); line(c, 1.5, look ? look.dark : '#1f43d6');
+  if (look) { badge(c, look, 0, 1.55, 13, 2.7, FONT, look.dark); return; }
   dot(c, -2.4, 1.5, 0.8, '#e23b55'); dot(c, 0, 1.3, 1, '#e23b55'); dot(c, 2.4, 1.5, 0.8, '#e23b55'); dot(c, 0, 1.3, 0.35, '#ffd84a');
 }
 
+// The brand's banner, hung behind the drops.
+function sign(c, look) {
+  c.beginPath(); c.moveTo(24, 34); c.lineTo(28, 42); c.moveTo(76, 34); c.lineTo(72, 42); line(c, 0.8);
+  c.beginPath(); c.roundRect(14, 42, 72, 28, 4); c.fillStyle = look.main; c.fill(); line(c, 1.1);
+  badge(c, look, 50, 56, 60, 19, FONT, look.on);
+}
+
 // box is the part of the canvas this side owns, in pixels.
-export function scene(c, box, who, world, t, pops) {
+export function scene(c, box, who, world, t, pops, look) {
   c.save();
   c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
-  const s = box.s, [a, b] = SIDES[who], band = 13 * s;
+  const s = box.s, [a, b] = look ? (who === 'you' ? [look.a, look.b] : ['#d3d5dc', '#e6e7ec']) : SIDES[who], band = 13 * s;
   for (let i = 0, y = box.y + box.h; y > box.y; y -= band, i++) { c.fillStyle = i % 2 ? a : b; c.fillRect(box.x, y - band, box.w, band + 1); }
   c.translate(box.x + (box.w - W * s) / 2, box.y + box.h - H * s);
   c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
-  c.save(); c.translate(world.x, TRAY_Y); (who === 'you' ? cat : robot)(c, world.stun > 0); tray(c); c.restore();
+  if (look && who === 'you') { box.sign !== false && sign(c, look); }
+  c.save(); c.translate(world.x, TRAY_Y); (who === 'you' ? cat : robot)(c, world.stun > 0); tray(c, look); c.restore();
   for (const i of world.items) { c.save(); c.translate(i.x, i.y); if (i.kind !== 'mercun') c.rotate(Math.sin(i.y / 9 + i.x) * 0.16); things[i.kind](c, t); c.restore(); }
-  c.textAlign = 'center'; c.font = '7px "Bagel Fat One", sans-serif';
+  c.textAlign = 'center'; c.font = `7px ${FONT}`; c.textBaseline = 'alphabetic';
   for (const p of pops) { c.globalAlpha = Math.max(0, 1 - p.age / 0.8); c.fillStyle = INK; c.fillText(p.text, p.x, TRAY_Y - 6 - p.age * 16); }
   c.restore();
 }

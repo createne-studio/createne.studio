@@ -1,0 +1,47 @@
+---
+// The screen around a game: start, score, result. scripts/play.js brings it to life.
+import { bots } from '../games/tangkap/bot.js';
+import { games } from '../data/games.js';
+interface Props { game: any; home?: boolean }
+const { game: g, home = false } = Astro.props;
+const next = games[(games.findIndex((x) => x.id === g.id) + 1) % games.length];
+const H = home ? 'h1' : 'h2';
+---
+<section class="cabinet" data-game={g.id} data-state="idle" data-dare={home ? '' : undefined} aria-label={`${g.name}, a game`}
+  style={`--bg:${g.bg};--ink:${g.ink};--paper:${g.paper};--key:${g.key};--font:${g.font};--size:${g.size}`}>
+  <canvas class="stage" tabindex="-1" aria-label={g.how}></canvas>
+  <p class="you"><b>0</b><span>{g.id === 'tarik' ? 'metres' : g.id === 'tangkap' ? 'you' : 'points'}</span></p>
+  {g.id === 'tangkap' && <p class="them"><b>0</b><span>bot</span></p>}
+  <p class="clock" role="timer"></p><p class="note"></p>
+  <button class="mute" type="button" aria-pressed="true">sound on</button>
+  {home && <a class="out" href="/arcade/" aria-label="Back to the arcade">all games</a>}
+
+  <div class="card start">
+    <p class="dare" hidden></p>
+    <H class="title">{g.id}</H>
+    <svg class={`thumb ${g.gesture}`} viewBox="0 0 160 84" aria-hidden="true">
+      <g class="trail">{g.gesture === 'drag' ? <path d="M34 66h92M44 58l-10 8 10 8M116 58l10 8-10 8"/> : g.gesture === 'flick' ? <path d="M80 60V10M70 20 80 8l10 12"/> : <><circle cx="80" cy="46" r="17"/><circle cx="80" cy="46" r="29"/></>}</g>
+      <g class="hand"><path d="M72 104V52a8 8 0 0 1 16 0v18l16 5a9 9 0 0 1 6 10l-3 19z"/></g>
+    </svg>
+    <p>{g.how}</p>
+    {g.id === 'tangkap' && (
+      <fieldset class="rivals"><legend>who are you up against?</legend>
+        {bots.map((b, i) => <label><input type="radio" name="rival" value={i} checked={i === 1} /><b>{b.name}</b><span>{b.rounds ? `${b.rounds.toLocaleString('en')} rounds of practice` : 'has never played'}</span></label>)}
+      </fieldset>
+    )}
+    <button class="go big" type="button">play</button>
+    <p class="small">{g.seconds} seconds. one thumb. {g.gesture === 'drag' ? 'mouse and arrow keys work too.' : g.gesture === 'hold' ? 'or hold space and use the arrow keys.' : 'or arrow keys and space.'}</p>
+  </div>
+
+  <div class="card finish" hidden>
+    <h2 class="title" role="status"></h2>
+    <p class="line"></p>
+    <div class="voucher" hidden><b>you win a voucher</b><span>pretend one. in a real campaign, the brand's code goes here.</span></div>
+    <p class="nudge"></p>
+    <button class="again big" type="button">play again</button>
+    {home ? <>
+      <button class="share plain" type="button">dare a friend</button>
+      <p class="more"><a href={`/play/${next.id}/`}>try {next.id}</a><slot name="more" /></p>
+    </> : <button class="back plain" type="button">done</button>}
+  </div>
+</section>
