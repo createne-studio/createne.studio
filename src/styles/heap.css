@@ -1,0 +1,5 @@
+/* the pile of things you can throw around */
+.things { position: absolute; inset: 0; }
+.thing { position: absolute; top: 0; left: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); cursor: grab; user-select: none; will-change: transform; }
+.thing:active { cursor: grabbing; }
+.thing svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }

@@ -23,6 +23,6 @@ const others = services.filter((o) => o.id !== s.id);
   <div>{s.questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
 </section>
 <section class="next">
-  <a class="now" href={cta.href}><span>got a job like this?</span><b>{cta.label}</b></a>
+  <a class="now" href={`${cta.href}?want=${s.id}`}><span>got a job like this?</span><b>{cta.label}</b></a>
   {others.map((o) => <a href={o.href}><span>or have a look at</span><b>{o.name}</b></a>)}
 </section>

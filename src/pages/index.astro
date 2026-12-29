@@ -3,6 +3,7 @@ import '@fontsource/bagel-fat-one/latin.css';
 import '@fontsource/shrikhand/latin.css';
 import '@fontsource/bowlby-one/latin.css';
 import '../styles/home.css';
+import '../styles/heap.css';
 import '../styles/arcade.css';
 import '../styles/brand.css';
 import Base from '../layouts/Base.astro';
@@ -72,8 +73,8 @@ import { EMAIL } from '../data/site.js';
     <div class="words">
       <h2>got something to launch?</h2>
       <div>
-        <p class="lede">tell me what it is, who it's for and when you need it. everything the big c makes lands down here, so throw something while you think.</p>
-        <p class="btns"><a class="btn" href={`mailto:${EMAIL}`}>{EMAIL}</a><button class="btn quiet" id="another" type="button">make another</button></p>
+        <p class="lede">tap a few answers and the message writes itself. everything the big c makes lands down here, so throw something while you think.</p>
+        <p class="btns"><a class="btn" href="/contact/">start a brief</a><a class="btn quiet" href={`mailto:${EMAIL}`}>{EMAIL}</a><button class="btn quiet" id="another" type="button">make another</button></p>
       </div>
     </div>
   </section>
