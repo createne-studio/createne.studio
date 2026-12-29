@@ -25,6 +25,9 @@ const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
   <meta name="theme-color" content={color} />
+  {/* Colours are the product here: a brand has to look like itself. These two ask forced dark modes (some Android browsers, Chrome's auto dark, the Dark Reader extension) to leave the page alone. */}
+  <meta name="color-scheme" content="only light" />
+  <meta name="darkreader-lock" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon-180.png" />
   {hidden ? <meta name="robots" content="noindex" /> : <>
