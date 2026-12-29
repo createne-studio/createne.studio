@@ -12,7 +12,7 @@ export const flavours = [
 
 function label({ name, color }) {
   const el = document.createElement('canvas'); el.width = 1680; el.height = 440;
-  const c = el.getContext('2d'), say = (t, x, y, size, weight = 700) => { c.font = `${weight} ${size}px Gabarito, sans-serif`; c.fillText(t, x, y); };
+  const c = el.getContext('2d'), say = (t, x, y, size, weight = 700) => { c.font = `${weight} ${size}px "Gabarito Variable", sans-serif`; c.fillText(t, x, y); };
   c.fillStyle = color; c.fillRect(0, 0, 1680, 440);
   c.fillStyle = '#000'; c.fillRect(0, 388, 1680, 52);
   c.textAlign = 'center';
@@ -61,6 +61,6 @@ export function tub(canvas) {
     canvas.addEventListener('pointermove', move); canvas.addEventListener('lostpointercapture', drop);
   });
   canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (d) { e.preventDefault(); angle += d; paint(); } });
-  document.fonts?.load('800 100px Gabarito').then(() => { wraps = flavours.map(label); paint(); });
+  document.fonts?.load('800 100px "Gabarito Variable"').then(() => { wraps = flavours.map(label); paint(); });
   return { get flavour() { return flavour; }, pick(i) { flavour = i % flavours.length; paint(); } };
 }
