@@ -1,6 +1,6 @@
 /* White workshop, black cables, volt for anything the big C touches. */
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* forced dark modes repaint colours, and colours are the product here */
   --volt: #baf300; --lid: var(--volt); --rule: #d4d4d4; --soft: #f1f1f1; --quiet: #5f5f5f;
   --edge: clamp(18px, 3vw, 44px);
   --gap: clamp(64px, 9vw, 128px);

@@ -10,7 +10,9 @@ npm test           # the rules of the games, the brief builder and the packages
 npm run check      # after a build: titles, links, share pictures, sitemap
 ```
 
-**Cloudflare Pages:** build command `npm run build`, output folder `dist`, Node 22.
+**Cloudflare Pages:** build command `npm run build`, output folder `dist`, Node 22. Security headers are in `public/_headers`.
+
+**Vercel:** needs no settings. Security headers are in `vercel.json`. Keep the two the same.
 
 ## Where things are
 
