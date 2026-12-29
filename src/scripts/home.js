@@ -15,8 +15,8 @@ const large = tub($('#tub'));
 
 // The big C
 const board = $('.board'), hub = $('.hub'), wires = $('.wires'), windows = [...board.querySelectorAll('figure')];
-const made = $('#w-made .slot'), says = $('.says'), band = $('.band'), pile = heap(band, $('.things')), count = $('#count');
-let bag = [], total = 0;
+const made = $('#w-made .slot'), says = $('.says'), band = $('.band'), pile = heap(band, $('.things'));
+let bag = [];
 function next() {
   if (!bag.length) bag = things.map((t) => [Math.random(), t]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
   return bag.pop();
@@ -24,7 +24,6 @@ function next() {
 function make(where) {
   const thing = next();
   made.innerHTML = draw(thing); pile.add(thing, where);
-  count.textContent = `${++total} things so far`;
   return thing;
 }
 const jaw = (el) => !calm && el.querySelector('.jaw').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-19deg)', offset: 0.25 }, { transform: 'rotate(-17deg)', offset: 0.5 }, { transform: 'rotate(2deg)', offset: 0.8 }, { transform: 'rotate(0)' }], 440);
@@ -32,6 +31,7 @@ const jaw = (el) => !calm && el.querySelector('.jaw').animate([{ transform: 'rot
 hub.addEventListener('click', () => {
   jaw(hub);
   if (!calm) for (const p of wires.querySelectorAll('.pulse')) { const long = p.getTotalLength(); p.style.strokeDasharray = `46 ${long + 60}`; p.animate([{ strokeDashoffset: 46, opacity: 1 }, { strokeDashoffset: -long, opacity: 1 }], { duration: 480, easing: 'ease-in' }); }
+  board.classList.add('hit'); setTimeout(() => board.classList.remove('hit'), 420); // phones have no cables, so the windows flash
   setTimeout(() => {
     says.textContent = make().says;
     small.pick(small.flavour + 1); game.reset();
@@ -59,7 +59,7 @@ $('#flavours').innerHTML = flavours.map((f, i) => `<label><input type="radio" na
 $('#flavours').addEventListener('change', (e) => large.pick(+e.target.value));
 
 // Side menu follows the panel you're reading
-const links = [...document.querySelectorAll('.menu a')];
+const links = [...document.querySelectorAll('.side a')];
 const seen = new IntersectionObserver((all) => { for (const e of all) if (e.isIntersecting) links.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }, { rootMargin: '-45% 0px -45% 0px' });
 document.querySelectorAll('.panel').forEach((p) => seen.observe(p));
 

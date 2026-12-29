@@ -1,7 +1,7 @@
 // Tangkap playing itself, and a look inside the bot's brain while it does.
-import { W, H, LENGTH, IN, MID, SIZE, POINTS, drops, start, step, see, think } from '../tangkap/sim.js';
-import { bots } from '../tangkap/bot.js';
-import { scene } from '../tangkap/art.js';
+import { W, H, LENGTH, IN, MID, SIZE, POINTS, drops, start, step, see, think } from '../games/tangkap/sim.js';
+import { bots } from '../games/tangkap/bot.js';
+import { scene } from '../games/tangkap/art.js';
 import { fit, run, calm } from './run.js';
 
 const deal = () => start(drops((Math.random() * 1e9) | 0));
