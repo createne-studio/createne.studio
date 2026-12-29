@@ -10,7 +10,7 @@ const lamps = async () => { await page.mouse.move(640, 440); await page.mouse.do
 const pages = [
   ['home', 'we make brands playable.', '#baf300', ...arcade('tangkap')], ['arcade', 'three games. one thumb.', '#fff', ...arcade('chope')],
   ['play-tangkap', 'can you catch more than a bot?', '#ffb3d0', ...arcade('tangkap')], ['play-tarik', 'how high can you pull a teh tarik?', '#ffc21a', ...arcade('tarik')], ['play-chope', 'chope it before the aunties do.', '#aee4cd', ...arcade('chope')],
-  ['your-brand', 'your brand, playable in ten seconds.', '#fff', '/your-brand/' + brand('nenek gym', 'e5267d'), '#booth'],
+  ['your-brand', 'your brand, playable in ten seconds.', '#fff', '/your-brand/' + brand('nenek gym', 'd6186f'), '#booth'],
   ['tub', 'the tub.', '#baf300', '/tub/', '.stage', () => wait(2500)],
   ['services-branded-games', 'a game with your name on it.', '#fff', '/services/branded-games/' + brand('kucing cola', 'ff6a00'), '#mid'],
   ['services-3d-product-viewers', 'let them pick it up.', '#fff', '/services/3d-product-viewers/' + brand('kucing cola', 'ff6a00'), '#shelf'],
@@ -33,11 +33,15 @@ const pages = [
 ];
 for (const [slug, title, ground, path, pick, prep, play] of pages) {
   if (only && !only.includes(slug)) continue;
+  if (slug === 'home') { // the front page is its own best picture: caught halfway through a bite
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' }); await page.addStyleTag({ content: '.top, .dock, .hud { display: none !important; } main { padding: 0 !important; } .hero { height: 630px !important; border-radius: 0 !important; } .pitch { top: 54px !important; }' }); await page.evaluate(() => dispatchEvent(new Event('resize'))); await wait(5200);
+    await page.evaluate(() => document.querySelector('[data-cart="1"]').click()); await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--main') === '#d6186f'); await wait(+(process.env.WAVE || 700)); await page.screenshot({ path: 'public/share/home.jpg', type: 'jpeg', quality: 84, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log('home'); continue;
+  }
   await page.goto('about:blank'); await page.goto(base + (path ?? '/guides/'), { waitUntil: 'networkidle' }); await prep?.();
   await page.evaluate(({ title, ground, pick }) => {
     const card = document.createElement('div'), logo = document.querySelector('.top .home svg, .top .home').cloneNode(true), text = document.createElement('p'), dark = document.createElement('div');
     if (pick) { const c = document.querySelector(pick); const shade = getComputedStyle(document.querySelector('.stagebox') ?? document.body).getPropertyValue('--case'); document.body.append(c); const whole = pick === '.stage'; c.style.cssText = `position:fixed;left:${whole ? 0 : 600}px;top:0;width:${whole ? 1200 : 600}px;height:630px;max-width:none;z-index:2147483600;background:${shade || (pick === '.stage' ? ground : '#f1f1f1')}`; }
-    card.style.cssText = `position:fixed;inset:0;height:630px;width:${pick && ground !== '#baf300' ? 597 : pick ? 600 : 1200}px;z-index:2147483600;background:${pick === '.stage' ? 'none' : ground};box-sizing:border-box;padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;${pick && ground !== '#baf300' ? 'border-right:4px solid #000' : ''}`;
+    card.style.cssText = `color:#000;position:fixed;inset:0;height:630px;width:${pick && ground !== '#baf300' ? 597 : pick ? 600 : 1200}px;z-index:2147483600;background:${pick === '.stage' ? 'none' : ground};box-sizing:border-box;padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;${pick && ground !== '#baf300' ? 'border-right:4px solid #000' : ''}`;
     text.textContent = title; text.style.cssText = `font:640 ${pick ? (title.length > 30 ? 74 : 92) : 118}px/.94 "Gabarito Variable";letter-spacing:-.045em;text-wrap:balance;margin:0`; logo.style.cssText = 'width:230px;height:auto;display:block'; card.append(logo, text); dark.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:2147483000'; document.body.append(dark, card);
   }, { title, ground, pick });
   await wait(1600); await play?.(); await page.screenshot({ path: `public/share/${slug}.jpg`, type: 'jpeg', quality: 82, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log(slug);

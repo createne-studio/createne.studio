@@ -65,6 +65,8 @@ export function makeConsole(canvas) {
       return new Promise((done) => { flight = { t: 0, out: cart.visible ? 0 : 0.35, from, tex, color: brand.color, done }; });
     },
     chomp(k = 1) { shove = k; },
+    // No flying: just swap what's in the mouth
+    put(brand) { const tex = new CanvasTexture(sticker(brand)); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4; print.map?.dispose(); print.map = print.emissiveMap = tex; print.needsUpdate = true; want.set(brand.color); cart.visible = true; cart.scale.setScalar(1); cart.position.copy(MOUTH); cart.rotation.set(0, 0, 0); open = 0.1; me.draw(0.001); },
     // Middle of the mouth, as a part of the canvas from 0 to 1
     mouth() { const v = MOUTH.clone().applyMatrix4(all.matrixWorld).project(camera); return [(v.x + 1) / 2, (1 - v.y) / 2]; },
     // Slow frames are cut into small steps, so a bite takes as long on a slow phone as on a fast one

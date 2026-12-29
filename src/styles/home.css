@@ -1,13 +1,13 @@
 /* hero: a wall you're already playing, and a C that eats brands ------------- */
-.hero { position: relative; height: calc(100svh - 74px - 146px); min-height: 480px; background: #0c0c0c; color: #fff; transition: color .5s .25s; } .hero.lit { color: var(--on); }
+.hero { position: relative; height: calc(100svh - 74px - 146px); min-height: 480px; background: #0c0c0c; color: #fff; }
 :root { transition: --main .6s .15s, --on .3s .35s; }
 .tiles { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: ew-resize; }
 .hero.flat { background: linear-gradient(var(--main) 0 0); } .hero.flat .tiles { background: linear-gradient(rgba(0,0,0,.18) 1px, transparent 1px) 0 0 / 15px 15px, linear-gradient(90deg, rgba(0,0,0,.18) 1px, transparent 1px) 0 0 / 15px 15px; }
 .c3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .35s; } .is3d .c3d { opacity: 1; }
 .hub { position: absolute; z-index: 2; left: 75%; top: 47%; width: min(30%, 460px); aspect-ratio: 1.5; padding: 0; background: none; border: 0; transform: translate(-50%, -50%); -webkit-tap-highlight-color: transparent; } .hub svg { width: 100%; height: auto; } .hub .bigc path { stroke: #000; } .is3d .hub svg { opacity: 0; } .hub:focus-visible { outline-color: currentColor; border-radius: 40px; }
-.pitch { position: absolute; z-index: 1; left: var(--edge); top: clamp(22px, 4.6vh, 56px); width: 55%; pointer-events: none; }
-.pitch h1 { font-size: min(9.4vw, 17.5vh, 10.4rem); line-height: .86; letter-spacing: -.052em; } .pitch h1 span { display: block; } .pitch h1 .who { width: max-content; white-space: nowrap; line-height: .92; } .pitch .lede { max-width: 33rem; margin-top: 16px; font-size: clamp(1.0625rem, 1.45vw, 1.375rem); font-weight: 560; }
-.hud { position: absolute; right: 18px; top: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; } .hud span { padding: 6px 12px; border-radius: 9px; background: #000; color: #fff; } .hud b { min-width: 2.1em; padding: 3px 10px 5px; border-radius: 9px; background: #000; color: var(--volt); font: 400 1.25rem/1.4 "Silkscreen", var(--mono); text-align: center; }
+.pitch { color: var(--say, #fff); transition: color .22s; position: absolute; z-index: 1; left: var(--edge); top: clamp(22px, 4.6vh, 56px); width: 55%; pointer-events: none; }
+.pitch h1 { font-size: min(9.4vw, 17.5vh, 10.4rem); line-height: .86; letter-spacing: -.052em; } .pitch h1 span { display: block; } .pitch h1 .who { width: max-content; white-space: nowrap; line-height: .92; } .pitch .lede { max-width: 33rem; margin-top: clamp(16px, 2.1vw, 40px); font-size: clamp(1.0625rem, 1.45vw, 1.375rem); font-weight: 560; }
+.hud { position: absolute; right: 18px; top: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; } .hud span { white-space: nowrap; padding: 6px 12px; border-radius: 9px; background: #000; color: #fff; } .hud b { min-width: 2.1em; padding: 3px 10px 5px; border-radius: 9px; background: #000; color: var(--volt); font: 400 1.25rem/1.4 "Silkscreen", var(--mono); text-align: center; }
 
 /* the dock: where the cartridges sit */
 .dock { display: grid; grid-template-columns: minmax(150px, 1fr) auto; align-items: center; gap: 20px; min-height: 138px; padding: 14px calc(var(--edge) * .7); } main > .dock { background: #000; color: #fff; border-radius: 0; overflow: visible; }
@@ -43,3 +43,9 @@
 }
 
 .games .brandbar { margin-top: clamp(26px, 3vw, 44px); }
+
+@media (scripting: none) { .hero { background: var(--main); --say: var(--on); } .hud { display: none; } }
+@media (max-width: 860px) and (min-aspect-ratio: 7/5) { .pitch { width: 55%; } .pitch h1 { font-size: min(9.4vw, 26vh); } .hub { left: 75%; top: 47%; width: 34%; } }
+@media (max-width: 400px) { .hud span { font-size: .75rem; padding: 6px 10px; } }
+@media (prefers-reduced-motion: reduce) { .hud { visibility: hidden; } }
+@media (min-width: 861px) and (max-width: 1240px) { .dock { grid-template-columns: 1fr; gap: 12px; padding-block: 14px 18px; } .dock .says { max-width: none; } .carts { gap: 10px; } .cart { flex: 1 1 0; width: auto; } .yours { flex: 1.6 1 0; } .hero { height: calc(100svh - 72px - 164px); } }

@@ -50,14 +50,17 @@ export function wall(canvas, { size = 15, draw, color = '#0c0c0c' }) {
   const me = {
     get cols() { return cols; }, get rows() { return rows; }, get cell() { return cell; }, color, was: color, front: 1e4, slot: [0.7, 0.45], ptr: [-999, -999], touch: 0, hush: 1, rings: [], time: 0,
     ring(x, y, power = 1) { me.rings.push([x, y, 0, power]); if (me.rings.length > 5) me.rings.shift(); },
-    // Pour a new colour out of the slot
-    flood(next) { me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; },
+    // Pour a new colour out of the slot. `then` runs when the wave reaches a point (in pixels)
+    flood(next, point, then) {
+      me.due?.(); me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; if (calm) frame(0); if (!then) return;
+      const far = Math.hypot(point[0] - me.slot[0] * W, point[1] - me.slot[1] * H) / cell; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; me.far = far; if (calm) me.due();
+    },
     frame,
   };
   function frame(dt) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     if (w !== W || h !== H) { W = w; H = h; canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); gl.viewport(0, 0, canvas.width, canvas.height); cols = Math.max(12, Math.round(w / size)); cell = w / cols; rows = Math.ceil(h / cell); small.width = cols; small.height = rows; }
-    me.time += dt; if (me.front < 1e4) { me.front += dt * (46 + me.front * 1.1); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
+    me.time += dt; if (me.front < 1e4) { me.front += dt * (46 + me.front * 1.1); if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
     for (const r of me.rings) r[2] += dt * 0.95; me.rings = me.rings.filter((r) => r[2] < 1);
     c.fillStyle = me.color; c.fillRect(0, 0, cols, rows); draw(c, cols, rows, dt, me);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);

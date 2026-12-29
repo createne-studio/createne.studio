@@ -11,7 +11,7 @@ import { wall } from './wall.js';
 import { loadFont, wallGame } from './dots.js';
 import { beep, clamp, makeLook, mix, onTop, setLoud, wakeSound } from '../games/kit.js';
 
-const $ = (q) => document.querySelector(q), root = document.documentElement, hero = $('.hero'), says = $('.says'), hub = $('.hub'), hint = $('.hint'), VOLT = { name: 'createne', color: '#baf300' }, wide = () => innerWidth > 860;
+const $ = (q) => document.querySelector(q), root = document.documentElement, hero = $('.hero'), says = $('.says'), hub = $('.hub'), hint = $('.hint'), VOLT = { name: 'createne', color: '#baf300' }, wide = () => innerWidth > 860 || innerWidth / innerHeight > 1.4;
 const band = $('.band'), pile = heap(band, $('.things')); let bag = [];
 const make = (where) => { if (!bag.length) bag = things.map((t) => [Math.random(), t]).sort((a, b) => a[0] - b[0]).map((p) => p[1]); const thing = bag.pop(); pile.add(thing, where); return thing; };
 
@@ -26,10 +26,16 @@ if (!wide()) hint.textContent = 'drag. you\'re already playing.';
 let eyes = null, busy = false, waiting = null, next = 0, alone = !calm, plugged = null;
 const carts = [...document.querySelectorAll('.cart')], byIndex = (i) => carts.find((c) => c.dataset.cart === String(i));
 const spot = (el) => { const b = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return [(r.left + r.width / 2 - b.left) / b.width, (r.top + r.height / 2 - b.top) / b.height]; };
-function lay() { if (!eyes) return; wide() ? eyes.lay(0.75, 0.47, 0.47) : eyes.lay(0.45, 0.64, 0.28); game.lift = wide() ? 0 : 6; }
+// On a wide screen it sits next to the words. On a phone it takes whatever room is left between the words and the score
+function lay() {
+  const b = hero.getBoundingClientRect(); if (!b.height) return; game.lift = wide() ? 0 : 6; if (wide()) return eyes?.lay(0.75, 0.47, 0.47);
+  const from = $('.pitch').getBoundingClientRect().bottom - b.top, to = $('.hud').getBoundingClientRect().top - b.top, tall = Math.min((to - from) * 0.86, b.width * 0.44), mid = (from + to) / 2; hub.style.top = `${mid}px`; hub.style.width = `${tall * 1.75}px`; eyes?.lay(0.45, mid / b.height, tall / b.height);
+}
+addEventListener('resize', lay); document.fonts?.ready.then(lay);
 function light(b) { // the room takes the colour
   colour(b.color); hero.classList.add('lit'); $('meta[name=theme-color]').content = '#000000';
-  if (tiles) { tiles.slot = eyes ? eyes.mouth() : spot(hub); tiles.flood(b.color); } setTimeout(() => headline(b.color === VOLT.color && b.name === VOLT.name ? 'brands' : b.name || 'brands'), calm ? 0 : 160);
+  const say = () => { hero.style.setProperty('--say', onTop(b.color)); headline(b.color === VOLT.color && b.name === VOLT.name ? 'brands' : b.name || 'brands'); };
+  if (!tiles) return say(); const h = hero.getBoundingClientRect(), r = who.getBoundingClientRect(); tiles.slot = eyes ? eyes.mouth() : spot(hub); tiles.flood(b.color, [r.left - h.left + r.width * 0.6, r.top - h.top + r.height / 2], say); // the words change when the wave gets to them
 }
 // "we make brands playable" turns into "we make nenek gym playable", one letter at a time
 const who = $('.who'), JUNK = 'abcdefghikmnoprstuvwxyz'; let flip = 0;
@@ -43,7 +49,7 @@ const fit = () => { who.style.fontSize = ''; const room = who.parentElement.clie
 async function feed(b, from, quiet) {
   if (busy) { waiting = [b, from, quiet]; return; } busy = true; carts.forEach((c) => c.classList.remove('gone')); from?.classList.add('gone'); plugged = from;
   if (!quiet) { wakeSound(); setLoud(true); beep(240, 520, 0.3, 'triangle', 0.04); }
-  if (eyes && !calm) await eyes.feed(b, from ? spot(from) : [0.5, 1.2]); else hub.querySelector('.jaw').animate?.([{ transform: 'rotate(0)' }, { transform: 'rotate(-20deg)', offset: 0.6 }, { transform: 'rotate(0)' }], calm ? 0 : 420);
+  if (eyes && !calm) await eyes.feed(b, from ? spot(from) : [0.5, 1.2]); else if (eyes) eyes.put(b); else hub.querySelector('.jaw').animate?.([{ transform: 'rotate(0)' }, { transform: 'rotate(-20deg)', offset: 0.6 }, { transform: 'rotate(0)' }], calm ? 0 : 420);
   light(b); if (!quiet) { beep(120, 45, 0.16, 'square', 0.09); navigator.vibrate?.(30); setTimeout(() => [330, 440, 660].forEach((f, i) => setTimeout(() => beep(f, f, 0.1, 'triangle', 0.06), i * 70)), 160); }
   make(); busy = false; if (waiting) { const then = waiting; waiting = null; return feed(...then); } // still chewing when you clicked? it eats yours next
 }
@@ -78,9 +84,9 @@ async function start() {
   const mine = await brand.wake() && brand.get().mine;
   try {
     const probe = document.createElement('canvas').getContext('webgl2'); if (!probe || new URLSearchParams(location.search).has('flat')) throw new Error('no 3d here'); probe.getExtension('WEBGL_lose_context')?.loseContext();
-    const { makeConsole } = await import('./console3d.js'); await document.fonts?.load('800 100px "Gabarito Variable"').catch(() => {}); eyes = makeConsole($('.c3d')); lay(); addEventListener('resize', lay); hero.classList.add('is3d');
+    const { makeConsole } = await import('./console3d.js'); await document.fonts?.load('800 100px "Gabarito Variable"').catch(() => {}); eyes = makeConsole($('.c3d')); lay(); hero.classList.add('is3d');
     let last = performance.now(), on = true, slow = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; last = performance.now(); }).observe(hero);
-    const frame = (t) => { requestAnimationFrame(frame); const gap = t - last; last = t; if (!on) return; slow = gap > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24) { slow = 0; if (eyes.sharp > 1) eyes.sharp = Math.max(1, eyes.sharp - 0.5); } eyes.draw(Math.min(0.3, gap / 1000)); }; eyes.draw(0.016); requestAnimationFrame(frame);
+    const frame = (t) => { requestAnimationFrame(frame); const gap = t - last; last = t; if (!on) return; slow = gap > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24) { slow = 0; if (eyes.sharp > 1) eyes.sharp = Math.max(1, eyes.sharp - 0.5); } eyes.draw(calm ? 0.0001 : Math.min(0.3, gap / 1000)); }; eyes.draw(0.016); requestAnimationFrame(frame);
   } catch (why) { console.warn('3d is off:', why.message); eyes = null; }
   if (mine) feedMine(); else await feed(VOLT, byIndex(-1), true);
   for (let i = 0; i < 2 && alone; i++) { await new Promise((r) => setTimeout(r, 5200)); if (alone && scrollY < innerHeight * 0.6 && !document.hidden) await plug(next++, true); }
