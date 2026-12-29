@@ -43,10 +43,8 @@ export const things = [
       <path fill="#000" stroke-width="2" d="M62 49H48l-9 6-4 6 11-4 4-4h9zM59 60h-7l-4 3h-5l1-3-6 3-3 4h17z"/>`,
   },
   {
-    says: 'made a koi pond.',
-    art: `<path fill="${C.orange}" d="M66 50l26-20-6 20 6 20z"/><path fill="${C.white}" d="M8 50c14-26 46-26 62 0-16 26-48 26-62 0z"/>
-      <path fill="${C.orange}" stroke="none" d="M34 33c10-3 20 1 26 8-8 8-20 8-26 0zM40 67c4-8 14-8 18-4-5 4-12 6-18 4z"/>
-      <path stroke-width="7" d="M22 47h.1"/>`,
+    says: 'made a ketupat. please catch it.',
+    art: `<path d="M50 14L80 44 50 74 20 44z" fill="#baf300"/><path d="M35 29L65 59M50 14L35 29 65 59M65 29L35 59" stroke-width="4"/><path d="M44 72c-6 8-14 8-18 16M56 72c6 8 14 8 18 16M50 14c0-8 8-10 14-8"/>`,
   },
   {
     says: 'made something nobody asked for.',
