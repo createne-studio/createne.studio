@@ -16,10 +16,10 @@ export function live(canvas, first, { look = null, level = 2, skip = 0, side = '
   };
   const paint = () => { const { c, w, h } = fit(canvas); if (w && h) game.mini(c, { w, h, side }, me.state, me.look); };
   for (let i = 0; i < (calm ? 330 : skip); i++) tick(1 / 60);
-  me.swap = (next, ahead = 0) => { game = next; me.state = game.start({ level }); for (let i = 0; i < ahead; i++) tick(1 / 60); document.fonts?.load(`20px ${game.font}`).then(paint); paint(); };
+  me.swap = (next, ahead = 0) => { game = next; me.state = game.start({ level }); for (let i = 0; i < ahead; i++) tick(1 / 60); document.fonts?.load(`20px ${game.font}`).catch(() => {}).then(paint); paint(); };
   me.paint = paint; me.reset = () => { me.state = game.start({ level }); };
   run(canvas, tick, paint);
-  document.fonts?.load(`20px ${game.font}`).then(paint);
+  document.fonts?.load(`20px ${game.font}`).catch(() => {}).then(paint);
   return me;
 }
 
