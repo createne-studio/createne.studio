@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/tub.css';
+const flavours = [
+  { name: 'volt', color: '#baf300', says: "the original. also our brand colour, so we had some left over." },
+  { name: 'lychee', color: '#ff9ccb', says: 'pink. a peeled lychee is white, but nobody has complained.' },
+  { name: 'blue pea', color: '#7f9bff', says: 'blue like the nasi, not like the pea.' },
+  { name: 'teh tarik', color: '#e8955a', says: 'no tea was pulled.' },
+];
+---
+<Base title="The tub: a 3D product launch page demo | createne" description="A dead-serious 3D launch page for createne, a supplement that doesn't exist. Turn it, open it, shake it. It's a demo of what we can do for a real product." color="#baf300">
+  <div class="launch">
+    <div class="hold"><img class="poster" src="/tub.webp" width="640" height="640" alt="" /><canvas class="stage" tabindex="0" role="img" aria-label="A tub of createne in 3D. Drag it, or use the left and right arrow keys, to turn it."></canvas></div>
+    <section class="act" data-pose="hero">
+      <h1>the tub.</h1>
+      <p class="lede">a new container from createne. round on the sides, flat at both ends.</p>
+      <p class="btns"><button class="btn" id="buy" type="button">buy it</button></p>
+      <p class="mono plain" id="sold" role="status">createne isn't a real product. you can't buy it, and there's nothing to eat or drink. this page is a demo of a 3d product launch.</p>
+      <p class="mono plain onlyflat">your browser can't show 3d, so the tub is keeping its lid on. take our word for the inside.</p>
+    </section>
+    <section class="act" data-pose="lid"><h2>the lid comes off.</h2><p class="lede">it also goes back on. we tested both directions.</p></section>
+    <section class="act" data-pose="inside"><h2>there's nothing in it.</h2><p class="lede">zero grams. we emptied it ourselves.</p></section>
+    <section class="act" data-pose="scoop"><h2>so you'll find the scoop.</h2><p class="lede">first try. no digging.</p></section>
+    <section class="act parts" data-pose="parts">
+      <h2>four parts. we counted twice.</h2>
+      <ul>
+        <li data-part="scoop"><b>scoop</b><span>holds one scoop.</span></li>
+        <li data-part="lid"><b>lid</b><span>64 ridges, for grip.</span></li>
+        <li data-part="sleeve"><b>label</b><span>does most of the work.</span></li>
+        <li data-part="body"><b>tub</b><span>holds up the label.</span></li>
+      </ul>
+    </section>
+    <section class="act" data-pose="flavours">
+      <h2>four flavours. they're colours.</h2>
+      <fieldset class="tastes"><legend class="hide">flavour</legend>{flavours.map((f, i) => <label style={`--c:${f.color}`}><input type="radio" name="flavour" value={i} data-says={f.says} checked={i === 0} />{f.name}</label>)}</fieldset>
+      <p class="lede" id="taste" role="status">{flavours[0].says}</p>
+    </section>
+    <section class="act" data-pose="facts">
+      <h2>read the label.</h2>
+      <dl class="facts">
+        <div><dt>net weight</dt><dd>0 g</dd></div>
+        <div><dt>triangles in this tub</dt><dd id="tris">counting</dd></div>
+        <div><dt>3d model files you downloaded</dt><dd>0</dd></div>
+        <div><dt>label printed by</dt><dd>your browser, just now</dd></div>
+        <div><dt>speed</dt><dd id="fps">measuring</dd></div>
+      </dl>
+    </section>
+    <section class="act" data-pose="shake"><h2>shake it.</h2><p class="lede" id="shaken" role="status">go on. it has a scoop in it.</p><p class="btns"><button class="btn" id="shake" type="button">shake</button></p></section>
+    <section class="act" data-pose="end">
+      <h2>the tub isn't real. the page is.</h2>
+      <p class="lede">you've just spent <span id="spent">a while</span> with an empty tub. your product has something in it.</p>
+      <label class="mine"><span class="mono">see your name on it</span><input id="yours" type="text" maxlength="18" placeholder="your product" autocomplete="off" spellcheck="false" /></label>
+      <p class="btns"><a class="btn" href="/#contact">make one for my product</a></p>
+    </section>
+  </div>
+  <script>import '../scripts/launch.js';</script>
+</Base>

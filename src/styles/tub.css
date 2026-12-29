@@ -1,0 +1,36 @@
+/* The whole page is the flavour. */
+html { --page: #baf300; }
+body { background: var(--page); transition: background .35s; }
+.top { transition: background .35s; } .top > nav a, .burger { background: #fff; } .top > nav a[aria-current] { background: #000; color: #fff; } @media (hover: hover) { .top > nav a:hover { background: #000; color: #fff; } }
+.launch { position: relative; overflow: clip; }
+.hold { position: sticky; top: 74px; height: calc(100svh - 74px); margin-bottom: calc(74px - 100svh); }
+main { background: var(--page); transition: background .35s; }
+.stage { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .stage:active { cursor: grabbing; } .stage:focus-visible { outline-offset: -8px; }
+.poster { position: absolute; left: 72%; top: 52%; width: min(41vw, 74vh); height: auto; transform: translate(-50%, -50%); pointer-events: none; } .is3d .poster, .isflat .poster { display: none; }
+.isflat .stage { width: 56%; margin-left: 44%; }
+.act { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; min-height: calc(100svh - 74px); padding: 0 var(--edge); pointer-events: none; }
+.act > * { max-width: min(46vw, 44rem); } .act :is(button, a, input, label, fieldset, dl) { pointer-events: auto; }
+.act h1 { font-size: clamp(5rem, 15vw, 15rem); letter-spacing: -.055em; line-height: .82; margin-left: -.04em; }
+.act h2 { font-size: clamp(2.8rem, 6.4vw, 6.6rem); }
+.act .lede { color: #000; } .plain { max-width: 27rem !important; }
+.onlyflat { display: none; } .isflat .onlyflat { display: block; }
+@media (hover: hover) { .act .btn:hover { background: #fff; color: #000; } }
+.tastes { display: flex; flex-wrap: wrap; gap: 4px; }
+.tastes label { display: grid; place-items: center; min-height: 56px; padding: 0 22px; background: var(--c); border: 3px solid #000; font-weight: 640; font-size: 1.25rem; cursor: pointer; }
+.tastes input { position: absolute; opacity: 0; } .tastes label:has(:checked) { background: #000; color: var(--c); } .tastes label:has(:focus-visible) { outline: 3px solid #fff; }
+.facts { width: 27rem; max-width: 100%; padding: 14px 18px 6px; background: #fff; border: 4px solid #000; }
+.facts div { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 2px solid #000; font-size: 1.0625rem; } .facts div:first-child { border-top: 12px solid #000; } .facts dd { font-weight: 640; text-align: right; font-variant-numeric: tabular-nums; }
+.mine { display: grid; gap: 6px; } .mine input { width: 20rem; max-width: 100%; min-height: 56px; padding: 0 14px; border: 3px solid #000; border-radius: 0; background: #fff; font-size: 1.375rem; font-weight: 560; }
+/* four parts: words that follow the pieces */
+.parts h2 { max-width: 30vw; font-size: clamp(2.4rem, 4.6vw, 4.6rem); } .parts ul { display: grid; gap: 14px; list-style: none; } .parts li b { display: block; font-size: 1.75rem; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
+.is3d .parts ul { position: absolute; inset: 0; max-width: none; display: block; } .is3d .parts li { position: absolute; top: 0; left: calc(var(--x, 50vw) + 14px); margin-top: -1px; padding-left: clamp(24px, 9vw, 150px); max-width: calc(100vw - var(--x, 50vw) - 24px); }
+.is3d .parts li::before { content: ""; position: absolute; left: 0; top: 16px; width: calc(clamp(24px, 9vw, 150px) - 10px); height: 3px; background: #000; }
+@media (max-width: 860px) {
+  .hold { top: 72px; height: calc(100svh - 72px); margin-bottom: calc(72px - 100svh); }
+  .poster { left: 50%; top: 24%; width: min(88vw, 46svh); } .isflat .stage { width: 100%; height: 48%; margin: 0; }
+  .act { justify-content: flex-end; gap: 14px; padding-bottom: 26px; min-height: calc(100svh - 72px); } .act > * { max-width: 100%; }
+  .act h1 { font-size: 27vw; } .act h2 { font-size: 11.5vw; } .act .lede { font-size: 1.1875rem; } .act .btn { min-height: 54px; }
+  .tastes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .tastes label { min-height: 48px; font-size: 1.125rem; padding: 0 8px; }
+  .facts { width: 100%; padding: 8px 12px 2px; } .facts div { padding: 6px 0; font-size: .9375rem; } .mine, .mine input { width: 100%; }
+  .parts h2 { max-width: 100%; font-size: 9vw; } .parts li b { font-size: 1.25rem; line-height: 1.2; } .parts li span { display: block; font-size: 1rem; line-height: 1.25; } .is3d .parts li::before { top: 10px; }
+}

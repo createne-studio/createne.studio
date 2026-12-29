@@ -28,14 +28,14 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* small print: anything the machine says, or that you can press */
 .mono, .btn, .strip, .tag, figcaption { font-family: var(--mono); font-size: .8125rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.5; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; background: #000; color: #fff; border: 0; text-decoration: none; white-space: nowrap; }
-.btn:hover { background: var(--volt); color: #000; }
+@media (hover: hover) { .btn:hover { background: var(--volt); color: #000; } }
 .btn.quiet { background: var(--soft); color: #000; }
-a.btn.quiet:hover, button.btn.quiet:hover { background: var(--volt); }
+@media (hover: hover) { a.btn.quiet:hover, button.btn.quiet:hover { background: var(--volt); } }
 .btn.volt { background: var(--volt); color: #000; }
-.btn.volt:hover { background: #000; color: #fff; }
+@media (hover: hover) { .btn.volt:hover { background: #000; color: #fff; } }
 .btns { display: flex; flex-wrap: wrap; gap: 4px; }
 .section { padding: var(--gap) var(--edge); }
-.lede { max-width: 34rem; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.4; }
+.lede { max-width: 34rem; text-wrap: pretty; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.4; }
 .tag { position: absolute; top: 12px; left: 12px; z-index: 1; max-width: calc(50% - 20px); padding: 6px 10px; background: #000; color: #fff; }
 .tag.right { left: auto; right: 12px; text-align: right; }
 .window { position: relative; border: 3px solid #000; overflow: hidden; }
@@ -49,12 +49,13 @@ a.btn.quiet:hover, button.btn.quiet:hover { background: var(--volt); }
 /* header ----------------------------------------------------------------- */
 .strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; padding: 9px var(--edge); background: #000; color: #fff; text-align: center; }
 .strip a { color: var(--volt); }
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 12px var(--edge); background: #fff; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 12px var(--edge); background: var(--page, #fff); }
 .home { margin-right: clamp(8px, 2vw, 24px); }
 .home svg { width: clamp(126px, 12vw, 164px); height: auto; }
 .top > nav { display: flex; gap: 4px; margin-right: auto; }
 .top > nav a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; background: var(--soft); font: 400 .8125rem var(--mono); letter-spacing: -.02em; text-decoration: none; }
-.top > nav a:hover, .top > nav a[aria-current] { background: var(--volt); }
+.top > nav a[aria-current] { background: var(--volt); }
+@media (hover: hover) { .top > nav a:hover { background: var(--volt); } }
 .burger { display: none; place-items: center; width: 56px; height: 48px; padding: 0 9px; background: var(--soft); border: 0; }
 .burger svg { width: 38px; }
 .top:has(#menu:popover-open) .jaw { transform: rotate(-22deg); }
