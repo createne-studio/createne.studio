@@ -24,10 +24,10 @@ function edge(look) { const el = document.createElement('canvas'); el.width = 30
 
 
 // Throws if the phone can't do 3D, so the page can show something else.
-export async function stand(canvas, { pack = 'can', finish = 'shiny', idle = !calm } = {}) {
+export async function stand(canvas, { pack = 'can', finish = 'shiny', idle = !calm, shift = 0 } = {}) {
   const probe = document.createElement('canvas').getContext('webgl2'); if (!probe || new URLSearchParams(location.search).has('flat')) throw new Error('no 3d here'); probe.getExtension('WEBGL_lose_context')?.loseContext();
   const { makeShelf } = await import('./shelf3d.js'); await document.fonts?.load(`800 100px ${SANS}`).catch(() => {}); // a missing font is no reason to give up
-  const shelf = makeShelf(canvas); shelf.finish(finish); shelf.show(pack);
+  const shelf = makeShelf(canvas); shelf.shift = shift; shelf.finish(finish); shelf.show(pack);
   let opened = 0, want = 0, yaw = -0.35, push = 0, up = 0.22, hop = 0, stir = true, front = null;
   canvas.addEventListener('pointerdown', (e) => {
     let x = e.clientX, y = e.clientY; canvas.setPointerCapture(e.pointerId); push = 0; front = null;

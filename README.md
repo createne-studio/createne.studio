@@ -24,7 +24,10 @@ npm run check      # after a build: titles, links, share pictures, sitemap
 | `src/data/calendar.js` | festive dates. Update once a year |
 | `src/games/` | the three games. `rules.js` or `sim.js` is the game, `art.js` is the drawing |
 | `src/scripts/toys.js` | the four campaign toys |
-| `src/scripts/tub3d.js`, `shelf3d.js` | everything in 3D |
+| `src/scripts/wall.js`, `dots.js` | the wall of tiles, and the small game that runs on it |
+| `src/scripts/console3d.js` | the big C that eats cartridges |
+| `src/scripts/plugged.js` | which colour the whole site runs on |
+| `src/scripts/tub3d.js`, `shelf3d.js` | the tub, the can and the other packs in 3D |
 | `src/guides/` | the guides, as Markdown |
 | `packages/` | the open source pieces. The site uses these exact files |
 | `scripts/share.mjs` | makes the pictures people see when a page is shared |

@@ -18,7 +18,7 @@ const POSES = {
 let flavour = 0, name = '', three = null, flat = null, extra = 0, spin = 0, jolt = 0, shaken = 0, fps = 60, needs = true;
 
 function dress() {
-  const f = flavours[flavour]; document.documentElement.style.setProperty('--page', f.color); $('meta[name=theme-color]').content = f.color;
+  const f = flavours[flavour]; document.documentElement.style.setProperty('--page', f.color); document.dispatchEvent(new Event('plugged')); $('meta[name=theme-color]').content = f.color;
   $('#taste').textContent = $(`[name=flavour][value="${flavour}"]`).dataset.says;
   if (three) three.paint(label({ ...f, brand: name }, Math.min(2, 1 + three.sharp * 0.5)), f.color);
   if (flat) { flat.pick(flavour); if (name) flat.dress({ main: f.color, name }); }

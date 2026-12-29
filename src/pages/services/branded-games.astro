@@ -21,7 +21,7 @@ const s = service('games');
     <li><div class="phone chat"><div>eh what are you doing</div><div class="me"><span class="link"></span>31 points. you can't beat that.</div><div>hold my kopi</div></div><p>they send it to a friend.</p></li>
   </ul>
   <section class="section"><p class="btns"><a class="btn" href="/play/tangkap/">play this one properly</a><a class="btn quiet" href="/arcade/">see all three games</a></p></section>
-  <section class="jobs section" style="padding-top:0">
+  <section class="jobs section">
     <h2>start with the job, not the game.</h2>
     <dl>
       <div><dt>get people into the shop</dt><dd>a short game with a voucher at the end, and a code the counter can check.</dd></div>
@@ -45,6 +45,6 @@ const s = service('games');
       trip.querySelectorAll('.who').forEach((el) => { el.textContent = l?.logo ? '' : l?.name || 'your brand'; (el as HTMLElement).style.background = l?.logo?.plate ?? ''; if (l?.logo) { const c = document.createElement('canvas'); c.width = l.logo.width; c.height = l.logo.height; c.getContext('2d')!.drawImage(l.logo, 0, 0); el.append(c); } });
       trip.querySelector('.link')!.textContent = `${l?.name || 'your brand'}: catch the ketupat`;
     });
-    if (!(await brand.wake())) brand.set(brand.PRETEND[2], { keep: false });
+    if (!(await brand.wake())) brand.set(brand.PRETEND[1], { keep: false });
   </script>
 </Base>

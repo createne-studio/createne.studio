@@ -54,12 +54,13 @@ export function makeShelf(canvas) {
   for (const k of ['can', 'bottle', 'box', 'boba']) { packs[k].g.visible = k === now; scene.add(packs[k].g); }
   const picture = (el) => { const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; }, wear = (m, el) => { m.map?.dispose(); m.map = picture(el); m.needsUpdate = true; };
   return {
+    shift: 0, // slide the picture sideways, to leave room for words
     get sharp() { return sharp; }, set sharp(v) { sharp = v; W = 0; },
     show(id) { packs[now].g.visible = false; now = id; packs[id].g.visible = true; },
     dress(round, flat, edge, small, color) { wear(paper, round); wear(patch, small); wear(packs.front, flat); wear(side, edge); tint.color.set(color); body.color.set(color); },
     finish(kind) { for (const m of [paper, side, patch, packs.front]) { m.metalness = kind === 'metal' ? 0.92 : 0; m.roughness = { shiny: 0.16, matte: 0.85, metal: 0.3 }[kind]; m.envMapIntensity = kind === 'metal' ? 1.5 : 1; } },
     draw(yaw, up, open, hop = 0) {
-      const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; renderer.setPixelRatio(sharp); renderer.setSize(w, h, false); camera.aspect = w / h; }
+      const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; renderer.setPixelRatio(sharp); renderer.setSize(w, h, false); camera.aspect = w / h; if (this.shift) camera.setViewOffset(w, h, -this.shift * w, 0, w, h); }
       const p = packs[now], tall = p.tall + (p.room ?? 0.2) * open, need = Math.max(tall * 1.32, p.wide * 1.5 / camera.aspect), far = need / (2 * Math.tan(Math.PI * 12 / 180)), look = tall * 0.48;
       camera.position.set(0, look + Math.sin(up) * far, Math.cos(up) * far); camera.lookAt(0, look, 0); camera.updateProjectionMatrix();
       p.g.rotation.y = yaw; p.g.position.y = hop; p.open(open); shadow.scale.setScalar(p.wide / 2.1 * (1 - hop * 0.15)); renderer.render(scene, camera);
