@@ -1,0 +1,27 @@
+---
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/shrikhand/latin.css';
+import '@fontsource/bowlby-one/latin.css';
+import '../styles/brand.css';
+import '../styles/cabinet.css';
+import Base from '../layouts/Base.astro';
+import BrandBar from '../components/BrandBar.astro';
+import Cabinet from '../components/Cabinet.astro';
+import { games } from '../data/games.js';
+---
+<Base title="Try a branded game with your own logo | createne" description="Type a name, pick a colour, drop in a logo, and three games change on the spot. Free. Nothing you add leaves your browser.">
+  {/* The browser itself blocks this page from sending anything, so the promise below doesn't rest on our word. */}
+  <meta slot="head" http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'" />
+  <section class="booth">
+    <div class="desk">
+      <h1>your brand, playable in ten seconds.</h1>
+      <BrandBar />
+      <div class="fakes"><span class="mono">no logo handy? try a made-up brand:</span></div>
+      <p class="btns"><button class="btn" id="picture" type="button">save a picture for your deck</button><button class="btn quiet" id="send" type="button">copy a link for your boss</button></p>
+      <p class="promise mono">nothing you type or add leaves your browser. there's no upload and no server. the link carries the name and colour only, not the logo.</p>
+    </div>
+    <div class="stagebox"><fieldset class="tabs"><legend class="hide">game</legend>{games.map((g, i) => <label><input type="radio" name="which" value={g.id} checked={i === 0} />{g.id}</label>)}</fieldset><canvas id="booth" aria-label="The game, in your brand, playing itself"></canvas><button class="btn volt" id="playit" type="button">play it full screen</button></div>
+  </section>
+  {games.map((g) => <dialog class="full" data-for={g.id} aria-label={`${g.name}, full screen`}><Cabinet game={g} /></dialog>)}
+  <script>import '../scripts/booth.js';</script>
+</Base>

@@ -82,11 +82,11 @@ function sign(c, look) {
 export function scene(c, box, who, world, t, pops, look) {
   c.save();
   c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
-  const s = box.s, [a, b] = look ? (who === 'you' ? [look.a, look.b] : ['#d3d5dc', '#e6e7ec']) : SIDES[who], band = 13 * s;
+  const s = box.s, [a, b] = look ? (who === 'you' || box.alone ? [look.a, look.b] : ['#d3d5dc', '#e6e7ec']) : SIDES[who], band = 13 * s;
   for (let i = 0, y = box.y + box.h; y > box.y; y -= band, i++) { c.fillStyle = i % 2 ? a : b; c.fillRect(box.x, y - band, box.w, band + 1); }
   c.translate(box.x + (box.w - W * s) / 2, box.y + box.h - H * s);
   c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
-  if (look && who === 'you') { box.sign !== false && sign(c, look); }
+  if (look && (who === 'you' || box.alone)) sign(c, look);
   c.save(); c.translate(world.x, TRAY_Y); (who === 'you' ? cat : robot)(c, world.stun > 0); tray(c, look); c.restore();
   for (const i of world.items) { c.save(); c.translate(i.x, i.y); if (i.kind !== 'mercun') c.rotate(Math.sin(i.y / 9 + i.x) * 0.16); things[i.kind](c, t); c.restore(); }
   c.textAlign = 'center'; c.font = `7px ${FONT}`; c.textBaseline = 'alphabetic';

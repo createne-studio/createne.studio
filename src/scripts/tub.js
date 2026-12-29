@@ -1,5 +1,6 @@
 // A 3D tub of createne, drawn without a 3D library: the label is wrapped round a cylinder one thin slice at a time.
 import { fit, run } from './run.js';
+import { onTop } from '../games/kit.js';
 
 const LID = new Path2D('M406 42H207L77 126 28 216 155 162 205 111H348z');
 const BASE = new Path2D('M362 186H259L206 219H141L156 186 66 229 23 281H261z');
@@ -10,15 +11,17 @@ export const flavours = [
   { name: 'teh tarik', color: '#e8955a' },
 ];
 
-function label({ name, color }) {
+function label({ name, color, brand = '', logo = null }) {
   const el = document.createElement('canvas'); el.width = 1680; el.height = 440;
   const c = el.getContext('2d'), say = (t, x, y, size, weight = 700) => { c.font = `${weight} ${size}px "Gabarito Variable", sans-serif`; c.fillText(t, x, y); };
   c.fillStyle = color; c.fillRect(0, 0, 1680, 440);
   c.fillStyle = '#000'; c.fillRect(0, 388, 1680, 52);
   c.textAlign = 'center';
-  c.save(); c.translate(755, 26); c.scale(0.4, 0.4); c.lineJoin = 'round'; c.fill(BASE); c.fillStyle = '#fff'; c.fill(LID); c.lineWidth = 16; c.stroke(LID); c.restore();
+  if (logo) { const k = Math.min(460 / logo.width, 230 / logo.height); if (logo.plate) { c.fillStyle = logo.plate; c.fillRect(840 - logo.width * k / 2 - 14, 40, logo.width * k + 28, logo.height * k + 28); } c.drawImage(logo, 840 - logo.width * k / 2, 54, logo.width * k, logo.height * k); }
+  else if (brand) { c.fillStyle = onTop(color); c.font = '800 118px "Gabarito Variable", sans-serif'; const wide = c.measureText(brand).width, z = Math.min(1, 560 / wide); say(brand, 840, 230, 118 * z, 800); }
+  else { c.save(); c.translate(755, 26); c.scale(0.4, 0.4); c.lineJoin = 'round'; c.fill(BASE); c.fillStyle = '#fff'; c.fill(LID); c.lineWidth = 16; c.stroke(LID); c.restore(); c.fillStyle = '#000'; say('createne', 840, 254, 118, 800); }
   c.fillStyle = '#000';
-  say('createne', 840, 254, 118, 800); say('one scoop. make something cool.', 840, 306, 31); say(`${name} flavour`, 840, 352, 31);
+  if (brand || logo) { c.fillStyle = onTop(color); say('your product, on your page.', 840, 340, 31); } else { say('one scoop. make something cool.', 840, 306, 31); say(`${name} flavour`, 840, 352, 31); }
   c.fillStyle = '#fff'; c.fillRect(1240, 50, 300, 300); c.strokeStyle = '#000'; c.lineWidth = 5; c.strokeRect(1240, 50, 300, 300);
   c.fillStyle = '#000'; c.textAlign = 'left'; say('per scoop', 1262, 98, 38, 800);
   [['ideas', '5 g'], ['excuses', '0 g'], ['sleep', '0 g'], ['theme', 'none']].forEach(([a, b], i) => { const y = 152 + i * 50; c.fillRect(1262, y - 40, 256, 3); c.textAlign = 'left'; say(a, 1262, y, 31, 500); c.textAlign = 'right'; say(b, 1518, y, 31); });
@@ -32,8 +35,9 @@ function drum(c, x, y, r, tall, m) {
 
 export function tub(canvas) {
   let angle = -0.35, spin = 0.5, held = false, flavour = 0, wraps = flavours.map(label);
+  let own = null, tint = null;
   const paint = () => {
-    const { c, w, h } = fit(canvas), wrap = wraps[flavour];
+    const { c, w, h } = fit(canvas), wrap = own ?? wraps[flavour];
     const r = Math.min(w * 0.36, h * 0.29), tall = r * 1.68, m = r * 0.17, x = w / 2, y = h / 2 - tall / 2 + r * 0.12;
     c.clearRect(0, 0, w, h);
     c.fillStyle = 'rgba(0,0,0,.13)'; c.beginPath(); c.ellipse(x, y + tall + m * 1.05, r * 1.22, m * 1.1, 0, 0, 7); c.fill();
@@ -49,7 +53,7 @@ export function tub(canvas) {
     c.lineWidth = 1.2;
     for (let i = 0; i < 52; i++) { const a = (i / 52) * 6.283185 + angle, z = Math.cos(a); if (z < 0.05) continue; const px = x + R * Math.sin(a), py = top + M * z; c.strokeStyle = `rgba(255,255,255,${0.04 + z * 0.24})`; c.beginPath(); c.moveTo(px, py + 2); c.lineTo(px, py + deep - 2); c.stroke(); }
     c.fillStyle = '#2b2b2b'; c.beginPath(); c.ellipse(x, top, R, M, 0, 0, 7); c.fill();
-    c.save(); c.translate(x, top); c.scale(1, M / R); c.rotate(-angle); c.scale(R / 330, R / 330); c.translate(-215, -160); c.fillStyle = flavours[flavour].color; c.fill(LID); c.fill(BASE); c.restore();
+    c.save(); c.translate(x, top); c.scale(1, M / R); c.rotate(-angle); c.scale(R / 330, R / 330); c.translate(-215, -160); c.fillStyle = tint ?? flavours[flavour].color; c.fill(LID); c.fill(BASE); c.restore();
   };
   run(canvas, (dt) => { if (held) return; angle += spin * dt; spin += (0.5 - spin) * dt * 1.2; }, paint);
 
@@ -62,5 +66,5 @@ export function tub(canvas) {
   });
   canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (d) { e.preventDefault(); angle += d; paint(); } });
   document.fonts?.load('800 100px "Gabarito Variable"').then(() => { wraps = flavours.map(label); paint(); });
-  return { get flavour() { return flavour; }, pick(i) { flavour = i % flavours.length; paint(); } };
+  return { dress(look) { if (look?.main !== tint) angle = -0.45; own = look ? label({ name: '', color: look.main, brand: look.name || 'your brand', logo: look.logo }) : null; tint = look?.main ?? null; paint(); }, get flavour() { return flavour; }, pick(i) { flavour = i % flavours.length; paint(); } };
 }

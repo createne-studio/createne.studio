@@ -1,11 +1,13 @@
 ---
-import '@fontsource/bagel-fat-one';
-import '@fontsource/shrikhand';
-import '@fontsource/bowlby-one';
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/shrikhand/latin.css';
+import '@fontsource/bowlby-one/latin.css';
 import '../styles/home.css';
 import '../styles/arcade.css';
+import '../styles/brand.css';
 import Base from '../layouts/Base.astro';
 import BigC from '../components/BigC.astro';
+import BrandBar from '../components/BrandBar.astro';
 import Arcade from '../components/Arcade.astro';
 import { EMAIL } from '../data/site.js';
 ---
@@ -28,7 +30,7 @@ import { EMAIL } from '../data/site.js';
   </section>
 
   <section class="games" id="play">
-    <div class="section intro"><h2>go on, play something.</h2><p class="lede">three games, one thumb, under a minute each.</p></div>
+    <div class="section intro"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
     <Arcade />
   </section>
 

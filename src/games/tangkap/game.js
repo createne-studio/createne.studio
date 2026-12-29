@@ -54,6 +54,6 @@ export default {
   // Just your side, for small windows.
   mini(c, { w, h, side = 'you' }, g, look) {
     const s = h > w * 0.9 ? w / W : Math.max(h / H, (w * 0.62) / W);
-    scene(c, { x: 0, y: 0, w, h, s }, side, g[side], g.t, g.pops[side], look);
+    scene(c, { x: 0, y: 0, w, h, s, alone: true }, side, g[side], g.t, g.pops[side], look);
   },
 };
