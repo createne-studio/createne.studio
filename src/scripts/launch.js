@@ -74,7 +74,7 @@ async function start() {
   const { makeTub } = await import('./tub3d.js');
   await document.fonts?.load('800 100px "Gabarito Variable"');
   three = makeTub(stage); dress(); page.classList.add('is3d'); arrange(); const seen = new ResizeObserver(arrange); [stage, ...$$('.act > *', page)].forEach((el) => seen.observe(el));
-  stage.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stand(); });
+  let gone; stage.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gone = setTimeout(stand, 4000); }); stage.addEventListener('webglcontextrestored', () => { clearTimeout(gone); dress(); });
   let now = { ...poses[Math.round(place())] }, last = performance.now(), t = 0, slow = 0, drawn = 0, on = true, thrifty = calm;
   addEventListener('scroll', () => { needs = true; }, { passive: true }); addEventListener('resize', () => { needs = true; });
   new IntersectionObserver(([e]) => { on = e.isIntersecting; needs = true; if (on) last = performance.now(); }).observe(page);
@@ -101,4 +101,4 @@ function stand() { // the flat tub steps in
   three = null; page.classList.remove('is3d'); page.classList.add('isflat'); acts.forEach((a) => { a.style.opacity = ''; a.inert = false; });
   const el = stage.cloneNode(); stage.replaceWith(el); flat = flatTub(el); dress(); $('#tris').textContent = 'none. this is the flat one'; $('#fps').textContent = 'steady';
 }
-dress(); start().catch(stand);
+dress(); start().catch((why) => { console.warn('3d is off:', why.message); stand(); });

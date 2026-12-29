@@ -85,3 +85,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Pages slide into each other, in browsers that can */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } .top { view-transition-name: top; } ::view-transition-old(root) { animation: .16s ease-in both leave; } ::view-transition-new(root) { animation: .26s cubic-bezier(.2, .9, .3, 1) both arrive; } }
+@keyframes leave { to { opacity: 0; } } @keyframes arrive { from { transform: translateY(26px); opacity: 0; } }
