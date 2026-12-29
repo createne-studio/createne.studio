@@ -3,6 +3,7 @@ import '@fontsource/bagel-fat-one/latin.css';
 import '@fontsource/shrikhand/latin.css';
 import '@fontsource/bowlby-one/latin.css';
 import '../styles/home.css';
+import '../styles/heap.css';
 import '../styles/arcade.css';
 import '../styles/brand.css';
 import Base from '../layouts/Base.astro';
@@ -16,64 +17,42 @@ import { EMAIL } from '../data/site.js';
     <div class="pitch">
       <h1>we make brands playable.</h1>
       <p class="lede">games, 3d products and campaign sites for brands in malaysia and singapore.</p>
-      <p class="prompt mono"><span aria-hidden="true">$ </span><span class="says" role="status">press the big c.</span></p>
+      <p class="btns"><a class="btn volt" href="/play/tangkap/">play for 30 seconds</a><a class="btn quiet" href="#play">put my brand in it</a><span class="prompt mono"><span aria-hidden="true">$ </span><span class="says">press the big c.</span></span></p>
     </div>
     <!-- Nothing in these windows is a recording. scripts/home.js runs all of them. -->
     <div class="board">
       <svg class="wires" aria-hidden="true"></svg>
       <figure id="w-game"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>a game, playing itself</figcaption></figure>
       <figure id="w-brain"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>its bot, thinking</figcaption></figure>
-      <button class="hub" type="button" aria-label="Press the big C to make something"><BigC /></button>
+      <button class="hub" type="button" aria-label="Press the big C to make something"><BigC /><span class="mono press" aria-hidden="true">press me</span></button>
       <figure id="w-tub"><div class="screen"><canvas aria-label="A tub of createne. Drag to turn it."></canvas></div><figcaption>a product you can turn</figcaption></figure>
       <figure id="w-made"><div class="screen slot"></div><figcaption>the last thing you made</figcaption></figure>
     </div>
   </section>
 
   <section class="games" id="play">
-    <div class="section intro"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
+    <div class="section intro opening"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
     <Arcade />
   </section>
 
-  <section class="services section">
-    <h2>three things i make for brands.</h2>
-    <nav class="side" aria-label="Services"><a href="#games">games</a><a href="#three">3d</a><a href="#sites">campaign sites</a></nav>
-    <div class="panels">
-      <article class="panel" id="games">
-        <h3><b>1</b>games</h3>
-        <p class="lead">people play your game to win something from you. here are three i made up. each takes one thumb and under a minute.</p>
-      </article>
-      <article class="panel" id="three">
-        <h3><b>2</b>3d</h3>
-        <p class="lead">let people pick your product up, turn it round and choose a colour, right on the page.</p>
-        <div class="window tall">
-          <canvas id="tub" tabindex="0" role="img" aria-label="A tub of createne. Drag it, or use the left and right arrow keys, to turn it."></canvas>
-          <span class="tag">drag to turn</span>
-          <fieldset id="flavours"><legend class="hide">flavour</legend></fieldset>
-        </div>
-        <p class="mono note">createne the supplement isn't real. it still got <a href="/tub/">a whole launch page</a>.</p>
-      </article>
-      <article class="panel" id="sites">
-        <h3><b>3</b>campaign sites</h3>
-        <p class="lead">one page with one job: give people something to do, then a reason to visit.</p>
-        <div class="window loop">
-          <svg viewBox="0 0 640 360" role="img" aria-label="They play, they win something, they visit you, and they come back to play again.">
-            <path class="track" d="M90 185C90 55 550 55 550 185S90 315 90 185z"/>
-            <g class="stops"><circle cx="90" cy="185" r="68"/><circle cx="320" cy="88" r="68"/><circle cx="550" cy="185" r="68"/></g>
-            <g class="names"><text x="90" y="193">they play</text><text x="320" y="96">they win</text><text x="550" y="193">they visit</text><text x="320" y="336">and come back for another go</text></g>
-            <circle class="runner" r="11"/>
-          </svg>
-        </div>
-      </article>
-    </div>
+  <section class="also section"><h2>that was games. i also do these.</h2></section>
+  <section class="slab" id="three">
+    <div class="stand"><canvas id="can" tabindex="0" role="img" aria-label="A drinks can in 3D, wearing the brand from the box above. Drag it, or use the arrow keys, to turn it."></canvas></div>
+    <div class="pitch-in"><h3>3d you can pick up</h3><p class="lede">that's a real label on it, printed by your browser a moment ago. turn it. open it.</p><p class="btns"><button class="btn" id="tab" type="button">open the can</button><a class="btn quiet" href="/services/3d-product-viewers/">3d product viewers</a></p></div>
   </section>
+  <section class="slab flip" id="sites">
+    <div class="stand"><canvas id="toy" role="img" aria-label="Seven oil lamps at dusk. Run your finger along them to light them."></canvas></div>
+    <div class="pitch-in"><h3>pages with something to do</h3><p class="lede" id="lit" role="status">run your finger along the lamps. it's a raya page. there are three more, for other days.</p><p class="btns"><a class="btn" href="/services/campaign-sites/">campaign sites</a></p></div>
+  </section>
+  <a class="tubrow" href="/tub/"><img src="/tub.webp" width="640" height="640" alt="" loading="lazy" /><span><b>we launched an empty tub.</b> it isn't a real product. it has nine scenes, four flavours and nothing inside.</span></a>
 
   <section class="band" id="contact">
     <div class="things" aria-hidden="true"></div>
     <div class="words">
       <h2>got something to launch?</h2>
       <div>
-        <p class="lede">tell me what it is, who it's for and when you need it. everything the big c makes lands down here, so throw something while you think.</p>
-        <p class="btns"><a class="btn" href={`mailto:${EMAIL}`}>{EMAIL}</a><button class="btn quiet" id="another" type="button">make another</button></p>
+        <p class="lede">tap a few answers and the message writes itself. everything the big c makes lands down here, so throw something while you think.</p>
+        <p class="btns"><a class="btn" href="/contact/">start a brief</a><a class="btn quiet" href={`mailto:${EMAIL}`}>{EMAIL}</a><button class="btn quiet" id="another" type="button">make another</button></p>
       </div>
     </div>
   </section>

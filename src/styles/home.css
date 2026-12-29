@@ -23,13 +23,15 @@
 .hub svg { width: 66%; }
 @media (hover: hover) { .hub:hover .jaw { transform: rotate(-6deg); } }
 .hub:active { background: var(--soft); }
+.press { position: absolute; left: 50%; bottom: -14px; padding: 5px 11px 6px; background: #000; color: #fff; transform: translateX(-50%); white-space: nowrap; transition: opacity .2s; } .found .press { opacity: 0; }
+@media (max-width: 860px) { .press { bottom: -8px; font-size: .75rem; padding: 3px 8px 4px; } }
 
 @media (min-width: 1000px) {
   .hero { height: max(clamp(670px, 54vw, 940px), min(100svh - 108px, 940px)); }
-  .pitch { position: absolute; left: var(--edge); bottom: 6%; width: 43%; }
+  .pitch { position: absolute; left: var(--edge); bottom: 5%; width: 43%; } .pitch h1 { font-size: min(6.7vw, 7.6rem); } .hero .prompt { flex: 1 0 100%; margin: 10px 0 0; }
   .board { position: absolute; inset: 0; }
   .board figure, .hub { position: absolute; }
-  #w-game { left: 5%; top: 6%; width: 19%; }
+  #w-game { left: 5%; top: 5%; width: 18%; }
   #w-brain { left: 44%; top: 4%; width: 17%; }
   #w-tub { left: 48%; top: 51%; width: 15%; }
   #w-tub .screen { aspect-ratio: 1; }
@@ -50,29 +52,16 @@
 }
 @media (max-width: 480px) { .board figcaption { font-size: .6875rem; letter-spacing: -.05em; } }
 
-/* services --------------------------------------------------------------- */
-.services { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 clamp(16px, 3vw, 48px); }
-.services > h2 { grid-column: 1 / -1; margin-bottom: clamp(32px, 5vw, 64px); }
-.side { position: sticky; top: 108px; align-self: start; display: grid; }
-.side a { padding: 11px 0 11px 14px; border-left: 3px solid transparent; color: var(--quiet); font: 400 .8125rem/1.5 var(--mono); text-decoration: none; }
-@media (hover: hover) { .side a:hover { color: #000; } }
-.side [aria-current] { border-color: #000; color: #000; }
-.panel { padding: clamp(18px, 3vw, 40px); border: 1px solid var(--rule); }
-.panel + .panel { border-top: 0; }
-.panel h3 { display: flex; align-items: center; gap: 10px; font: 400 .9375rem var(--mono); }
-.panel h3 b { display: grid; place-items: center; width: 26px; height: 26px; background: var(--volt); font-weight: 500; }
-.lead { max-width: 25em; margin: 18px 0 26px; font-size: clamp(1.4rem, 2.5vw, 2.15rem); font-weight: 500; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
-#duel { width: 100%; height: clamp(300px, 38vw, 520px); }
-.tall { background: var(--soft); }
-#tub { width: 100%; height: clamp(360px, 44vw, 580px); }
-.panel .note { margin-top: 20px; }
-#flavours { position: absolute; inset: auto 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-#flavours label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; background: #fff; border: 2px solid transparent; font: 400 .8125rem var(--mono); cursor: pointer; }
-#flavours label:has(:checked) { border-color: #000; }
-#flavours label:has(:focus-visible) { outline: 3px solid #000; outline-offset: 2px; }
-#flavours input { position: absolute; opacity: 0; }
-#flavours i { width: 20px; height: 20px; border: 2px solid #000; border-radius: 50%; }
-.loop svg { width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+/* 3d and pages: two live slabs, edge to edge --------------------------------- */
+.also { padding-bottom: clamp(28px, 4vw, 56px); }
+.slab { display: grid; grid-template-columns: 1.35fr 1fr; border-top: 3px solid #000; } .slab.flip { grid-template-columns: 1fr 1.35fr; } .slab.flip .stand { order: 2; }
+.stand { position: relative; height: clamp(420px, 78svh, 760px); background: var(--case, #ffd6b8); transition: background .3s; } .stand canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .stand canvas:active { cursor: grabbing; } .stand canvas:focus-visible { outline-offset: -8px; }
+.pitch-in { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: clamp(28px, 4vw, 64px) var(--edge); border-left: 3px solid #000; } .flip .pitch-in { border-left: 0; border-right: 3px solid #000; }
+.pitch-in h3 { font-size: clamp(2.5rem, 5.4vw, 5.2rem); font-weight: 640; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+.tubrow { display: flex; align-items: center; gap: clamp(8px, 4vw, 64px); min-height: 300px; padding: 0 var(--edge) 0 clamp(0px, 4vw, 80px); background: #ff9ccb; border-block: 3px solid #000; text-decoration: none; overflow: hidden; } .tubrow img { width: clamp(150px, 27vw, 400px); height: auto; margin: -18px 0; flex: none; }
+.tubrow span { max-width: 40rem; font-size: 1.25rem; font-weight: 540; line-height: 1.35; } .tubrow b { display: block; margin-bottom: 12px; font-size: clamp(2rem, 5vw, 4.8rem); font-weight: 640; letter-spacing: -.045em; line-height: .95; }
+@media (hover: hover) { .tubrow:hover b { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; } }
+.hero .btns { align-items: center; margin-top: 20px; } .hero .prompt { min-height: 0; margin: 0 0 0 16px; }
 .track { fill: none; stroke: #000; stroke-width: 5; }
 .stops circle { fill: #fff; stroke: #000; stroke-width: 5; }
 .names text { font: 500 26px var(--sans); text-anchor: middle; }
@@ -85,13 +74,10 @@
 .words .btns { margin-top: 20px; }
 .words a, .words button { pointer-events: auto; }
 @media (hover: hover) { .words .btn:hover { background: #fff; color: #000; } }
-.things { position: absolute; inset: 0; }
-.thing { position: absolute; top: 0; left: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); cursor: grab; user-select: none; will-change: transform; }
-.thing:active { cursor: grabbing; }
-.thing svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
 @media (max-width: 860px) {
-  .words, .services { grid-template-columns: 1fr; }
-  .side { display: none; }
-  .tag { font-size: .6875rem; }
+  .words { grid-template-columns: 1fr; }
+  .slab, .slab.flip { grid-template-columns: 1fr; } .slab.flip .stand { order: 0; } .stand { height: 56svh; min-height: 340px; } .pitch-in, .flip .pitch-in { border: 0; border-top: 3px solid #000; padding-block: 24px 34px; gap: 14px; }
+  .tubrow { gap: 6px; padding-left: 0; } .tubrow img { width: 44vw; margin-left: -20px; } .tubrow span { font-size: 1.0625rem; padding-block: 22px; } .tubrow b { font-size: 8vw; }
+  .hero .btns { margin-top: 14px; } .hero .btns .btn { flex: 1 1 0; padding-inline: 8px; white-space: nowrap; } .hero .prompt { flex: 1 0 100%; margin: 8px 0 0; white-space: nowrap; }
 }

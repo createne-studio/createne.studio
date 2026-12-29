@@ -1,0 +1,14 @@
+---
+// The whole of 2027 on one line, then the same thing as a table.
+import { holidays } from '../data/calendar.js';
+const day = (iso: string) => (Date.parse(iso) - Date.parse('2027-01-01')) / 864e5, months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const pretty = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const yes = (v: any) => (v === true ? 'yes' : v || 'no');
+---
+<div class="year" aria-hidden="true">
+  {months.map((m, i) => { const a = Date.UTC(2027, i, 1), n = (Date.UTC(2027, i + 1, 1) - a) / 864e5; return <div class="month"><b>{m}</b><div class="days">{Array.from({ length: n }, (_, d) => { const iso = new Date(a + d * 864e5).toISOString().slice(0, 10), h = holidays.find((x) => x.on === iso), soon = holidays.some((x) => x.big && day(x.on) - day(iso) > 0 && day(x.on) - day(iso) <= 14); return <i class:list={[h && 'off', h?.big && 'big', !h && soon && 'soon']} title={h?.name} />; })}</div></div>; })}
+</div>
+<p class="key mono"><span><i class="off"></i>holiday</span><span><i class="off big"></i>the ones brands care about</span><span><i class="soon"></i>two weeks before: be live by now</span></p>
+<div class="table"><table><thead><tr><th>date</th><th>holiday</th><th>malaysia</th><th>singapore</th></tr></thead>
+<tbody>{holidays.map((h) => <tr class:list={[h.big && 'big']}><td>{pretty(h.on)}{h.moon && '*'}</td><td>{h.name}</td><td class:list={[!h.my && 'no']}>{yes(h.my)}</td><td class:list={[!h.sg && 'no']}>{yes(h.sg)}</td></tr>)}</tbody></table></div>
+<p class="mono">* can still move. malaysia marks these as subject to change.</p>

@@ -1,0 +1,39 @@
+---
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import Base from '../layouts/Base.astro';
+import '../styles/open.css';
+import { GITHUB } from '../data/site.js';
+const kb = (n: string) => `${(gzipSync(readFileSync(`packages/${n}/index.js`)).length / 1024).toFixed(1)} KB zipped`;
+const pieces = [
+  { id: 'timbun', means: 'pile up', line: 'circles that fall, bounce, roll and pile up. it does the numbers, you do the drawing.', where: 'the pile at the bottom of our home page', limit: 'no boxes. everything is round, up to about 60 of them.',
+    code: "const pile = createPile({ bounce: 0.3 });\npile.resize(400, 300);\npile.add({ x: 200, y: 0, r: 24 });\npile.step();\n\nfor (const b of pile.bodies) draw(b);" },
+  { id: 'balut', means: 'wrap', line: "wraps a flat picture round a cylinder on a plain canvas. no webgl, so it works on phones that can't show 3d.", where: 'the spare tub, for when 3d fails', limit: 'one or two at a time. it draws a few hundred thin strips for each.',
+    code: "const can = {\n  x: 200, y: 60, r: 90, tall: 180, turn: 0,\n};\nwrap(ctx, label, can);\nshine(ctx, can);" },
+  { id: 'latih', means: 'train', line: 'teaches a tiny brain to play your game. many try, the best ones teach the next round.', where: 'the bot in tangkap', limit: "small games only. please don't put it in a pitch deck as ai.",
+    code: "const mind = brain(4, 6);\nconst lessons = school({ size: mind.size });\n\nfor (let round = 0; round < 40; round++) {\n  const pupils = lessons.next();\n  lessons.learn(pupils.map(playOneGame));\n}" },
+];
+---
+<Base title="Open source: three small JavaScript tools, free | createne" description="A tiny circle physics pile, a label wrapper for 2D canvas, and a trainer for small game bots. MIT, no dependencies, one file each. Try them on the page." trail={[['open source', '/open-source/']]}>
+  <section class="section opening"><h1>take these. they're free.</h1><p class="lede">three small tools we made for this site. one file each, nothing to install, mit licence. the toys below run the exact file you'd get.</p></section>
+  {pieces.map((p) => (
+    <section class="piece" id={p.id}>
+      <div class="toy"><canvas role="img" aria-label={p.line}></canvas>
+        <div class="knobs mono">
+          {p.id === 'timbun' && <><span>tap to add some</span><label>gravity <input id="gravity" type="range" min="-600" max="4000" value="2400" /></label><label>bounce <input id="bounce" type="range" min="0" max="0.9" step="0.01" value="0.32" /></label></>}
+          {p.id === 'balut' && <><label>words <input id="words" type="text" maxlength="16" value="kopi susu" /></label><label>tilt <input id="tilt" type="range" min="0" max="0.6" step="0.01" value="0.17" /></label></>}
+          {p.id === 'latih' && <><span id="lesson" role="status">round 1.</span><label><input id="fast" type="checkbox" /> faster</label><button id="restart" class="btn quiet" type="button">start over</button></>}
+        </div>
+      </div>
+      <div class="about">
+        <h2>{p.id}</h2><p class="mono">malay for "{p.means}"</p>
+        <p class="lede">{p.line}</p>
+        <pre tabindex="0"><code>{p.code}</code></pre>
+        <p class="mono">{kb(p.id)}, no dependencies.<br />we use it for {p.where}.<br />limits: {p.limit}</p>
+        <p class="btns"><button class="btn copy" type="button" data-file={`/open/${p.id}.js`}>copy the file</button><a class="btn quiet" href={`/open/${p.id}.js`}>open it</a></p>
+      </div>
+    </section>
+  ))}
+  <section class="section"><h2>made something with one?</h2><p class="lede" style="margin-top:18px">show me. i'm easily impressed. the code for all three, with notes on every option, is on <a href={GITHUB}>github</a>.</p></section>
+  <script>import '../scripts/open.js';</script>
+</Base>

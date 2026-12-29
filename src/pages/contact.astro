@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/heap.css';
+import '../styles/contact.css';
+import { questions } from '../data/brief.js';
+import { EMAIL, WHATSAPP } from '../data/site.js';
+---
+<Base title="Start a brief for a branded game, 3D viewer or campaign site | createne" description="Tap a few answers and the message writes itself. For marketing teams and agencies in Malaysia and Singapore. You can also just send an email." trail={[['contact', '/contact/']]}>
+  <form class="brief" autocomplete="on">
+    <div class="asks">
+      <h1>tap, and your brief writes itself.</h1>
+      {questions.map((q) => (
+        <fieldset><legend>{q.ask}{q.many && <span class="mono"> pick any</span>}</legend>
+          <div class="chips">{q.options.map(([v]) => <label><input type={q.many ? 'checkbox' : 'radio'} name={q.id} value={v} />{v}</label>)}</div>
+        </fieldset>
+      ))}
+      <fieldset><legend>when does it have to be live?</legend>
+        <div class="chips"><label class="field"><span class="hide">date</span><input type="date" name="when" /></label><label><input type="checkbox" name="soon" />no date yet</label></div><p class="mono hint" id="tight" role="status"></p>
+      </fieldset>
+      <fieldset><legend>what's the budget?</legend>
+        <div class="chips"><label class="field"><span class="hide">budget</span><input type="text" name="budget" placeholder="RM or S$, roughly" maxlength="40" /></label><label><input type="checkbox" name="nobudget" />help me with this</label></div>
+      </fieldset>
+      <fieldset><legend>who are you?</legend>
+        <div class="pair"><label class="field"><span class="mono">brand or agency</span><input type="text" name="brand" maxlength="40" autocomplete="organization" /></label><label class="field"><span class="mono">your name</span><input type="text" name="name" maxlength="40" autocomplete="name" /></label></div>
+        <label class="field wide"><span class="mono">anything else i should know</span><textarea name="more" rows="3" maxlength="700" placeholder="the product, a link, the thing your boss keeps saying"></textarea></label>
+        <label class="tick" id="has-brand" hidden><input type="checkbox" name="link" checked /><span>add a link to the game with <b></b> in it</span></label>
+      </fieldset>
+    </div>
+    <div class="letter">
+      <div class="things" aria-hidden="true"></div>
+      <div class="sheet">
+        <p class="mono to">to: {EMAIL}<br />subject: <span id="subject">an idea</span></p>
+        <output id="message">hi createne,</output><p class="ghost" id="ghost" aria-hidden="true">we're <i>your brand</i>, and we'd like <i>a game</i>, for <i>hari raya</i>. it has to be live by <i>a date that's far too soon</i>.</p>
+      </div>
+      <p class="btns"><a class="btn" id="mail" href={`mailto:${EMAIL}`}>open it in my email</a>{WHATSAPP && <a class="btn" id="whatsapp" data-number={WHATSAPP} href={`https://wa.me/${WHATSAPP}`}>send on whatsapp</a>}<button class="btn quiet" id="copy" type="button">copy it</button></p>
+      <p class="mono small">nothing is sent until you press send in your own email. this page doesn't keep a copy.</p>
+    </div>
+  </form>
+  <button class="peek" type="button" hidden><span></span><b class="mono">see it</b></button>
+  <script>import '../scripts/contact.js';</script>
+</Base>

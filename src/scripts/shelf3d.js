@@ -3,7 +3,7 @@ import {
   BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   NoToneMapping, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, SRGBColorSpace, TorusGeometry, WebGLRenderer,
 } from 'three';
-import { soften, studio, shade } from './tub3d.js';
+import { soften, studio, blob } from './tub3d.js';
 
 const TAU = Math.PI * 2, mat = (o) => new MeshStandardMaterial(o), spin = (pts, m, r = 0.03, n = 72) => new Mesh(new LatheGeometry(soften(pts, r), n), m);
 
@@ -49,7 +49,7 @@ export function makeShelf(canvas) {
     const straw = new Mesh(new CylinderGeometry(0.075, 0.075, 2.7, 24), white); g.add(straw);
     packs.boba = { g, tall: 2.4, wide: 1.6, room: 1.5, open: (k) => { const p = k < 0.35 ? k / 0.35 * 0.2 : 0.2 + (k - 0.35) / 0.65 * 0.8; straw.visible = k > 0.01; straw.position.set(0.16, 4.7 - p * 2.35, 0.05); straw.rotation.z = -0.13; } };
   }
-  const shadow = shade(3.6); scene.add(shadow);
+  const shadow = blob(3.6); scene.add(shadow);
   let W = 0, H = 0, now = 'can', sharp = Math.min(2, devicePixelRatio || 1);
   for (const k of ['can', 'bottle', 'box', 'boba']) { packs[k].g.visible = k === now; scene.add(packs[k].g); }
   const picture = (el) => { const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; }, wear = (m, el) => { m.map?.dispose(); m.map = picture(el); m.needsUpdate = true; };

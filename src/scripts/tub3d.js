@@ -28,10 +28,10 @@ export function studio(renderer) {
 }
 
 // Soft shadow: a blurred blob on the floor is far cheaper than a real one
-export function shade(size) {
-  const blob = document.createElement('canvas'); blob.width = blob.height = 128; const b = blob.getContext('2d'), g = b.createRadialGradient(64, 64, 20, 64, 64, 64);
+export function blob(size) {
+  const el = document.createElement('canvas'); el.width = el.height = 128; const b = el.getContext('2d'), g = b.createRadialGradient(64, 64, 20, 64, 64, 64);
   [[0, 0.6], [0.5, 0.34], [0.72, 0.09], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(0,0,0,${a})`)); b.fillStyle = g; b.fillRect(0, 0, 128, 128);
-  const m = new Mesh(new PlaneGeometry(size, size), new MeshBasicMaterial({ map: new CanvasTexture(blob), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.005; return m;
+  const m = new Mesh(new PlaneGeometry(size, size), new MeshBasicMaterial({ map: new CanvasTexture(el), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.005; return m;
 }
 
 export function makeTub(canvas) {
@@ -67,7 +67,7 @@ export function makeTub(canvas) {
   const cup = new Mesh(new LatheGeometry(soften([[0, 0], [0.21, 0], [0.25, 0.3], [0.225, 0.3], [0.19, 0.03], [0, 0.03]], 0.02, 3), 40), new MeshStandardMaterial({ color: 0xbaf300, roughness: 0.4, side: DoubleSide }));
   const grip = new Mesh(new BoxGeometry(0.62, 0.03, 0.13), tint); grip.position.set(0.52, 0.275, 0); cup.material = tint.clone(); cup.material.side = DoubleSide; scoop.add(cup, grip); scoop.children.forEach((m) => { m.position.x -= 0.25; });
 
-  const shadow = shade(3.4); scene.add(shadow);
+  const shadow = blob(3.4); scene.add(shadow);
 
   const spot = new Vector3(); let W = 0, H = 0, sharp = Math.min(2, devicePixelRatio || 1);
   const me = {

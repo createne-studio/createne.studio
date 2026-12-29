@@ -1,5 +1,5 @@
 // Four small things to do, one per date. Each has: reset, tap, drag, step, paint and done.
-import { createPile } from './pile.js';
+import { createPile } from '../../packages/timbun/index.js';
 import { box, clamp, dot, fill, lerp, line, mix, oval, path, stamp, TAU } from '../games/kit.js';
 
 /* chinese new year: a pile of mandarin oranges ----------------------------- */
@@ -61,7 +61,7 @@ function kolam() {
     drag(x, y, px, py) { const d = Math.hypot(x - px, y - py); stroke([px, py], [x, y], colors[count % colors.length]); far += d; own += d; if (own > 60) { own = 0; return [380 + (far * 0.7) % 500, 0.035]; } return false; },
     step(dt) { t += dt; },
     paint(c) { const [mx, my] = mid(), gap = clamp(w / 26, 22, 40); c.fillStyle = 'rgba(255,255,255,.2)'; for (let y = my % gap; y < h; y += gap) for (let x = mx % gap; x < w; x += gap) c.fillRect(x - 1.5, y - 1.5, 3, 3); if (ink) c.drawImage(ink, 0, 0, w, h); },
-    get done() { return far > Math.min(w, h) * 2.6; },
+    get done() { return far > Math.min(w, h) * 1.5; },
   };
 }
 

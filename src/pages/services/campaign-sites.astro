@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/services.css';
 import ServiceRest from '../../components/ServiceRest.astro';
-import { service } from '../../data/services.js';
+import { service, about } from '../../data/services.js';
 import { dates } from '../../data/calendar.js';
 const s = service('sites');
 ---
-<Base title={s.title} description={s.description}>
-  <section class="lead">
+<Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
+  <section class="lead opening">
     <h1>one page. one job.</h1>
     <p class="lede">a campaign page needs something to do on it, and a reason to do it today. pick a date and play with the page.</p>
     <fieldset class="pick"><legend class="hide">date</legend>{dates.map((d, i) => <label><input type="radio" name="date" value={d.id} checked={!i} />{d.id === 'tuesday' ? 'any old tuesday' : d.name}</label>)}</fieldset>
@@ -17,7 +17,7 @@ const s = service('sites');
     <div class="site" style="--ground:#d3202f;--ink:#fff" data-toy="cny">
       <canvas role="img" aria-label="A small thing to play with, made for the date you picked"></canvas>
       <div class="say"><h2 id="head">stack the oranges.</h2><p id="hint">tap anywhere to drop one.</p><p id="count" class="mono"></p></div>
-      <div class="won" role="status" hidden><b id="wonhead"></b><p>they did something, so now they get something. your voucher goes here, then the way to your shop.</p><button class="btn quiet" id="again" type="button">start again</button></div>
+      <div class="won" role="status" hidden><b id="wonhead"></b><p>they did something, so now they get something. your voucher goes here, then the way to your shop.</p><p class="btns"><button class="btn" id="keep" type="button" hidden>save my kolam</button><button class="btn quiet" id="again" type="button">start again</button></p></div>
     </div>
   </div>
   <section class="jobs section">

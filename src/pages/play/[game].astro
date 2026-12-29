@@ -8,9 +8,10 @@ import Cabinet from '../../components/Cabinet.astro';
 import { games } from '../../data/games.js';
 export const getStaticPaths = () => games.map((g) => ({ params: { game: g.id }, props: { g } }));
 const { g } = Astro.props;
+const ld = [{ '@type': ['VideoGame', 'WebApplication'], name: g.name, description: g.description, url: `https://createne.studio/play/${g.id}/`, image: `https://createne.studio/share/play-${g.id}.jpg`, applicationCategory: 'Game', operatingSystem: 'Any, in a web browser', gamePlatform: 'Web browser', playMode: 'SinglePlayer', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'MYR' }, author: { '@id': 'https://createne.studio/#studio' } }];
 ---
-<Base title={`${g.title} | createne`} description={g.description} color={g.bg} bare>
-  <Cabinet game={g} home><a slot="more" href="/your-brand/">put your brand in it</a></Cabinet>
+<Base title={`${g.title} | createne`} description={g.description} color={g.bg} bare trail={[['arcade', '/arcade/'], [g.name, `/play/${g.id}/`]]} ld={ld}>
+  <Cabinet game={g} home><Fragment slot="more"><a href="/your-brand/">put your brand in it</a><a href="/contact/?want=games">get one made</a></Fragment></Cabinet>
   <script>
     import { cabinet } from '../../scripts/play.js';
     import * as brand from '../../scripts/brand.js';

@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node --test tests/site.check.js"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

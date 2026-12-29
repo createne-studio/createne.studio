@@ -8,7 +8,7 @@ const flavours = [
   { name: 'teh tarik', color: '#e8955a', says: 'no tea was pulled.' },
 ];
 ---
-<Base title="The tub: a 3D product launch page demo | createne" description="A dead-serious 3D launch page for createne, a supplement that doesn't exist. Turn it, open it, shake it. It's a demo of what we can do for a real product." color="#baf300">
+<Base title="The tub: a 3D product launch page demo | createne" description="A dead-serious 3D launch page for createne, a supplement that doesn't exist. Turn it, open it, shake it. It's a demo of what we can do for a real product." color="#baf300" trail={[['the tub', '/tub/']]}>
   <div class="launch">
     <div class="hold"><img class="poster" src="/tub.webp" width="640" height="640" alt="" /><canvas class="stage" tabindex="0" role="img" aria-label="A tub of createne in 3D. Drag it, or use the left and right arrow keys, to turn it."></canvas></div>
     <section class="act" data-pose="hero">
@@ -50,7 +50,7 @@ const flavours = [
       <h2>the tub isn't real. the page is.</h2>
       <p class="lede">you've just spent <span id="spent">a while</span> with an empty tub. your product has something in it.</p>
       <label class="mine"><span class="mono">see your name on it</span><input id="yours" type="text" maxlength="18" placeholder="your product" autocomplete="off" spellcheck="false" /></label>
-      <p class="btns"><a class="btn" href="/#contact">make one for my product</a></p>
+      <p class="btns"><a class="btn" href="/contact/?want=viewers">make one for my product</a></p>
     </section>
   </div>
   <script>import '../scripts/launch.js';</script>

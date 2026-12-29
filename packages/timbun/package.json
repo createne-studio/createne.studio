@@ -1,0 +1,20 @@
+{
+  "name": "timbun",
+  "version": "0.1.0",
+  "description": "Circles that fall, bounce, roll and pile up. No drawing, no dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/createne-studio/createne.studio.git",
+    "directory": "packages/timbun"
+  },
+  "homepage": "https://createne.studio/open-source/"
+}

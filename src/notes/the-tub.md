@@ -18,4 +18,8 @@ We wanted to show what a 3D launch page feels like. We didn't have a product, so
 
 **Part three, the embarrassing one.** Halfway down the page, all the words vanished. Only on phones. We blamed the computer for being slow. It wasn't slow. A few small labels had been pushed off the side of the screen, the phone zoomed out to fit them, and every measurement after that was wrong.
 
-**The one nobody would have told us about.** Some phones can't show 3D, so there's a flat tub as a spare. The spare was broken. We only know because we switched 3D off and looked. If your site has a plan B, open it once.
+**The two we almost missed.** Some phones can't show 3D, so there's a flat tub as a spare. First the spare was broken, and we only knew because we switched 3D off and looked.
+
+So we fixed the spare. Then, a few pages later, a small change broke the real one. The spare stepped in, quietly and politely, and the page looked fine. It looked so fine that we took its picture for the share card. We only caught it on a second look round the whole site.
+
+Now the page says so when 3D is off, and a check fails if it isn't running. If your site has a plan B, open it once. Then make sure it isn't the only thing running.
