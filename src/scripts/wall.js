@@ -42,10 +42,11 @@ function plain(canvas, { size, draw, color }) {
   };
   function frame(dt) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; cols = Math.max(12, Math.round(w / size)); cell = w / cols; rows = Math.ceil(h / cell); canvas.width = cols; canvas.height = rows; canvas.parentElement.style.setProperty('--cell', `${cell}px`); }
-    me.time += dt; if (me.front < 1e4) { me.front += dt * (46 + me.front * 1.1); if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
+    me.time += dt; if (me.front < 1e4) { me.front += (me.real ?? dt) * (46 + me.front * 1.1); me.real = null; if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
     c.fillStyle = me.was; c.fillRect(0, 0, cols, rows); c.save(); if (me.front < 1e4) { c.beginPath(); c.arc(me.slot[0] * cols, me.slot[1] * rows, me.front, 0, 7); c.clip(); } c.fillStyle = me.color; c.fillRect(0, 0, cols, rows); draw(c, cols, rows, dt, me); c.restore();
   }
-  const loop = (t) => { if (!seen) return; requestAnimationFrame(loop); const gap = t - last; if (gap < 30) return; last = t; frame(Math.min(0.05, gap / 1000)); };
+  // The game may slow down on a slow phone, but the wave keeps real time: the words are waiting for it
+  const loop = (t) => { if (!seen) return; requestAnimationFrame(loop); const gap = t - last; if (gap < 30) return; last = t; me.real = Math.min(0.4, gap / 1000); frame(Math.min(0.05, gap / 1000)); };
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting && !calm; if (e.isIntersecting && calm) frame(0); if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }).observe(canvas); if (calm) new ResizeObserver(() => frame(0)).observe(canvas);
   return me;
 }
@@ -77,7 +78,7 @@ export function wall(canvas, { size = 15, draw, color = '#0c0c0c' }) {
   function frame(dt) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     if (w !== W || h !== H) { W = w; H = h; canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); gl.viewport(0, 0, canvas.width, canvas.height); cols = Math.max(12, Math.round(w / size)); cell = w / cols; rows = Math.ceil(h / cell); small.width = cols; small.height = rows; }
-    me.time += dt; if (me.front < 1e4) { me.front += dt * (46 + me.front * 1.1); if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
+    me.time += dt; if (me.front < 1e4) { me.front += (me.real ?? dt) * (46 + me.front * 1.1); me.real = null; if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
     for (const r of me.rings) r[2] += dt * 0.95; me.rings = me.rings.filter((r) => r[2] < 1);
     c.fillStyle = me.color; c.fillRect(0, 0, cols, rows); draw(c, cols, rows, dt, me);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);
@@ -87,7 +88,7 @@ export function wall(canvas, { size = 15, draw, color = '#0c0c0c' }) {
   }
   // Runs only while you can see it. A slow phone gets fewer dots, then half the frames.
   let seen = false, last = 0, slow = 0, skip = false, odd = false;
-  const loop = (t) => { if (!seen) return; requestAnimationFrame(loop); const gap = t - last; if (skip && (odd = !odd)) return; last = t; slow = gap > (skip ? 40 : 24) ? slow + 1 : Math.max(0, slow - 1); if (slow > 30) { slow = 0; if (sharp > 1) { sharp = Math.max(1, sharp - 0.25); W = 0; } else skip = true; } me.touch += ((me.held ? 1 : 0) - me.touch) * Math.min(1, gap / 120); frame(Math.min(0.05, gap / 1000)); };
+  const loop = (t) => { if (!seen) return; requestAnimationFrame(loop); const gap = t - last; if (skip && (odd = !odd)) return; last = t; slow = gap > (skip ? 40 : 24) ? slow + 1 : Math.max(0, slow - 1); if (slow > 30) { slow = 0; if (sharp > 1) { sharp = Math.max(1, sharp - 0.25); W = 0; } else skip = true; } me.touch += ((me.held ? 1 : 0) - me.touch) * Math.min(1, gap / 120); me.real = Math.min(0.4, gap / 1000); frame(Math.min(0.05, gap / 1000)); };
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { last = performance.now(); if (calm) { frame(0.016); new ResizeObserver(() => frame(0)).observe(canvas); seen = false; } else requestAnimationFrame(loop); } }).observe(canvas);
   canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); me.ptr = [e.clientX - b.left, e.clientY - b.top]; me.held = true; }); canvas.addEventListener('pointerleave', () => { me.held = false; });
   return me;
