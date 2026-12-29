@@ -11,7 +11,7 @@ You've been asked for a number by Friday. The honest answer is "it depends", whi
 
 ## The big ones
 
-| | Costs less | Costs more |
+| What | Costs less | Costs more |
 |---|---|---|
 | **the game** | one that exists, in your brand | a new one, made for you |
 | **the prize** | one voucher everybody gets | a different code for each winner |

@@ -6,13 +6,15 @@ import { things } from './things.js';
 import * as brand from './brand.js';
 
 const $ = (q) => document.querySelector(q), form = $('.brief'), letter = $('.letter'), pile = heap(letter, $('.letter .things')), message = $('#message'), mail = $('#mail'), wa = $('#whatsapp');
-const given = new Set(); let n = 0;
+const given = new Set(), peek = $('.peek'); let n = 0, letterSeen = false;
+new IntersectionObserver(([e]) => { letterSeen = e.isIntersecting; update(); }, { rootMargin: '0px 0px -90px' }).observe(letter); peek.addEventListener('click', () => letter.scrollIntoView({ behavior: 'smooth' }));
 const read = () => { const f = new FormData(form), a = Object.fromEntries(f); a.then = f.getAll('then'); a.link = a.link && brand.get()?.mine ? brand.linkFor('/your-brand/').replace(location.origin, 'https://createne.studio') : null; return a; };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 function update() {
   const a = read(), text = write(a); message.textContent = text; $('#subject').textContent = subject(a);
   mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject(a))}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`; if (wa) wa.href = `https://wa.me/${wa.dataset.number}?text=${encodeURIComponent(text)}`;
+  const said = ['want', 'for', 'when', 'budget', 'brand', 'more'].some((k) => a[k]) || a.then.length || a.soon || a.nobudget; $('#ghost').hidden = !!said; if (!said && !a.name) message.textContent = 'hi createne,'; peek.hidden = !said || letterSeen; const body = text.split('\n').filter((l) => l && !/^hi createne|^\(your name/.test(l)); peek.firstElementChild.textContent = body.length ? `…${body.join(' ').slice(-74)}` : '';
   const left = a.when ? daysTo(a.when, today()) : null; $('#tight').textContent = left === null ? '' : left < 0 ? "that's in the past. i'm good, but not that good." : left < 14 ? `that's ${left} ${left === 1 ? 'day' : 'days'} away. tell me anyway, i'll say honestly if it can't be done.` : `${left} days from today.`;
   // Every question you answer drops something into the pile
   for (const k of ['want', 'for', 'when', 'budget', 'brand', 'name', 'more']) if (a[k] && !given.has(k)) { given.add(k); drop(); } if (a.then.length && !given.has('then')) { given.add('then'); drop(); }

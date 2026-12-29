@@ -15,7 +15,7 @@ const pieces = [
 ];
 ---
 <Base title="Open source: three small JavaScript tools, free | createne" description="A tiny circle physics pile, a label wrapper for 2D canvas, and a trainer for small game bots. MIT, no dependencies, one file each. Try them on the page." trail={[['open source', '/open-source/']]}>
-  <section class="section"><h1>take these. they're free.</h1><p class="lede" style="margin-top:18px">three small tools we made for this site. one file each, nothing to install, mit licence. the toys below run the exact file you'd get.</p></section>
+  <section class="section opening"><h1>take these. they're free.</h1><p class="lede">three small tools we made for this site. one file each, nothing to install, mit licence. the toys below run the exact file you'd get.</p></section>
   {pieces.map((p) => (
     <section class="piece" id={p.id}>
       <div class="toy"><canvas role="img" aria-label={p.line}></canvas>
@@ -28,7 +28,7 @@ const pieces = [
       <div class="about">
         <h2>{p.id}</h2><p class="mono">malay for "{p.means}"</p>
         <p class="lede">{p.line}</p>
-        <pre><code>{p.code}</code></pre>
+        <pre tabindex="0"><code>{p.code}</code></pre>
         <p class="mono">{kb(p.id)}, no dependencies.<br />we use it for {p.where}.<br />limits: {p.limit}</p>
         <p class="btns"><button class="btn copy" type="button" data-file={`/open/${p.id}.js`}>copy the file</button><a class="btn quiet" href={`/open/${p.id}.js`}>open it</a></p>
       </div>

@@ -24,14 +24,14 @@ import { EMAIL } from '../data/site.js';
       <svg class="wires" aria-hidden="true"></svg>
       <figure id="w-game"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>a game, playing itself</figcaption></figure>
       <figure id="w-brain"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>its bot, thinking</figcaption></figure>
-      <button class="hub" type="button" aria-label="Press the big C to make something"><BigC /></button>
+      <button class="hub" type="button" aria-label="Press the big C to make something"><BigC /><span class="mono press" aria-hidden="true">press me</span></button>
       <figure id="w-tub"><div class="screen"><canvas aria-label="A tub of createne. Drag to turn it."></canvas></div><figcaption>a product you can turn</figcaption></figure>
       <figure id="w-made"><div class="screen slot"></div><figcaption>the last thing you made</figcaption></figure>
     </div>
   </section>
 
   <section class="games" id="play">
-    <div class="section intro"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
+    <div class="section intro opening"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
     <Arcade />
   </section>
 

@@ -23,6 +23,8 @@
 .hub svg { width: 66%; }
 @media (hover: hover) { .hub:hover .jaw { transform: rotate(-6deg); } }
 .hub:active { background: var(--soft); }
+.press { position: absolute; left: 50%; bottom: -14px; padding: 5px 11px 6px; background: #000; color: #fff; transform: translateX(-50%); white-space: nowrap; transition: opacity .2s; } .found .press { opacity: 0; }
+@media (max-width: 860px) { .press { bottom: -8px; font-size: .75rem; padding: 3px 8px 4px; } }
 
 @media (min-width: 1000px) {
   .hero { height: max(clamp(670px, 54vw, 940px), min(100svh - 108px, 940px)); }
