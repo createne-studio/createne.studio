@@ -33,9 +33,26 @@ void main() {
 
 export const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
-// draw(ctx, cols, rows, dt, me) paints the tiny picture. Returns null if there's no WebGL.
+// No WebGL on this device? The same tiny picture, simply stretched. No bevels, but the game still works.
+function plain(canvas, { size, draw, color }) {
+  const c = canvas.getContext('2d'); if (!c) return null; let cols = 0, rows = 0, cell = size, W = 0, H = 0, seen = false, last = 0; canvas.classList.add('plain');
+  const me = {
+    plain: true, get cols() { return cols; }, get rows() { return rows; }, get cell() { return cell; }, color, was: color, front: 1e4, slot: [0.7, 0.45], ptr: [-999, -999], time: 0, ring() {}, frame,
+    flood(next, point, then) { me.due?.(); me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; if (then) { me.far = Math.hypot(point[0] - me.slot[0] * W, point[1] - me.slot[1] * H) / cell; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; } frame(0); if (calm) me.due?.(); },
+  };
+  function frame(dt) {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; cols = Math.max(12, Math.round(w / size)); cell = w / cols; rows = Math.ceil(h / cell); canvas.width = cols; canvas.height = rows; canvas.parentElement.style.setProperty('--cell', `${cell}px`); }
+    me.time += dt; if (me.front < 1e4) { me.front += dt * (46 + me.front * 1.1); if (me.due && me.front > me.far) me.due(); if (me.front > cols * 1.6 + rows) { me.front = 1e4; me.was = me.color; } }
+    c.fillStyle = me.was; c.fillRect(0, 0, cols, rows); c.save(); if (me.front < 1e4) { c.beginPath(); c.arc(me.slot[0] * cols, me.slot[1] * rows, me.front, 0, 7); c.clip(); } c.fillStyle = me.color; c.fillRect(0, 0, cols, rows); draw(c, cols, rows, dt, me); c.restore();
+  }
+  const loop = (t) => { if (!seen) return; requestAnimationFrame(loop); const gap = t - last; if (gap < 30) return; last = t; frame(Math.min(0.05, gap / 1000)); };
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting && !calm; if (e.isIntersecting && calm) frame(0); if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }).observe(canvas); if (calm) new ResizeObserver(() => frame(0)).observe(canvas);
+  return me;
+}
+
+// draw(ctx, cols, rows, dt, me) paints the tiny picture. Returns null only if the device can't draw at all.
 export function wall(canvas, { size = 15, draw, color = '#0c0c0c' }) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return null;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return plain(canvas, { size, draw, color });
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   let u, small = document.createElement('canvas'), c = small.getContext('2d', { willReadFrequently: true }), cols = 0, rows = 0, cell = size, sharp = Math.min(1.5, devicePixelRatio || 1), W = 0, H = 0;
   function boot() {
