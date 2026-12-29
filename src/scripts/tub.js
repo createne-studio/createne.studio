@@ -11,13 +11,13 @@ export const flavours = [
   { name: 'teh tarik', color: '#e8955a' },
 ];
 
-function label({ name, color, brand = '', logo = null }) {
-  const el = document.createElement('canvas'); el.width = 1680; el.height = 440;
+export function label({ name, color, brand = '', logo = null }, k = 1) {
+  const el = document.createElement('canvas'); el.width = 1680 * k; el.height = 440 * k;
   const c = el.getContext('2d'), say = (t, x, y, size, weight = 700) => { c.font = `${weight} ${size}px "Gabarito Variable", sans-serif`; c.fillText(t, x, y); };
-  c.fillStyle = color; c.fillRect(0, 0, 1680, 440);
+  c.scale(k, k); c.fillStyle = color; c.fillRect(0, 0, 1680, 440);
   c.fillStyle = '#000'; c.fillRect(0, 388, 1680, 52);
   c.textAlign = 'center';
-  if (logo) { const k = Math.min(460 / logo.width, 230 / logo.height); if (logo.plate) { c.fillStyle = logo.plate; c.fillRect(840 - logo.width * k / 2 - 14, 40, logo.width * k + 28, logo.height * k + 28); } c.drawImage(logo, 840 - logo.width * k / 2, 54, logo.width * k, logo.height * k); }
+  if (logo) { const z = Math.min(460 / logo.width, 230 / logo.height), lw = logo.width * z, lh = logo.height * z; if (logo.plate) { c.fillStyle = logo.plate; c.fillRect(840 - lw / 2 - 14, 40, lw + 28, lh + 28); } c.drawImage(logo, 840 - lw / 2, 54, lw, lh); }
   else if (brand) { c.fillStyle = onTop(color); c.font = '800 118px "Gabarito Variable", sans-serif'; const wide = c.measureText(brand).width, z = Math.min(1, 560 / wide); say(brand, 840, 230, 118 * z, 800); }
   else { c.save(); c.translate(755, 26); c.scale(0.4, 0.4); c.lineJoin = 'round'; c.fill(BASE); c.fillStyle = '#fff'; c.fill(LID); c.lineWidth = 16; c.stroke(LID); c.restore(); c.fillStyle = '#000'; say('createne', 840, 254, 118, 800); }
   c.fillStyle = '#000';
@@ -34,7 +34,7 @@ function drum(c, x, y, r, tall, m) {
 }
 
 export function tub(canvas) {
-  let angle = -0.35, spin = 0.5, held = false, flavour = 0, wraps = flavours.map(label);
+  let angle = -0.35, spin = 0.5, held = false, flavour = 0, wraps = flavours.map((f) => label(f));
   let own = null, tint = null;
   const paint = () => {
     const { c, w, h } = fit(canvas), wrap = own ?? wraps[flavour];
@@ -65,6 +65,6 @@ export function tub(canvas) {
     canvas.addEventListener('pointermove', move); canvas.addEventListener('lostpointercapture', drop);
   });
   canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (d) { e.preventDefault(); angle += d; paint(); } });
-  document.fonts?.load('800 100px "Gabarito Variable"').then(() => { wraps = flavours.map(label); paint(); });
+  document.fonts?.load('800 100px "Gabarito Variable"').then(() => { wraps = flavours.map((f) => label(f)); paint(); });
   return { dress(look) { if (look?.main !== tint) angle = -0.45; own = look ? label({ name: '', color: look.main, brand: look.name || 'your brand', logo: look.logo }) : null; tint = look?.main ?? null; paint(); }, get flavour() { return flavour; }, pick(i) { flavour = i % flavours.length; paint(); } };
 }

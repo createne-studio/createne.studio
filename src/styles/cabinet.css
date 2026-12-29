@@ -35,11 +35,11 @@
 .rivals label { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; min-height: 44px; padding: 2px 12px; border: 2px solid var(--ink); text-align: left; cursor: pointer; }
 .rivals label:has(:checked) { background: var(--key); } .rivals input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); } .rivals span { text-align: right; font-size: .9375rem; }
 .big { width: 100%; min-height: 58px; margin-top: 14px; padding: 8px 14px 10px; background: var(--ink); color: #fff; border: 0; font-size: calc(1.6rem * var(--size)); }
-.big:hover { background: #000; }
+@media (hover: hover) { .big:hover { background: #000; } }
 .small { margin-top: 8px; font-size: .9375rem; }
 .card .line { font-size: 1.1875rem; font-weight: 600; }
 .voucher { margin: 14px 0; padding: 14px; background: var(--key); border: 3px dashed var(--ink); } .voucher b { display: block; margin-bottom: 5px; font-size: calc(1.4rem * var(--size)); } .voucher span { font-size: .9375rem; line-height: 1.3; }
 .nudge { margin-top: 10px; }
-.plain { width: 100%; min-height: 50px; margin-top: 6px; background: none; border: 3px solid var(--ink); font-weight: 600; } .plain:hover { background: var(--key); }
+.plain { width: 100%; min-height: 50px; margin-top: 6px; background: none; border: 3px solid var(--ink); font-weight: 600; } @media (hover: hover) { .plain:hover { background: var(--key); } }
 .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 6px; font-weight: 600; } .more a { padding: 9px 0; }
 @media (max-height: 700px) { .presents { margin: -14px -18px 8px; padding: 8px; } .thumb { height: 60px; margin-bottom: 4px; } .card { padding: 14px 18px 12px; } .dare { margin: -14px -18px 10px; } }
