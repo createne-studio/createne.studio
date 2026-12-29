@@ -57,6 +57,6 @@ export function tub(canvas) {
     canvas.addEventListener('pointermove', move); canvas.addEventListener('lostpointercapture', drop);
   });
   canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (d) { e.preventDefault(); angle += d; paint(); } });
-  document.fonts?.load('800 100px "Gabarito Variable"').then(() => { wraps = flavours.map((f) => label(f)); paint(); });
+  document.fonts?.load('800 100px "Gabarito Variable"').catch(() => {}).then(() => { wraps = flavours.map((f) => label(f)); paint(); });
   return { dress(look) { if (look?.main !== tint) angle = -0.45; own = look ? label({ name: '', color: look.main, brand: look.name || 'your brand', logo: look.logo }) : null; tint = look?.main ?? null; paint(); }, get flavour() { return flavour; }, pick(i) { flavour = i % flavours.length; paint(); } };
 }

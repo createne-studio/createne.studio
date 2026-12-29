@@ -20,7 +20,7 @@ const $ = (q) => document.querySelector(q), SANS = '"Gabarito Variable", sans-se
 { // balut
   const canvas = $('#balut canvas'), text = $('#words'); let label, turn = -0.5, tilt = 0.17, held = false;
   const print = () => { label = document.createElement('canvas'); label.width = 1600; label.height = 420; const c = label.getContext('2d'); c.fillStyle = '#baf300'; c.fillRect(0, 0, 1600, 420); c.fillStyle = '#000'; for (let i = 0; i < 40; i++) c.fillRect(i * 40, 0, 20, 34), c.fillRect(i * 40 + 20, 386, 20, 34); const t = text.value || 'your label'; for (const x of [400, 1200]) { c.font = `800 150px ${SANS}`; const w = c.measureText(t).width; c.font = `800 ${Math.min(150, 150 * 600 / w)}px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, 215); } };
-  print(); document.fonts?.load(`800 150px ${SANS}`).then(print); text.addEventListener('input', print); $('#tilt').addEventListener('input', (e) => { tilt = +e.target.value; });
+  print(); document.fonts?.load(`800 150px ${SANS}`).catch(() => {}).then(print); text.addEventListener('input', print); $('#tilt').addEventListener('input', (e) => { tilt = +e.target.value; });
   run(canvas, (dt) => { if (!held && !calm) turn += dt * 0.5; }, () => {
     const { c, w, h } = fit(canvas), r = Math.min(w * 0.3, h * 0.31), can = { x: w / 2, y: h * 0.5 - r * 0.62, r, tall: r * 1.3, turn: turn + Math.PI / 2, tilt }; c.clearRect(0, 0, w, h);
     c.beginPath(); c.ellipse(can.x, can.y + can.tall + r * tilt, r * 1.15, r * (tilt + 0.05), 0, 0, TAU); c.fillStyle = 'rgba(0,0,0,.14)'; c.fill();
