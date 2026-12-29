@@ -6,7 +6,7 @@ about: tangkap
 demo: /play/tangkap/
 line: we let a bot teach itself to catch ketupat. halfway through, it forgot how.
 fig: curve
-caption: average score after each batch of practice, tested on 60 rounds the bot had never seen. a perfect round is about 43.
+caption: average score after each batch of practice, tested on 60 rounds the bot had never seen. the dip is around round 2,000.
 ---
 Tangkap is a game about catching ketupat. You need someone to play against, and we didn't want to fake it with a rival who just rolls dice.
 

@@ -17,11 +17,11 @@ const squiggle = 'M22 4C44 40 74 -14 98 26S136 40 152 14';
   {id === 'curve' && <>
     <path d="M60 40H880" stroke="#000" stroke-width="2" stroke-dasharray="4 7"/><text x="880" y="30" text-anchor="end">perfect, about 43</text>
     <path d={curve.map(([n, v], i) => `${i ? 'L' : 'M'}${r1(cx(n))} ${r1(cy(v))}`).join('')} fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
-    {[[1200, 26, '1,200 rounds: 26', 14, -14], [2000, 13.6, '2,000 rounds: 13.6. oh no', 16, 26], [35600, 38.6, '35,600: 38.6', -40, 48]].map(([n, v, t, dx, dy]: any) => <><circle cx={cx(n)} cy={cy(v)} r="10" fill="#baf300" stroke="#000" stroke-width="4"/><text x={cx(n) + dx} y={cy(v) + dy} text-anchor={dx < 0 ? 'end' : 'start'}>{t}</text></>)}
+    {[[1200, 26, '26', -4, -24], [2000, 13.6, '13.6. oh no', 16, 26], [35600, 38.6, '38.6', -40, 48]].map(([n, v, t, dx, dy]: any) => <><circle cx={cx(n)} cy={cy(v)} r="10" fill="#baf300" stroke="#000" stroke-width="4"/><text x={cx(n) + dx} y={cy(v) + dy} text-anchor={dx < -9 ? 'end' : 'start'}>{t}</text></>)}
     <path d="M60 340H880" stroke="#000" stroke-width="4"/><text x="60" y="370">0 rounds of practice</text><text x="880" y="370" text-anchor="end">44,000</text>
   </>}
   {id === 'hold' && <>
-    {bars.map(([s, m], i) => <><rect x={60 + i * 59} y={r1(340 - m / top * 280)} width="50" height={r1(Math.max(4, m / top * 280))} fill={m ? '#baf300' : '#000'} stroke="#000" stroke-width="3"/><text x={85 + i * 59} y="368" text-anchor="middle">{s}s</text>{(m === top || !m) && <text x={85 + i * 59} y={r1(328 - m / top * 280)} text-anchor="middle">{m ? `${m} m` : 'dry'}</text>}</>)}
+    {bars.map(([s, m], i) => <><rect x={60 + i * 59} y={r1(340 - m / top * 270)} width="50" height={r1(Math.max(4, m / top * 270))} fill={m ? '#baf300' : '#000'} stroke="#000" stroke-width="3"/><text x={85 + i * 59} y="368" text-anchor="middle">{s}s</text>{(m === top || !m) && <text x={85 + i * 59} y={r1(328 - m / top * 280)} text-anchor="middle">{m ? `${m.toLocaleString('en')} m` : 'dry'}</text>}</>)}
   </>}
   {id === 'flick' && <>
     <path d={`M60 ${fy(119)}H880`} stroke="#9a9a9a" stroke-width="3"/><text x="880" y={fy(119) - 12} text-anchor="end">the kitchen starts here</text>
@@ -31,8 +31,8 @@ const squiggle = 'M22 4C44 40 74 -14 98 26S136 40 152 14';
   </>}
   {id === 'shades' && ['#e4002b', '#ffc400', '#0077c8', '#050505', '#f7f7f2'].map((color, i) => { const l = makeLook({ color, name: '' }), y = 12 + i * 73; return <>{[l.main, l.a, l.b, l.dark].map((f, j) => <rect x={60 + j * 205} y={y} width="200" height="64" fill={f} stroke="#000" stroke-width="3"/>)}<text x="76" y={y + 39} fill={l.on} style={`fill:${l.on}`}>{['a red one', 'a yellow one', 'a blue one', 'nearly black', 'nearly white'][i]}</text></>; })}
   {id === 'rim' && <>
-    <polygon points={poly(9, 150, 240, 190)} fill="#000"/><polygon points={poly(7, 146, 240, 190, 0.2)} fill="#fff" stroke="#baf300" stroke-width="6"/><text x="240" y="196" text-anchor="middle">9 sides and 7 sides</text>
-    <polygon points={poly(9, 150, 680, 190)} fill="#000"/><polygon points={poly(9, 128, 680, 190)} fill="#fff" stroke="#baf300" stroke-width="6"/><text x="680" y="196" text-anchor="middle">9 sides and 9 sides</text>
+    <polygon points={poly(9, 150, 240, 190)} fill="#000"/><polygon points={poly(7, 146, 240, 190, 0.2)} fill="#fff" stroke="#baf300" stroke-width="6"/><text x="240" y="186" text-anchor="middle">9 sides</text><text x="240" y="214" text-anchor="middle">and 7</text>
+    <polygon points={poly(9, 150, 680, 190)} fill="#000"/><polygon points={poly(9, 128, 680, 190)} fill="#fff" stroke="#baf300" stroke-width="6"/><text x="680" y="186" text-anchor="middle">9 sides</text><text x="680" y="214" text-anchor="middle">and 9</text>
   </>}
   {id === 'seam' && <>
     <rect x="60" y="60" width="820" height="220" fill="#ff6a00" stroke="#000" stroke-width="5"/>{[265, 675].map((x) => <><circle cx={x} cy="165" r="78" fill="#fff" stroke="#000" stroke-width="8"/><text x={x} y="172" text-anchor="middle">your name</text></>)}
@@ -40,6 +40,6 @@ const squiggle = 'M22 4C44 40 74 -14 98 26S136 40 152 14';
   </>}
   {id === 'sixteen' && <>
     <g transform="translate(120 190) scale(1.7)"><path d={squiggle} fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></g><text x="120" y="330">you drew this</text>
-    <g transform="translate(680 190)">{Array.from({ length: 16 }, (_, i) => <path d={squiggle} transform={`rotate(${(i >> 1) * 45}) scale(1.1 ${i % 2 ? -1.1 : 1.1})`} fill="none" stroke={i ? '#000' : '#7ea500'} stroke-width="6" stroke-linecap="round"/>)}</g><text x="480" y="330" text-anchor="end">you got this</text>
+    <g transform="translate(680 190)">{Array.from({ length: 16 }, (_, i) => <path d={squiggle} transform={`rotate(${(i >> 1) * 45}) scale(1.1 ${i % 2 ? -1.1 : 1.1})`} fill="none" stroke={i ? '#000' : '#7ea500'} stroke-width="6" stroke-linecap="round"/>)}</g><text x="510" y="70" text-anchor="end">you got this</text>
   </>}
 </svg>

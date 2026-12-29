@@ -1,3 +1,4 @@
+.note-page .section, .notes-top { padding-top: clamp(28px, 4vw, 64px); } .notes-top .lede { margin-top: 18px; }
 .fig { display: block; width: 100%; height: auto; } .fig text { font: 400 17px var(--mono); fill: #000; }
 .note-page h1 { max-width: 14ch; margin: 14px 0 20px; } .note-page header { padding-bottom: clamp(24px, 3vw, 44px); }
 .draft { display: inline-block; margin-left: 12px; padding: 2px 8px; background: #000; color: #fff; font: 400 .8125rem var(--mono); }
@@ -8,4 +9,4 @@
 .notes { padding: 0; margin: 0; list-style: none; border-bottom: 3px solid #000; } .notes a { display: grid; grid-template-columns: minmax(200px, 30%) 1fr; gap: clamp(20px, 4vw, 64px); align-items: center; padding: 22px var(--edge); border-top: 3px solid #000; text-decoration: none; }
 .notes .fig { background: var(--soft); } .notes h2 { font-size: clamp(1.8rem, 3.6vw, 3.6rem); } .notes p { margin-top: 10px; } .notes .draft { margin: 10px 0 0; }
 @media (hover: hover) { .notes a:hover { background: var(--volt); } .ends a:hover { background: #000; color: #fff; } }
-@media (max-width: 860px) { .notes a, .ends { grid-template-columns: 1fr; } .ends a { min-height: 130px; } .ends a + a { border-left: 0; border-top: 3px solid #000; } .fig text { font-size: 24px; } }
+@media (max-width: 860px) { .notes a, .ends { grid-template-columns: 1fr; } .ends a { min-height: 130px; } .ends a + a { border-left: 0; border-top: 3px solid #000; } .fig text { font-size: 30px; } }
