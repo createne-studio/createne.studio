@@ -17,7 +17,7 @@ const make = (where) => { if (!bag.length) bag = things.map((t) => [Math.random(
 
 /* The wall, and the game on it --------------------------------------------- */
 const game = wallGame({ onScore: (n) => { $('.score').textContent = n; }, onCatch: (worth, mine) => { if (mine) worth > 0 ? beep(520 + worth * 120, 900 + worth * 160, 0.09, 'triangle', 0.05) : beep(180, 60, 0.25, 'sawtooth', 0.04); } });
-const tiles = wall($('.tiles'), { size: wide() ? 15 : 9, draw: game.draw }); loadFont(); if (!tiles) hero.classList.add('flat');
+const tiles = wall($('.tiles'), { size: wide() ? 15 : 9, draw: game.draw }); loadFont(); if (!tiles) hero.classList.add('flat'); else if (tiles.plain) hero.classList.add('stretched');
 let played = 0; const steer = (e) => { const b = hero.getBoundingClientRect(); game.steer(clamp((e.clientX - b.left) / b.width, 0, 1)); if (++played === 60) hint.textContent = 'yes, this is the website.'; if (eyes) eyes.stare(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1); };
 $('.tiles').addEventListener('pointermove', steer); $('.tiles').addEventListener('pointerdown', (e) => { wakeSound(); setLoud(true); steer(e); const b = hero.getBoundingClientRect(); tiles?.ring((e.clientX - b.left) / tiles.cell, (e.clientY - b.top) / tiles.cell, 1.3); });
 if (!wide()) hint.textContent = 'drag. you\'re already playing.';

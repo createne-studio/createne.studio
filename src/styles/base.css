@@ -40,6 +40,10 @@ main > :is(section, article, ul, div, nav, a) { background: #fff; border-radius:
 main > .split { background: none; border-radius: 0; overflow: visible; display: grid; gap: var(--seam); } .split > * { border-radius: var(--round); overflow: clip; background: #fff; }
 :is(input:not([type]), input[type=text], input[type=email], input[type=date], textarea) { border: 2px solid #000; border-radius: var(--key); background: #fff; }
 
+/* the wall on a device without WebGL: big square dots, with the gaps drawn on top */
+canvas.plain { image-rendering: pixelated; }
+:has(> canvas.plain)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0,0,0,.2) 1.5px, #0000 1.5px) 0 0 / var(--cell, 15px) var(--cell, 15px), linear-gradient(90deg, rgba(0,0,0,.2) 1.5px, #0000 1.5px) 0 0 / var(--cell, 15px) var(--cell, 15px); }
+
 /* small print: anything the machine says, or that you can press */
 .mono, .btn, .strip, .tag, figcaption { font-family: var(--mono); font-size: .8125rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.5; }
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; background: #000; color: #fff; border: 0; border-radius: var(--key); text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -4px 0 rgba(255,255,255,.13); transition: transform .12s, box-shadow .12s, background .15s, color .15s; }

@@ -49,3 +49,4 @@
 @media (max-width: 400px) { .hud span { font-size: .75rem; padding: 6px 10px; } }
 @media (prefers-reduced-motion: reduce) { .hud { visibility: hidden; } }
 @media (min-width: 861px) and (max-width: 1240px) { .dock { grid-template-columns: 1fr; gap: 12px; padding-block: 14px 18px; } .dock .says { max-width: none; } .carts { gap: 10px; } .cart { flex: 1 1 0; width: auto; } .yours { flex: 1.6 1 0; } .hero { height: calc(100svh - 72px - 164px); } }
+.hero.flat .hud { visibility: hidden; }
