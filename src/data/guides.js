@@ -1,0 +1,1 @@
+export const guides = Object.values(import.meta.glob('../guides/*.md', { eager: true })).map((g) => ({ ...g.frontmatter, slug: g.file.split('/').pop().replace('.md', ''), Content: g.Content })).sort((a, b) => a.order - b.order);

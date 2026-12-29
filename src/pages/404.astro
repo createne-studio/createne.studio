@@ -1,0 +1,16 @@
+---
+import '@fontsource/bowlby-one/latin.css';
+import Base from '../layouts/Base.astro';
+import '../styles/lost.css';
+---
+<Base title="This page is taken | createne" description="There's no page here. Somebody already choped it." hidden>
+  <section class="lost">
+    <canvas id="court" aria-hidden="true"></canvas>
+    <div class="note-card"><h1>this page is taken.</h1><p>somebody left a packet of tissue on it. try another table.</p><p class="btns"><a class="btn" href="/">home</a><a class="btn quiet" href="/play/chope/">chope one properly</a></p></div>
+  </section>
+  <script>
+    import { GAMES } from '../games/all.js';
+    import { live } from '../scripts/live.js';
+    live(document.querySelector('#court')!, GAMES.chope, { level: 1, skip: 500 });
+  </script>
+</Base>
