@@ -9,7 +9,7 @@ import BrandBar from '../components/BrandBar.astro';
 import Cabinet from '../components/Cabinet.astro';
 import { games } from '../data/games.js';
 ---
-<Base title="Try a branded game with your own logo | createne" description="Type a name, pick a colour, drop in a logo, and three games change on the spot. Free. Nothing you add leaves your browser.">
+<Base title="Try a branded game with your own logo | createne" description="Type a name, pick a colour, drop in a logo, and three games change on the spot. Free. Nothing you add leaves your browser." trail={[['your brand', '/your-brand/']]}>
   {/* The browser itself blocks this page from sending anything, so the promise below doesn't rest on our word. */}
   <meta slot="head" http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'" />
   <section class="booth">

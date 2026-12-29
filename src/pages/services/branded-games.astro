@@ -5,10 +5,10 @@ import '../../styles/brand.css';
 import '../../styles/services.css';
 import BrandBar from '../../components/BrandBar.astro';
 import ServiceRest from '../../components/ServiceRest.astro';
-import { service } from '../../data/services.js';
+import { service, about } from '../../data/services.js';
 const s = service('games');
 ---
-<Base title={s.title} description={s.description}>
+<Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
   <section class="lead">
     <h1>a game with your name on it.</h1>
     <p class="lede">an ad asks people to look. a game asks them to play, and the winners get something from you. type your brand and watch the whole trip change.</p>

@@ -1,31 +1,37 @@
 # createne.studio
 
-The studio site. Astro, static output, no trackers and no server.
+The website of createne, a one-person studio that makes brands playable. Built with [Astro](https://astro.build). It comes out as plain files, with no server and nothing loaded from anyone else.
 
-```bash
-npm install
-npm run dev      # work on it
-npm run build    # writes dist/
-npm test         # checks the game rules
 ```
+npm install
+npm run dev        # work on it
+npm run build      # make the site in dist/
+npm test           # the rules of the games, the brief builder and the packages
+npm run check      # after a build: titles, links, share pictures, sitemap
+```
+
+**Cloudflare Pages:** build command `npm run build`, output folder `dist`, Node 22.
 
 ## Where things are
 
-| Folder | What's in it |
+| | |
 |---|---|
-| `src/pages` | One file per page |
-| `src/layouts/Base.astro` | The header, menu, footer and page details every page shares |
-| `src/data` | Facts used in more than one place: email, menu, games, prices |
-| `src/games` | The games. Rules, drawing and controls are kept apart |
-| `src/scripts` | Everything else that moves |
+| `src/data/site.js` | email, WhatsApp, menu |
+| `src/data/services.js` | words and **prices** for the service pages |
+| `src/data/brief.js` | the questions on the contact page |
+| `src/data/calendar.js` | festive dates. Update once a year |
+| `src/games/` | the three games. `rules.js` or `sim.js` is the game, `art.js` is the drawing |
+| `src/scripts/toys.js` | the four campaign toys |
+| `src/scripts/tub3d.js`, `shelf3d.js` | everything in 3D |
+| `src/guides/` | the guides, as Markdown |
+| `packages/` | the open source pieces. The site uses these exact files |
+| `scripts/share.mjs` | makes the pictures people see when a page is shared |
 
-## House rules
+## Rules this site keeps
 
-- createne is volt `#baf300`, black and white. Any other colour belongs to a project.
-- Never put volt text on white. It can't be read.
-- Only real, running things go in the windows. No stock pictures, no made-up clients or numbers.
-- Every page must still make sense if 3D or sound doesn't load.
+- One lime, `#baf300`, plus black and white. Any other colour belongs to a game or a visitor's brand.
+- Every demo is our own concept. No real brands, clients, numbers or quotes that aren't true.
+- Logos people add stay in their browser.
+- Every page has to make sense without 3D, without sound and with animation turned off.
 
-## Deploy on Cloudflare Pages
-
-Build command `npm run build`, output folder `dist`.
+The code in `packages/` is MIT. The games, drawings, words and the createne name are not.

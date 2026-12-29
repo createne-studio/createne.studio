@@ -20,7 +20,7 @@ const others = services.filter((o) => o.id !== s.id);
 </section>
 <section class="ask section">
   <h2>things people ask.</h2>
-  <div>{s.questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  <div>{s.questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}<p class="mono" style="margin-top:18px">longer answer: <a href={s.guide[1]}>{s.guide[0]}</a></p></div>
 </section>
 <section class="next">
   <a class="now" href={`${cta.href}?want=${s.id}`}><span>got a job like this?</span><b>{cta.label}</b></a>

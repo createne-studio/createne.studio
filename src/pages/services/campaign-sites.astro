@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/services.css';
 import ServiceRest from '../../components/ServiceRest.astro';
-import { service } from '../../data/services.js';
+import { service, about } from '../../data/services.js';
 import { dates } from '../../data/calendar.js';
 const s = service('sites');
 ---
-<Base title={s.title} description={s.description}>
+<Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
   <section class="lead">
     <h1>one page. one job.</h1>
     <p class="lede">a campaign page needs something to do on it, and a reason to do it today. pick a date and play with the page.</p>

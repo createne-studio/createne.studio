@@ -6,10 +6,14 @@ import Logo from '../components/Logo.astro';
 import BigC from '../components/BigC.astro';
 import { nav, cta, EMAIL, GITHUB } from '../data/site.js';
 
-interface Props { title: string; description: string; bare?: boolean; color?: string }
-const { title, description, bare = false, color = '#000000' } = Astro.props;
+interface Props { title: string; description: string; bare?: boolean; color?: string; trail?: [string, string][]; ld?: object[]; hidden?: boolean }
+const { title, description, bare = false, color = '#000000', trail = [], ld = [], hidden = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const here = Astro.url.pathname;
+// Each page has its own picture, made by scripts/share.mjs: /play/chope/ uses /share/play-chope.jpg
+const picture = new URL(`/share/${here.split('/').filter(Boolean).join('-') || 'home'}.jpg`, Astro.site);
+const site = Astro.site!.origin, studio = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'createne', url: `${site}/`, logo: `${site}/icon-512.png`, email: EMAIL, description: 'A one-person studio in Malaysia that makes branded games, 3D product viewers and campaign sites.', areaServed: ['Malaysia', 'Singapore'], sameAs: [GITHUB] };
+const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(trail.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['createne', '/'], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })) }] : [])] };
 ---
 <!doctype html>
 <html lang="en">
@@ -21,6 +25,14 @@ const here = Astro.url.pathname;
   <link rel="canonical" href={url} />
   <meta name="theme-color" content={color} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  {hidden ? <meta name="robots" content="noindex" /> : <>
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="createne" /><meta property="og:locale" content="en_MY" />
+    <meta property="og:title" content={title.replace(' | createne', '')} /><meta property="og:description" content={description} /><meta property="og:url" content={url} />
+    <meta property="og:image" content={picture} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title.replace(' | createne', '')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\u003c')} />
+  </>}
   <slot name="head" />
 </head>
 <body class:list={[{ bare }]}>
@@ -46,6 +58,7 @@ const here = Astro.url.pathname;
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
         <a href="/tub/">the tub</a>
         <a href="/open-source/">open source</a>
+        <a href="/guides/">guides</a>
         <a href={`mailto:${EMAIL}`}>email</a>
         <a href={GITHUB}>github</a>
       </nav>

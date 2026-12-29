@@ -1,0 +1,33 @@
+---
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/bowlby-one/latin.css';
+import Base from '../../layouts/Base.astro';
+import '../../styles/guides.css';
+import Year from '../../components/Year.astro';
+import { guides } from '../../data/guides.js';
+import { service } from '../../data/services.js';
+export const getStaticPaths = () => guides.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+const { g } = Astro.props, others = guides.filter((x) => x.slug !== g.slug), Content = g.Content;
+const about = { tangkap: 'games', chope: 'sites', tub: 'viewers' }[g.window as string] ?? 'sites', s = service(about)!;
+const ld = [{ '@type': 'Article', headline: g.title, description: g.description, datePublished: g.date, dateModified: g.date, author: { '@id': 'https://createne.studio/#studio' }, publisher: { '@id': 'https://createne.studio/#studio' }, mainEntityOfPage: `https://createne.studio/guides/${g.slug}/`, image: `https://createne.studio/share/guides-${g.slug}.jpg` }];
+---
+<Base title={g.seo} description={g.description} trail={[['guides', '/guides/'], [g.title, `/guides/${g.slug}/`]]} ld={ld}>
+  <article>
+    <header class="guide-top section"><p class="mono"><a href="/guides/">guides</a></p><h1>{g.title}</h1><p class="lede">{g.line}</p></header>
+    {g.calendar && <section class="cal section"><Year /></section>}
+    <div class="guide section">
+      <div class="prose"><Content /></div>
+      <aside>
+        {g.window && <a class="pane" href={g.window === 'tub' ? '/tub/' : `/play/${g.window}/`}><canvas data-pane={g.window} aria-hidden="true"></canvas><span class="btn volt">{g.window === 'tub' ? 'see the tub' : `play ${g.window}`}</span></a>}
+        <a class="btn" href={`/contact/?want=${about}`}>start a brief</a><a class="btn quiet" href={s.href}>{s.name}</a>
+      </aside>
+    </div>
+  </article>
+  <nav class="more-guides section" aria-label="More guides"><h2>read another.</h2><ul>{others.map((o) => <li><a href={`/guides/${o.slug}/`}>{o.title}</a></li>)}</ul></nav>
+  <script>
+    import { GAMES } from '../../games/all.js';
+    import { live } from '../../scripts/live.js';
+    import { tub } from '../../scripts/tub.js';
+    const c = document.querySelector<HTMLCanvasElement>('[data-pane]'); if (c) c.dataset.pane === 'tub' ? tub(c) : live(c, GAMES[c.dataset.pane!], { level: 1, skip: 300 });
+  </script>
+</Base>

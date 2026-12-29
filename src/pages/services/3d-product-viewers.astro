@@ -4,10 +4,10 @@ import '../../styles/brand.css';
 import '../../styles/services.css';
 import BrandBar from '../../components/BrandBar.astro';
 import ServiceRest from '../../components/ServiceRest.astro';
-import { service } from '../../data/services.js';
+import { service, about } from '../../data/services.js';
 const s = service('viewers');
 ---
-<Base title={s.title} description={s.description}>
+<Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
   <section class="booth">
     <div class="desk">
       <h1>let them pick it up.</h1>
