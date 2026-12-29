@@ -72,7 +72,7 @@ async function start() {
   if (!probe || new URLSearchParams(location.search).has('flat')) throw new Error('no 3d here');
   probe.getExtension('WEBGL_lose_context')?.loseContext();
   const { makeTub } = await import('./tub3d.js');
-  await document.fonts?.load('800 100px "Gabarito Variable"');
+  await document.fonts?.load('800 100px "Gabarito Variable"').catch(() => {}); // a missing font is no reason to give up
   three = makeTub(stage); dress(); page.classList.add('is3d'); arrange(); const seen = new ResizeObserver(arrange); [stage, ...$$('.act > *', page)].forEach((el) => seen.observe(el));
   let gone; stage.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gone = setTimeout(stand, 4000); }); stage.addEventListener('webglcontextrestored', () => { clearTimeout(gone); dress(); });
   let now = { ...poses[Math.round(place())] }, last = performance.now(), t = 0, slow = 0, drawn = 0, on = true, thrifty = calm;

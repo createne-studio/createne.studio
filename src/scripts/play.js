@@ -97,7 +97,7 @@ export function cabinet(root, { look = null, onEnd, onLeave } = {}) {
   me.paint = () => { fresh = true; if (!on) paint(); };
   new ResizeObserver(() => { fresh = true; paint(); }).observe(canvas);
   new IntersectionObserver(([e]) => { if (e.isIntersecting === on) return; on = e.isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(frame); } }).observe(canvas);
-  document.fonts?.load(`20px ${game.font}`).then(() => { fresh = true; paint(); });
+  document.fonts?.load(`20px ${game.font}`).catch(() => {}).then(() => { fresh = true; paint(); });
   seen = +new URLSearchParams(location.search).get('beat');
   if (seen > 0 && seen < 1e7 && root.dataset.dare !== undefined) { root.dataset.beat = Math.round(seen); const el = $('.dare'); el.hidden = false; el.textContent = `someone sent you ${Math.round(seen).toLocaleString('en')} ${game.unit}. beat it.`; }
   return me;
