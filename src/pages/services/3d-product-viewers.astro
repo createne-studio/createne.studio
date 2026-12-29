@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/brand.css';
+import '../../styles/services.css';
+import BrandBar from '../../components/BrandBar.astro';
+import ServiceRest from '../../components/ServiceRest.astro';
+import { service } from '../../data/services.js';
+const s = service('viewers');
+---
+<Base title={s.title} description={s.description}>
+  <section class="booth">
+    <div class="desk">
+      <h1>let them pick it up.</h1>
+      <p class="lede">people can't hold your product through a screen. this is close: they turn it, open it and choose a colour, on your own page.</p>
+      <BrandBar />
+      <fieldset class="finish-set only3d"><legend class="mono">how shiny</legend>{['shiny', 'matte', 'metal'].map((f, i) => <label><input type="radio" name="finish" value={f} checked={!i} />{f}</label>)}</fieldset>
+      <p class="mono promise">your logo stays in your browser. these packs are made up, and drawn by code.</p>
+      <p class="mono promise" id="sorry" hidden>your browser can't show 3d, so here's a flat tub with your brand on it. a real product page would do the same: always show something.</p>
+    </div>
+    <div class="stagebox">
+      <fieldset class="tabs only3d"><legend class="hide">pack</legend>{[['can', 'can'], ['bottle', 'bottle'], ['box', 'box'], ['boba', 'boba']].map(([v, t], i) => <label><input type="radio" name="pack" value={v} checked={!i} />{t}</label>)}</fieldset>
+      <canvas id="shelf" tabindex="0" role="img" aria-label="A pack in your brand, in 3D. Drag it, or use the arrow keys, to turn it."></canvas>
+      <button class="btn volt" id="open" type="button">open it</button>
+    </div>
+  </section>
+  <section class="jobs section">
+    <h2>worth it for some things. not for all.</h2>
+    <dl>
+      <div><dt>good in 3d</dt><dd>bottles, cans, boxes, tubs, gadgets, furniture. anything with a clear shape, and anything you sell in several colours.</dd></div>
+      <div><dt>better as a photo</dt><dd>food, fur and fabric. making those look right in 3d costs a lot, and a good photo still wins.</dd></div>
+      <div><dt>good with a story</dt><dd>a launch, where the page can take the thing apart. <a href="/tub/">we did it for an empty tub</a>.</dd></div>
+    </dl>
+  </section>
+  <ServiceRest s={s} />
+  <script>import '../../scripts/shelf.js';</script>
+</Base>

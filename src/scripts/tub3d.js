@@ -9,7 +9,7 @@ const JAW = [[406, 42], [207, 42], [77, 126], [28, 216], [155, 162], [205, 111],
 export const RIDGES = 64;
 
 // Round every corner of an outline, because nothing real has a perfectly sharp edge.
-function soften(pts, r = 0.03, n = 4) {
+export function soften(pts, r = 0.03, n = 4) {
   const v = pts.map(([x, y]) => new Vector2(x, y)), out = [v[0]];
   for (let i = 1; i < v.length - 1; i++) {
     const a = v[i - 1].clone().sub(v[i]), b = v[i + 1].clone().sub(v[i]), k = Math.min(r, a.length() * 0.45, b.length() * 0.45);
@@ -20,11 +20,18 @@ function soften(pts, r = 0.03, n = 4) {
 }
 
 // A photo studio made of glowing boards. It's what the plastic reflects.
-function studio(renderer) {
+export function studio(renderer) {
   const s = new Scene(), board = (w, h, x, y, z, k) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(k, k, k), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   s.add(new Mesh(new BoxGeometry(30, 30, 30), new MeshBasicMaterial({ color: new Color(0.42, 0.42, 0.42), side: BackSide })));
   board(3, 14, -9, 2, 4, 8); board(1.4, 14, 9, 1, 5, 7); board(12, 12, 0, 13, 0, 3.4); board(3, 8, 3, 2, -11, 3);
   const p = new PMREMGenerator(renderer), t = p.fromScene(s, 0.035).texture; p.dispose(); return t;
+}
+
+// Soft shadow: a blurred blob on the floor is far cheaper than a real one
+export function shade(size) {
+  const blob = document.createElement('canvas'); blob.width = blob.height = 128; const b = blob.getContext('2d'), g = b.createRadialGradient(64, 64, 20, 64, 64, 64);
+  [[0, 0.6], [0.5, 0.34], [0.72, 0.09], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(0,0,0,${a})`)); b.fillStyle = g; b.fillRect(0, 0, 128, 128);
+  const m = new Mesh(new PlaneGeometry(size, size), new MeshBasicMaterial({ map: new CanvasTexture(blob), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.005; return m;
 }
 
 export function makeTub(canvas) {
@@ -60,9 +67,7 @@ export function makeTub(canvas) {
   const cup = new Mesh(new LatheGeometry(soften([[0, 0], [0.21, 0], [0.25, 0.3], [0.225, 0.3], [0.19, 0.03], [0, 0.03]], 0.02, 3), 40), new MeshStandardMaterial({ color: 0xbaf300, roughness: 0.4, side: DoubleSide }));
   const grip = new Mesh(new BoxGeometry(0.62, 0.03, 0.13), tint); grip.position.set(0.52, 0.275, 0); cup.material = tint.clone(); cup.material.side = DoubleSide; scoop.add(cup, grip); scoop.children.forEach((m) => { m.position.x -= 0.25; });
 
-  // Soft shadow: a blurred blob on the floor is far cheaper than a real one
-  const blob = document.createElement('canvas'); blob.width = blob.height = 128; const b = blob.getContext('2d'), g = b.createRadialGradient(64, 64, 20, 64, 64, 64); [[0, 0.6], [0.5, 0.34], [0.72, 0.09], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(0,0,0,${a})`)); b.fillStyle = g; b.fillRect(0, 0, 128, 128);
-  const shadow = new Mesh(new PlaneGeometry(3.4, 3.4), new MeshBasicMaterial({ map: new CanvasTexture(blob), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.005; scene.add(shadow);
+  const shadow = shade(3.4); scene.add(shadow);
 
   const spot = new Vector3(); let W = 0, H = 0, sharp = Math.min(2, devicePixelRatio || 1);
   const me = {

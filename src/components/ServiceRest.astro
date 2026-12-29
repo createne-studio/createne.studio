@@ -1,0 +1,28 @@
+---
+// The lower half of every service page: what you get, how it goes, questions, what next.
+import { services, prices } from '../data/services.js';
+import { cta } from '../data/site.js';
+const { s } = Astro.props;
+const others = services.filter((o) => o.id !== s.id);
+---
+<section class="get section">
+  <div class="receipt">
+    <h2>what you get</h2>
+    <ul>{s.included.map((t) => <li>{t}</li>)}</ul>
+    <h3>what you bring</h3>
+    <ul class="bring">{s.bring.map((t) => <li>{t}</li>)}</ul>
+    <p class="total"><b>price</b><span>{prices[s.id] ?? 'tell me the job, i\'ll send you a number'}</span></p>
+  </div>
+  <div class="how">
+    <h2>how it goes.</h2>
+    <ol>{s.steps.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol>
+  </div>
+</section>
+<section class="ask section">
+  <h2>things people ask.</h2>
+  <div>{s.questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+<section class="next">
+  <a class="now" href={cta.href}><span>got a job like this?</span><b>{cta.label}</b></a>
+  {others.map((o) => <a href={o.href}><span>or have a look at</span><b>{o.name}</b></a>)}
+</section>
