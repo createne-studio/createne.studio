@@ -1,12 +1,12 @@
 .note-page .section, .notes-top { padding-top: clamp(28px, 4vw, 64px); } .notes-top .lede { margin-top: 18px; }
 .fig { display: block; width: 100%; height: auto; } .fig text { font: 400 17px var(--mono); fill: #000; }
 .note-page h1 { max-width: 14ch; margin: 14px 0 20px; } .note-page header { padding-bottom: clamp(24px, 3vw, 44px); }
-.draft { display: inline-block; margin-left: 12px; padding: 2px 8px; background: #000; color: #fff; font: 400 .8125rem var(--mono); }
-.note-page figure { padding: clamp(16px, 3vw, 40px) var(--edge); background: var(--soft); } .note-page figcaption { max-width: 46rem; margin-top: 12px; }
+.draft { display: inline-block; margin-left: 12px; padding: 2px 8px; border-radius: 6px; background: #000; color: #fff; font: 400 .8125rem var(--mono); }
+.note-page figure { padding: clamp(16px, 3vw, 40px) var(--edge); background: var(--soft); border-radius: var(--round); } .note-page figcaption { max-width: 46rem; margin-top: 12px; }
 .prose { max-width: calc(44rem + var(--edge) * 2); margin-inline: auto; } .prose p { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.55; } .prose p + p { margin-top: 1.1em; } .prose strong { font-weight: 680; }
-.ends { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid #000; } .ends a { display: grid; align-content: space-between; gap: 32px; min-height: 190px; padding: 24px var(--edge); text-decoration: none; } .ends a + a { border-left: 3px solid #000; } .ends .go-demo { background: var(--volt); }
+main > .ends { grid-template-columns: 1fr 1fr; } .ends a { display: grid; align-content: space-between; gap: 32px; min-height: 190px; padding: 24px var(--edge); text-decoration: none; } .ends .go-demo { background: var(--main); color: var(--on-small); }
 .ends b { font-size: clamp(1.8rem, 3.2vw, 3.2rem); font-weight: 640; letter-spacing: -.04em; line-height: 1; }
-.notes { padding: 0; margin: 0; list-style: none; border-bottom: 3px solid #000; } .notes a { display: grid; grid-template-columns: minmax(200px, 30%) 1fr; gap: clamp(20px, 4vw, 64px); align-items: center; padding: 22px var(--edge); border-top: 3px solid #000; text-decoration: none; }
-.notes .fig { background: var(--soft); } .notes h2 { font-size: clamp(1.8rem, 3.6vw, 3.6rem); } .notes p { margin-top: 10px; } .notes .draft { margin: 10px 0 0; }
-@media (hover: hover) { .notes a:hover { background: var(--volt); } .ends a:hover { background: #000; color: #fff; } }
-@media (max-width: 860px) { .notes a, .ends { grid-template-columns: 1fr; } .ends a { min-height: 130px; } .ends a + a { border-left: 0; border-top: 3px solid #000; } .fig text { font-size: 30px; } }
+main > .notes { padding: 0; margin: 0; list-style: none; } .notes li { transition: background .2s; } .notes a { display: grid; grid-template-columns: minmax(200px, 30%) 1fr; gap: clamp(20px, 4vw, 64px); align-items: center; padding: 22px var(--edge); text-decoration: none; }
+.notes .fig { background: var(--soft); border-radius: var(--key); } .notes h2 { font-size: clamp(1.8rem, 3.6vw, 3.6rem); } .notes p { margin-top: 10px; } .notes .draft { margin: 10px 0 0; }
+@media (hover: hover) { .notes li:hover { background: var(--volt); } .ends a:hover { background: #000; color: #fff; } }
+@media (max-width: 860px) { .notes a, main > .ends { grid-template-columns: 1fr; } .ends a { min-height: 130px; } .fig text { font-size: 30px; } }

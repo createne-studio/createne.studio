@@ -1,10 +1,8 @@
 // The visitor's brand. It lives in this browser tab and nowhere else: no upload, no server, no tracking.
 import { makeLook, bright } from '../games/kit.js';
 
-export const PRETEND = [ // made-up brands, for people who want to see it move first
-  { name: 'kucing cola', color: '#ff6a00' }, { name: 'tapir air', color: '#1b2a57' }, { name: 'nenek gym', color: '#e5267d' },
-  { name: 'selipar laju', color: '#0a8f5a' }, { name: 'bantal club', color: '#7a5cff' },
-];
+export { PRETEND } from '../data/pretend.js';
+import { plug } from './plugged.js';
 const KEY = 'my-brand', store = (() => { try { return sessionStorage; } catch { return null; } })();
 const listeners = new Set();
 let brand = null;
@@ -15,6 +13,7 @@ export const onChange = (f) => { listeners.add(f); return () => listeners.delete
 export function set(next, { keep = true } = {}) {
   brand = next && { name: '', color: '#e4002b', logo: null, picture: null, ...brand, ...next };
   if (keep) try { brand ? store?.setItem(KEY, JSON.stringify({ name: brand.name, color: brand.color, picture: brand.picture })) : store?.removeItem(KEY); } catch { /* full or blocked: it still works on this page */ }
+  if (keep && !document.querySelector('.hero')) plug(brand?.color); // on the front page the big C has to eat it first
   listeners.forEach((f) => f(brand));
 }
 

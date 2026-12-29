@@ -17,7 +17,7 @@ const pieces = [
 <Base title="Open source: three small JavaScript tools, free | createne" description="A tiny circle physics pile, a label wrapper for 2D canvas, and a trainer for small game bots. MIT, no dependencies, one file each. Try them on the page." trail={[['open source', '/open-source/']]}>
   <section class="section opening"><h1>take these. they're free.</h1><p class="lede">three small tools we made for this site. one file each, nothing to install, mit licence. the toys below run the exact file you'd get.</p></section>
   {pieces.map((p) => (
-    <section class="piece" id={p.id}>
+    <section class="piece split" id={p.id}>
       <div class="toy"><canvas role="img" aria-label={p.line}></canvas>
         <div class="knobs mono">
           {p.id === 'timbun' && <><span>tap to add some</span><label>gravity <input id="gravity" type="range" min="-600" max="4000" value="2400" /></label><label>bounce <input id="bounce" type="range" min="0" max="0.9" step="0.01" value="0.32" /></label></>}

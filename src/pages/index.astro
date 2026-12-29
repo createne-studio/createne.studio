@@ -2,56 +2,63 @@
 import '@fontsource/bagel-fat-one/latin.css';
 import '@fontsource/shrikhand/latin.css';
 import '@fontsource/bowlby-one/latin.css';
-import '../styles/home.css';
-import '../styles/heap.css';
+import Base from '../layouts/Base.astro';
 import '../styles/arcade.css';
 import '../styles/brand.css';
-import Base from '../layouts/Base.astro';
+import '../styles/heap.css';
+import '../styles/home.css';
 import BigC from '../components/BigC.astro';
 import BrandBar from '../components/BrandBar.astro';
 import Arcade from '../components/Arcade.astro';
+import Cart from '../components/Cart.astro';
 import { EMAIL } from '../data/site.js';
+import { PRETEND } from '../data/pretend.js';
+import { onTop } from '../games/kit.js';
 ---
 <Base title="createne: we make brands playable" description="A one-person studio in Malaysia making games, 3D products and campaign sites that people actually play with. For brands and agencies in Malaysia and Singapore.">
+  <!-- The wall isn't a video. It's a real game on a few thousand tiles, and it's yours as soon as you move. -->
   <section class="hero">
+    <canvas class="tiles" aria-label="A wall of tiles running a small catching game. Move left and right to play."></canvas>
+    <canvas class="c3d" aria-hidden="true"></canvas>
+    <button class="hub" type="button" aria-label="Press the big C to feed it the next brand"><BigC /></button>
     <div class="pitch">
-      <h1>we make brands playable.</h1>
+      <h1><span>we make </span><span class="who">brands</span><span> playable.</span></h1>
       <p class="lede">games, 3d products and campaign sites for brands in malaysia and singapore.</p>
-      <p class="btns"><a class="btn volt" href="/play/tangkap/">play for 30 seconds</a><a class="btn quiet" href="#play">put my brand in it</a><span class="prompt mono"><span aria-hidden="true">$ </span><span class="says">press the big c.</span></span></p>
     </div>
-    <!-- Nothing in these windows is a recording. scripts/home.js runs all of them. -->
-    <div class="board">
-      <svg class="wires" aria-hidden="true"></svg>
-      <figure id="w-game"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>a game, playing itself</figcaption></figure>
-      <figure id="w-brain"><div class="screen"><canvas aria-hidden="true"></canvas></div><figcaption>its bot, thinking</figcaption></figure>
-      <button class="hub" type="button" aria-label="Press the big C to make something"><BigC /><span class="mono press" aria-hidden="true">press me</span></button>
-      <figure id="w-tub"><div class="screen"><canvas aria-label="A tub of createne. Drag to turn it."></canvas></div><figcaption>a product you can turn</figcaption></figure>
-      <figure id="w-made"><div class="screen slot"></div><figcaption>the last thing you made</figcaption></figure>
+    <p class="hud mono" aria-hidden="true"><span class="hint">move. you're already playing.</span><b class="score">0</b></p>
+  </section>
+  <section class="dock" aria-label="Brands to feed the big C">
+    <p class="mono says" role="status">feed it a brand.</p>
+    <div class="carts">
+      <Cart name="createne" color="#baf300" index={-1} />
+      {PRETEND.slice(0, 3).map((b, i) => <Cart name={b.name} color={b.color} ink={onTop(b.color)} index={i} />)}
+      <form class="cart yours"><span class="label"><label class="hide" for="yours">your brand</label><input id="yours" type="text" maxlength="22" placeholder="your brand" autocomplete="off" spellcheck="false" /><input id="paint" type="color" value="#7a5cff" aria-label="your colour" /></span><button class="feed" type="submit">feed</button></form>
     </div>
   </section>
 
-  <section class="games" id="play">
-    <div class="section intro opening"><h2>now with your name on it.</h2><p class="lede">type a brand, pick a colour, and all three games change. then play one.</p><BrandBar /></div>
-    <Arcade />
+  <section class="games section opening" id="play">
+    <h2>three games. your name on all of them.</h2>
+    <p class="lede">type a brand, pick a colour, drop in a logo. every screen on this page changes.</p>
+    <BrandBar />
   </section>
+  <Arcade />
 
-  <section class="also section"><h2>that was games. i also do these.</h2></section>
-  <section class="slab" id="three">
-    <div class="stand"><canvas id="can" tabindex="0" role="img" aria-label="A drinks can in 3D, wearing the brand from the box above. Drag it, or use the arrow keys, to turn it."></canvas></div>
-    <div class="pitch-in"><h3>3d you can pick up</h3><p class="lede">that's a real label on it, printed by your browser a moment ago. turn it. open it.</p><p class="btns"><button class="btn" id="tab" type="button">open the can</button><a class="btn quiet" href="/services/3d-product-viewers/">3d product viewers</a></p></div>
+  <section class="slab slot" id="three">
+    <canvas id="can" tabindex="0" role="img" aria-label="A drinks can in 3D, wearing the brand you picked. Drag it, or use the arrow keys, to turn it."></canvas>
+    <div class="pitch-in"><h2>3d you can pick up.</h2><p class="lede">that label was printed by your browser a moment ago. turn it. open it.</p><p class="btns"><button class="btn" id="tab" type="button">open the can</button><a class="btn quiet" href="/services/3d-product-viewers/">3d product viewers</a></p></div>
   </section>
-  <section class="slab flip" id="sites">
-    <div class="stand"><canvas id="toy" role="img" aria-label="Seven oil lamps at dusk. Run your finger along them to light them."></canvas></div>
-    <div class="pitch-in"><h3>pages with something to do</h3><p class="lede" id="lit" role="status">run your finger along the lamps. it's a raya page. there are three more, for other days.</p><p class="btns"><a class="btn" href="/services/campaign-sites/">campaign sites</a></p></div>
+  <section class="slab night slot" id="sites">
+    <canvas id="toy" role="img" aria-label="Seven oil lamps at dusk. Run your finger along them to light them."></canvas>
+    <div class="pitch-in"><h2>pages with something to do.</h2><p class="lede" id="lit" role="status">run your finger along the lamps. it's a raya page. there are three more, for other days.</p><p class="btns"><a class="btn quiet" href="/services/campaign-sites/">campaign sites</a></p></div>
   </section>
-  <a class="tubrow" href="/tub/"><img src="/tub.webp" width="640" height="640" alt="" loading="lazy" /><span><b>we launched an empty tub.</b> it isn't a real product. it has nine scenes, four flavours and nothing inside.</span></a>
+  <a class="tubrow slot" href="/tub/"><img src="/tub.webp" width="640" height="640" alt="" loading="lazy" /><span><b>we launched an empty tub.</b> it isn't a real product. it has nine scenes, four flavours and nothing inside.</span></a>
 
-  <section class="band" id="contact">
+  <section class="band slot" id="contact">
     <div class="things" aria-hidden="true"></div>
     <div class="words">
       <h2>got something to launch?</h2>
       <div>
-        <p class="lede">tap a few answers and the message writes itself. everything the big c makes lands down here, so throw something while you think.</p>
+        <p class="lede">tap a few answers and the message writes itself. everything the big c eats ends up down here, so throw something while you think.</p>
         <p class="btns"><a class="btn" href="/contact/">start a brief</a><a class="btn quiet" href={`mailto:${EMAIL}`}>{EMAIL}</a><button class="btn quiet" id="another" type="button">make another</button></p>
       </div>
     </div>

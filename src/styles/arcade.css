@@ -1,26 +1,28 @@
 .intro { padding-bottom: clamp(28px, 4vw, 56px); }
 .intro .lede { margin-top: 18px; }
-.arcade { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; list-style: none; border-block: 3px solid #000; }
-.arcade li { background: var(--bg); color: var(--ink); }
-.arcade li + li { border-left: 3px solid #000; }
-.arcade a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
-.glass { position: relative; border-bottom: 3px solid #000; }
+.arcade { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; list-style: none; gap: var(--seam); }
+main > .arcade { background: none; border-radius: 0; overflow: visible; }
+.arcade li { perspective: 1100px; color: var(--ink); }
+.arcade a { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: var(--round); background: var(--bg); overflow: clip; text-decoration: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform .35s cubic-bezier(.2, .9, .3, 1); will-change: transform; }
+.arcade a::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.34), transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; } .arcade a.held { transition-duration: .08s; } .arcade a.held::after { opacity: 1; }
+.glass { position: relative; }
 .glass canvas { width: 100%; height: clamp(320px, 44vw, 620px); }
-.move { position: absolute; left: 0; bottom: 0; padding: 7px 12px; background: #000; color: #fff; font: 400 .8125rem var(--mono); }
+.move { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 9px; background: #000; color: #fff; font: 400 .8125rem var(--mono); }
 .move::before { content: "thumb: "; opacity: .65; }
+/* the bottom edge has contacts, like the end of a cartridge */
+.plate { position: relative; padding-bottom: 44px !important; } .plate::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 18px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(90deg, #e6c055 0 11px, #0000 11px 17px) center / 100% 11px no-repeat #0b0b0b; }
 .plate { display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: 8px; padding: clamp(16px, 2vw, 28px); background: var(--bg); }
 .plate :is(h2, h3) { font: 400 calc(clamp(2.2rem, 4.4vw, 4rem) * var(--size)) / 1 var(--font), sans-serif; letter-spacing: 0; }
 .plate p { flex: 1; font-size: 1.125rem; line-height: 1.3; }
 .plate .btn { margin-top: 6px; background: var(--ink); }
 @media (hover: hover) { .arcade a:hover .btn { background: #fff; color: #000; } }
-.arcade a:focus-visible { outline-offset: -8px; }
+.arcade a:focus-visible { outline: 4px solid #fff; outline-offset: -10px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(20px, 4vw, 64px); margin: clamp(28px, 4vw, 56px) 0 36px; padding: 0; list-style: none; }
 .three b { display: block; font-size: 1.5rem; font-weight: 640; letter-spacing: -.02em; line-height: 1.2; }
 @media (max-width: 860px) {
   .three { grid-template-columns: 1fr; }
   .arcade { grid-template-columns: 1fr; }
-  .arcade li + li { border-left: 0; border-top: 3px solid #000; }
   .glass canvas { height: 118vw; max-height: 560px; }
 }
 .intro .brandbar { margin-top: clamp(22px, 3vw, 40px); }
-.fourth { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px clamp(24px, 5vw, 80px); align-items: end; background: var(--volt); } .fourth .btns { margin-top: 20px; } @media (hover: hover) { .fourth .btn:hover { background: #fff; color: #000; } } @media (max-width: 860px) { .fourth { grid-template-columns: 1fr; } }
+.fourth { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px clamp(24px, 5vw, 80px); align-items: end; } main > .fourth { background: var(--main); color: var(--on-small); } .fourth .btns { margin-top: 20px; } @media (hover: hover) { .fourth .btn:hover { background: #fff; color: #000; } } @media (max-width: 860px) { .fourth { grid-template-columns: 1fr; } }

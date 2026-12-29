@@ -1,0 +1,6 @@
+---
+// A brand on a cartridge. Press it and the big C eats it.
+interface Props { name: string; color: string; ink?: string; index?: number }
+const { name, color, ink = '#000', index } = Astro.props;
+---
+<button class="cart" type="button" data-cart={index} style={`--c:${color};--k:${ink}`} aria-label={`Feed ${name} to the big C`}><span class="label">{name}</span></button>
