@@ -1,0 +1,40 @@
+.cabinet { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--ink); }
+.cabinet .stage { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.cabinet[data-state=on] .stage { touch-action: none; }
+.cabinet[data-state=on][data-game=tangkap] .stage { cursor: none; }
+.cabinet .title, .cabinet .you b, .cabinet .them b, .cabinet .clock, .cabinet .big, .voucher b { font-family: var(--font), sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1; }
+.you, .them, .clock, .note, .mute, .out { position: absolute; z-index: 2; }
+.you, .them { padding: 6px 12px 8px; background: var(--paper); border: 3px solid var(--ink); font-weight: 600; line-height: 1.1; pointer-events: none; }
+.you { left: 12px; top: 12px; } .them { right: 12px; top: 12px; text-align: right; }
+.you b, .them b { display: block; font-size: calc(2rem * var(--size)); font-variant-numeric: tabular-nums; }
+.clock { left: 50%; top: 12px; min-width: 70px; padding: 9px 12px 10px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: calc(1.7rem * var(--size)); text-align: center; white-space: nowrap; pointer-events: none; }
+[data-game=tarik] .clock { font-size: 1.15rem; }
+.note { left: 50%; top: 74px; transform: translateX(-50%); padding: 3px 10px; background: var(--key); font: 500 .8125rem var(--mono); white-space: nowrap; } .note:empty { display: none; }
+.mute, .out { min-height: 44px; padding: 0 12px; background: none; border: 0; font: 500 .8125rem var(--mono); letter-spacing: -.03em; }
+.mute { right: 4px; bottom: 6px; } .out { left: 10px; bottom: 10px; display: grid; place-items: center; background: var(--paper); border: 3px solid var(--ink); text-decoration: none; }
+[data-state=on] .out, [data-state=idle] .you, [data-state=idle] .them, .cabinet:not([data-state=on]) .clock, .cabinet:not([data-state=on]) .note, .cabinet:not([data-state=on]) .mute { display: none; }
+[data-game=chope][data-state=on] .mute, [data-game=tarik][data-state=on] .mute { bottom: auto; top: 12px; right: 8px; background: var(--paper); border: 3px solid var(--ink); min-height: 40px; }
+
+.card { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(430px, calc(100% - 28px)); max-height: calc(100% - 20px); overflow-y: auto; padding: 22px 22px 18px; transform: translate(-50%, -50%); background: var(--paper); border: 5px solid var(--ink); text-align: center; line-height: 1.35; }
+.card .title { margin-bottom: 8px; font-size: calc(clamp(3rem, 15vw, 4.4rem) * var(--size)); text-wrap: balance; }
+.finish .title { font-size: calc(clamp(2.2rem, 10vw, 3.1rem) * var(--size)); }
+.dare { margin: -22px -22px 16px; padding: 12px; background: var(--ink); color: #fff; font-weight: 600; }
+.thumb { width: 160px; height: 84px; margin: 0 auto 10px; overflow: hidden; }
+.thumb .trail { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
+.thumb .hand { fill: var(--key); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; animation: 1.8s ease-in-out infinite; }
+.drag .hand { animation-name: g-drag; } .hold .hand { animation-name: g-hold; } .flick .hand { animation-name: g-flick; }
+@keyframes g-drag { 0%, 100% { transform: translateX(-32px); } 50% { transform: translateX(32px); } }
+@keyframes g-hold { 0%, 100% { transform: translateY(14px); } 25%, 75% { transform: translateY(0); } }
+@keyframes g-flick { 0%, 40% { transform: translateY(16px); } 58%, 80% { transform: translateY(-22px); } 100% { transform: translateY(16px); } }
+.rivals { display: grid; gap: 5px; margin-top: 12px; } .rivals legend { margin: 0 auto 6px; font-weight: 600; }
+.rivals label { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; min-height: 44px; padding: 2px 12px; border: 2px solid var(--ink); text-align: left; cursor: pointer; }
+.rivals label:has(:checked) { background: var(--key); } .rivals input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); } .rivals span { text-align: right; font-size: .9375rem; }
+.big { width: 100%; min-height: 58px; margin-top: 14px; padding: 8px 14px 10px; background: var(--ink); color: #fff; border: 0; font-size: calc(1.6rem * var(--size)); }
+.big:hover { background: #000; }
+.small { margin-top: 8px; font-size: .9375rem; }
+.card .line { font-size: 1.1875rem; font-weight: 600; }
+.voucher { margin: 14px 0; padding: 14px; background: var(--key); border: 3px dashed var(--ink); } .voucher b { display: block; margin-bottom: 5px; font-size: calc(1.4rem * var(--size)); } .voucher span { font-size: .9375rem; line-height: 1.3; }
+.nudge { margin-top: 10px; }
+.plain { width: 100%; min-height: 50px; margin-top: 6px; background: none; border: 3px solid var(--ink); font-weight: 600; } .plain:hover { background: var(--key); }
+.more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 6px; font-weight: 600; } .more a { padding: 9px 0; }
+@media (max-height: 700px) { .thumb { height: 60px; margin-bottom: 4px; } .card { padding: 14px 18px 12px; } .dare { margin: -14px -18px 10px; } }

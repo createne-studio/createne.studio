@@ -1,0 +1,25 @@
+---
+import '@fontsource/bagel-fat-one';
+import '@fontsource/shrikhand';
+import '@fontsource/bowlby-one';
+import '../styles/arcade.css';
+import Base from '../layouts/Base.astro';
+import Arcade from '../components/Arcade.astro';
+---
+<Base title="Arcade: three one-thumb games | createne" description="Three original games you can finish before your coffee. Catch ketupat, pull teh tarik, reserve a food court table. Made to show brands what's possible.">
+  <section class="section intro">
+    <h1>three games. one thumb.</h1>
+    <p class="lede">each one is over in under a minute. they're playing themselves right now, badly enough that you can beat them.</p>
+  </section>
+  <Arcade level="h2" />
+  <section class="section why">
+    <h2>why a brand would want one.</h2>
+    <ul class="three">
+      <li><b>one thumb.</b> people play on the train, holding something else. every game here uses a single move.</li>
+      <li><b>no app.</b> it opens from a link, a qr code or an ad. nothing to install and nothing to log in to.</li>
+      <li><b>a reason to win.</b> the end screen is where your voucher, your form or your shop goes.</li>
+    </ul>
+    <p class="mono">these are our own concepts, not client work.</p>
+  </section>
+  <script>import '../scripts/arcade.js';</script>
+</Base>

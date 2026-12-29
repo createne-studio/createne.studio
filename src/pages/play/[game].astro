@@ -1,0 +1,18 @@
+---
+import '@fontsource/bagel-fat-one';
+import '@fontsource/shrikhand';
+import '@fontsource/bowlby-one';
+import '../../styles/cabinet.css';
+import Base from '../../layouts/Base.astro';
+import Cabinet from '../../components/Cabinet.astro';
+import { games } from '../../data/games.js';
+export const getStaticPaths = () => games.map((g) => ({ params: { game: g.id }, props: { g } }));
+const { g } = Astro.props;
+---
+<Base title={`${g.title} | createne`} description={g.description} color={g.bg} bare>
+  <Cabinet game={g} home />
+  <script>
+    import { cabinet } from '../../scripts/play.js';
+    cabinet(document.querySelector('.cabinet'));
+  </script>
+</Base>

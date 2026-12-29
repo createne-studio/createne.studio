@@ -1,16 +1,18 @@
 import { things, draw } from './things.js';
-import { solo, duel, brain } from './live.js';
+import { live, brain } from './live.js';
+import { GAMES } from '../games/all.js';
 import { tub, flavours } from './tub.js';
 import { heap } from './heap.js';
 import { calm } from './run.js';
+import './arcade.js';
 
 const $ = (q) => document.querySelector(q);
 
 // The live windows
-const game = solo($('#w-game canvas'));
+const tangkap = GAMES.tangkap;
+const game = live($('#w-game canvas'), tangkap, { level: 2, side: 'bot' });
 brain($('#w-brain canvas'), game);
 const small = tub($('#w-tub canvas'));
-duel($('#duel'));
 const large = tub($('#tub'));
 
 // The big C
