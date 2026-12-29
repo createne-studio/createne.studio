@@ -8,7 +8,7 @@ import { heap } from './heap.js';
 import { calm } from './run.js';
 import { windows as cabinets } from './arcade.js';
 import * as brand from './brand.js';
-import { makeLook } from '../games/kit.js';
+import { makeLook, beep, wakeSound, setLoud } from '../games/kit.js';
 
 const $ = (q) => document.querySelector(q);
 
@@ -51,7 +51,7 @@ function press() {
     if (!calm) made.firstElementChild.animate([{ transform: 'scale(.3) rotate(-30deg)' }, { transform: 'scale(1.12) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], 260);
   }, calm ? 0 : 440);
 }
-hub.addEventListener('click', () => { alone = false; press(); });
+hub.addEventListener('click', () => { alone = false; hub.classList.add('found'); wakeSound(); setLoud(true); beep(190, 90, 0.09, 'square', 0.05); setTimeout(() => beep(420, 900, 0.12, 'triangle', 0.09), 430); press(); });
 // Nobody knows a circle is a button. So it presses itself a few times, until someone touches the brand box or the C.
 const onScreen = { now: false }; new IntersectionObserver(([e]) => { onScreen.now = e.isIntersecting; }).observe(hub);
 setInterval(() => { if (alone && onScreen.now && !document.hidden && !brand.get()?.mine && shows < 5) { shows++; press(); } }, 3600);

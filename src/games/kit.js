@@ -33,6 +33,8 @@ export const mix = (a, b, k) => { const x = parts(a), y = parts(b); return hex(x
 export const bright = (color) => { const [r, g, b] = parts(color).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 // Black or white, whichever is easier to read on this colour.
 export const onTop = (color) => (bright(color) > 0.2 ? '#111111' : '#ffffff');
+// The same for small words, where "looks fine to me" isn't enough: whichever of pure black and white has more contrast.
+export const onTopSmall = (color) => (bright(color) > 0.179 ? '#000000' : '#ffffff');
 
 // Turn "name, colour, logo" into every shade a game needs. A game with no brand gets null and uses its own colours.
 export function makeLook({ name = '', color = '#baf300', logo = null }) {

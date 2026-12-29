@@ -4,6 +4,6 @@ import '../../styles/guides.css';
 import { guides } from '../../data/guides.js';
 ---
 <Base title="Guides to branded games and campaign sites | createne" description="Plain guides for marketing teams in Malaysia and Singapore: branded games, Raya campaign ideas, 3D product viewers, what costs money, and the 2027 calendar." trail={[['guides', '/guides/']]}>
-  <section class="guide-top section"><h1>things to know before you spend anything.</h1><p class="lede">short guides, including when not to hire us.</p></section>
+  <section class="guide-top section opening"><h1>things to know before you spend anything.</h1><p class="lede">short guides, including when not to hire us.</p></section>
   <ul class="guide-list">{guides.map((g) => <li><a href={`/guides/${g.slug}/`}><h2>{g.title}</h2><p>{g.line}</p></a></li>)}</ul>
 </Base>

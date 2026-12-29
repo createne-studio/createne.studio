@@ -30,11 +30,12 @@ import { EMAIL, WHATSAPP } from '../data/site.js';
       <div class="things" aria-hidden="true"></div>
       <div class="sheet">
         <p class="mono to">to: {EMAIL}<br />subject: <span id="subject">an idea</span></p>
-        <output id="message">hi createne,</output>
+        <output id="message">hi createne,</output><p class="ghost" id="ghost" aria-hidden="true">we're <i>your brand</i>, and we'd like <i>a game</i>, for <i>hari raya</i>. it has to be live by <i>a date that's far too soon</i>.</p>
       </div>
       <p class="btns"><a class="btn" id="mail" href={`mailto:${EMAIL}`}>open it in my email</a>{WHATSAPP && <a class="btn" id="whatsapp" data-number={WHATSAPP} href={`https://wa.me/${WHATSAPP}`}>send on whatsapp</a>}<button class="btn quiet" id="copy" type="button">copy it</button></p>
       <p class="mono small">nothing is sent until you press send in your own email. this page doesn't keep a copy.</p>
     </div>
   </form>
+  <button class="peek" type="button" hidden><span></span><b class="mono">see it</b></button>
   <script>import '../scripts/contact.js';</script>
 </Base>
