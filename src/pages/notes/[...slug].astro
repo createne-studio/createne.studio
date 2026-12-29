@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { note } = Astro.props, next = note && notes[(notes.findIndex((n) => n.slug === note.slug) + 1) % notes.length];
 ---
 {note ? (
-  <Base title={`${note.title} | build notes | createne`} description={note.line}>
+  <Base title={`${note.title} | build notes | createne`} description={`${note.line[0].toUpperCase()}${note.line.slice(1)} How ${note.about} was made, and what went wrong.`}>
     <article class="note-page">
       <header class="section"><p class="mono"><a href="/notes/">build notes</a>, about {note.about}{note.draft && <b class="draft">draft, not published</b>}</p><h1>{note.title}</h1><p class="lede">{note.line}</p></header>
       <figure><Fig id={note.fig} caption={note.caption} /><figcaption class="mono">{note.caption}</figcaption></figure>
