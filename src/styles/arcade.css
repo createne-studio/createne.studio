@@ -23,3 +23,4 @@
   .glass canvas { height: 118vw; max-height: 560px; }
 }
 .intro .brandbar { margin-top: clamp(22px, 3vw, 40px); }
+.fourth { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px clamp(24px, 5vw, 80px); align-items: end; background: var(--volt); } .fourth .btns { margin-top: 20px; } @media (hover: hover) { .fourth .btn:hover { background: #fff; color: #000; } } @media (max-width: 860px) { .fourth { grid-template-columns: 1fr; } }

@@ -1,11 +1,14 @@
 import { things, draw } from './things.js';
 import { live, brain } from './live.js';
 import { GAMES } from '../games/all.js';
-import { tub, flavours } from './tub.js';
+import { tub } from './tub.js';
+import { stand, shadeFor } from './stand.js';
+import { toybox } from './toybox.js';
 import { heap } from './heap.js';
 import { calm } from './run.js';
 import { windows as cabinets } from './arcade.js';
 import * as brand from './brand.js';
+import { makeLook } from '../games/kit.js';
 
 const $ = (q) => document.querySelector(q);
 
@@ -14,7 +17,6 @@ const tangkap = GAMES.tangkap;
 const game = live($('#w-game canvas'), tangkap, { level: 2, side: 'bot' });
 brain($('#w-brain canvas'), game);
 const small = tub($('#w-tub canvas'));
-const large = tub($('#tub'));
 
 // The big C
 const board = $('.board'), hub = $('.hub'), wires = $('.wires'), windows = [...board.querySelectorAll('figure')];
@@ -37,17 +39,23 @@ brand.bar($('.brandbar'));
 brand.onChange(() => { const l = brand.look(); for (const w of [game, ...cabinets]) { w.look = l; w.paint(); } small.dress(l); board.style.setProperty('--now', l?.main ?? '#baf300'); });
 brand.wake();
 
-hub.addEventListener('click', () => {
+let alone = !calm, shows = 0;
+function press() {
   jaw(hub);
   if (!calm) for (const p of wires.querySelectorAll('.pulse')) { const long = p.getTotalLength(); p.style.strokeDasharray = `46 ${long + 60}`; p.animate([{ strokeDashoffset: 46, opacity: 1 }, { strokeDashoffset: -long, opacity: 1 }], { duration: 480, easing: 'ease-in' }); }
   board.classList.add('hit'); setTimeout(() => board.classList.remove('hit'), 420); // phones have no cables, so the windows flash
   setTimeout(() => {
     const thing = make(), mine = brand.get()?.mine, b = mine ? null : brand.PRETEND[turn++ % brand.PRETEND.length];
     if (b) brand.set({ ...b, logo: null, picture: null }, { keep: false });
-    says.textContent = b ? `plugged in ${b.name}, a made-up brand.` : thing.says; // never overwrite a brand they typed themselves
+    says.textContent = b ? `plugged in ${b.name} (made up)` : thing.says; // never overwrite a brand they typed themselves
     if (!calm) made.firstElementChild.animate([{ transform: 'scale(.3) rotate(-30deg)' }, { transform: 'scale(1.12) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], 260);
   }, calm ? 0 : 440);
-});
+}
+hub.addEventListener('click', () => { alone = false; press(); });
+// Nobody knows a circle is a button. So it presses itself a few times, until someone touches the brand box or the C.
+const onScreen = { now: false }; new IntersectionObserver(([e]) => { onScreen.now = e.isIntersecting; }).observe(hub);
+setInterval(() => { if (alone && onScreen.now && !document.hidden && !brand.get()?.mine && shows < 5) { shows++; press(); } }, 3600);
+brand.onChange((b) => { if (b?.mine) alone = false; });
 $('#another').addEventListener('click', () => make());
 
 // Cables from the C to each window, measured so they fit any layout
@@ -64,14 +72,17 @@ function plug() {
 }
 new ResizeObserver(plug).observe(board);
 
-// Flavours
-$('#flavours').innerHTML = flavours.map((f, i) => `<label><input type="radio" name="flavour" value="${i}"${i ? '' : ' checked'}><i style="background:${f.color}"></i>${f.name}</label>`).join('');
-$('#flavours').addEventListener('change', (e) => large.pick(+e.target.value));
+// The can. It waits until you're close, because 3D is the heaviest thing on the page
+let can = null; const case3d = $('#three .stand'), button = $('#tab');
+const wear = () => { const l = brand.look() ?? makeLook(brand.PRETEND[0]); case3d.style.setProperty('--case', shadeFor(l)); can?.dress(l); };
+brand.onChange(wear);
+new IntersectionObserver((all, me) => {
+  if (!all[0].isIntersecting) return; me.disconnect();
+  stand($('#can')).then((c) => { can = c; wear(); button.addEventListener('click', () => { button.textContent = can.toggle() ? 'close it again' : 'open the can'; }); }).catch((why) => { console.warn('3d is off:', why.message); const flat = tub($('#can')); can = { dress: (l) => flat.dress(l) }; wear(); button.hidden = true; });
+}, { rootMargin: '500px' }).observe(case3d);
 
-// Side menu follows the panel you're reading
-const links = [...document.querySelectorAll('.side a')];
-const seen = new IntersectionObserver((all) => { for (const e of all) if (e.isIntersecting) links.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }, { rootMargin: '-45% 0px -45% 0px' });
-document.querySelectorAll('.panel').forEach((p) => seen.observe(p));
+// The lamps
+toybox($('#toy'), () => { $('#lit').textContent = "all seven. on a real page, this is where the voucher goes."; }).open('raya');
 
 // Start with a few things already in the heap
 for (let i = 0; i < 9; i++) make({ y: band.clientHeight - 60 - i * 70, x: 60 + Math.random() * Math.max(1, band.clientWidth - 120), size: 1 });
