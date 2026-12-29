@@ -4,6 +4,7 @@
 import { random, clamp } from '../kit.js';
 
 export const PULLS = 3, GLASS = 1, REACH = 3.1;
+const LONG = 7, DRY = 12; // seconds: when the jug starts to empty by itself, and when it's gone
 export const climb = (m) => Math.log(1 + m / 1.5); // big heights, squeezed into something you can draw
 
 export function start(seed = (Math.random() * 1e9) | 0) {
@@ -27,6 +28,7 @@ export function step(g, hold, aim, dt) {
     const gap = Math.abs(g.off - g.glass);
     g.miss = gap > GLASS ? Math.min(1, g.miss + dt * 6) : Math.max(0, g.miss - dt * 8);
     if (gap > GLASS) { g.tea -= (0.3 + 0.12 * (gap - GLASS)) * dt; if (((g.t * 8) | 0) !== (((g.t - dt) * 8) | 0)) out.push('splash'); }
+    if (g.held > LONG) g.tea -= 2 * (g.held - LONG) / (DRY - LONG) ** 2 * dt; // a jug only holds so much, even if you never spill
     if (g.tea <= 0) land(g, out, 0);
     else if (!hold) land(g, out, gap);
   } else if (g.mode === 'land') {
