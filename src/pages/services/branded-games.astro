@@ -1,0 +1,48 @@
+---
+import '@fontsource/bagel-fat-one/latin.css';
+import Base from '../../layouts/Base.astro';
+import '../../styles/brand.css';
+import '../../styles/services.css';
+import BrandBar from '../../components/BrandBar.astro';
+import ServiceRest from '../../components/ServiceRest.astro';
+import { service } from '../../data/services.js';
+const s = service('games');
+---
+<Base title={s.title} description={s.description}>
+  <section class="lead">
+    <h1>a game with your name on it.</h1>
+    <p class="lede">an ad asks people to look. a game asks them to play, and the winners get something from you. type your brand and watch the whole trip change.</p>
+    <BrandBar />
+  </section>
+  <ul class="trip">
+    <li><div class="phone"><div class="slip"><div class="who"></div><strong>tangkap</strong><small>drag the tray. catch the ketupat.</small><i>play</i></div></div><p>they tap a link or scan a code.</p></li>
+    <li><div class="phone"><canvas id="mid" aria-label="Tangkap, in your brand, playing itself"></canvas></div><p>they play for 30 seconds.</p></li>
+    <li><div class="phone"><div class="slip"><div class="who"></div><strong>you win.</strong><small>31 points</small><div class="coupon">your offer here<span>show this at the counter</span></div></div></div><p>they win something from you.</p></li>
+    <li><div class="phone chat"><div>eh what are you doing</div><div class="me"><span class="link"></span>31 points. you can't beat that.</div><div>hold my kopi</div></div><p>they send it to a friend.</p></li>
+  </ul>
+  <section class="section"><p class="btns"><a class="btn" href="/play/tangkap/">play this one properly</a><a class="btn quiet" href="/arcade/">see all three games</a></p></section>
+  <section class="jobs section" style="padding-top:0">
+    <h2>start with the job, not the game.</h2>
+    <dl>
+      <div><dt>get people into the shop</dt><dd>a short game with a voucher at the end, and a code the counter can check.</dd></div>
+      <div><dt>launch a new thing</dt><dd>make the game out of the product. <a href="/play/tarik/">tarik</a> is about a drink, so you spend 35 seconds looking at a drink.</dd></div>
+      <div><dt>get talked about</dt><dd>use something only people here would get. <a href="/play/chope/">chope</a> needs no explaining at a food court.</dd></div>
+      <div><dt>keep a queue or a booth busy</dt><dd>very short rounds, big buttons, and today's best score on a screen.</dd></div>
+    </dl>
+  </section>
+  <ServiceRest s={s} />
+  <script>
+    import * as brand from '../../scripts/brand.js';
+    import { GAMES } from '../../games/all.js';
+    import { live } from '../../scripts/live.js';
+    const trip = document.querySelector<HTMLElement>('.trip')!, mid = live(document.querySelector('#mid')!, GAMES.tangkap, { level: 1, skip: 260 });
+    brand.bar(document.querySelector('.brandbar')!);
+    brand.onChange(() => {
+      const l = brand.look(); mid.look = l; mid.paint();
+      for (const k of ['main', 'on', 'b', 'dark']) l ? trip.style.setProperty(`--${k}`, l[k]) : trip.style.removeProperty(`--${k}`);
+      trip.querySelectorAll('.who').forEach((el) => { el.textContent = l?.logo ? '' : l?.name || 'your brand'; (el as HTMLElement).style.background = l?.logo?.plate ?? ''; if (l?.logo) { const c = document.createElement('canvas'); c.width = l.logo.width; c.height = l.logo.height; c.getContext('2d')!.drawImage(l.logo, 0, 0); el.append(c); } });
+      trip.querySelector('.link')!.textContent = `${l?.name || 'your brand'}: catch the ketupat`;
+    });
+    if (!(await brand.wake())) brand.set(brand.PRETEND[2], { keep: false });
+  </script>
+</Base>
