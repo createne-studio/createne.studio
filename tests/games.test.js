@@ -14,7 +14,7 @@ test('tangkap: more practice means a better bot, and both sides get the same dro
 const pour = (hold, follow) => { const g = tarik.start(4), log = []; let t = 0; while (g.mode !== 'done' && t < 60) { tarik.step(g, g.mode === 'ready' ? g.idle > 0.3 : g.held < hold, follow ? g.off : 0, STEP); t += STEP; } return { score: tarik.total(g), t, cups: g.cups }; };
 test('tarik: holding longer pays, following the stream pays, and greed runs dry', () => {
   assert.ok(pour(8, true).score > pour(4, true).score); assert.ok(pour(8, true).score > pour(8, false).score);
-  assert.equal(pour(14, false).score, 0); assert.ok(pour(9, true).t < 60, 'over in under a minute');
+  assert.equal(pour(14, false).score, 0); assert.equal(pour(14, true).score, 0, 'even a perfect player runs dry'); assert.ok(pour(9, true).t < 60, 'over in under a minute');
 });
 test('chope: a flick at a free table claims it, a flick at nothing is litter', () => {
   const g = chope.start(3); while (!g.tables.some((t) => t.state === 'free')) chope.step(g, [], STEP);
