@@ -21,6 +21,15 @@ const pages = [
   ['guides-branded-game-malaysia', 'branded games in malaysia', '#fff', ...arcade('tarik')], ['guides-raya-campaign-game-ideas', 'six raya ideas people can play', '#fff', ...toy('raya', lamps)],
   ['guides-3d-product-viewer-online-shop', 'do you need a 3d product viewer?', '#fff', '/services/3d-product-viewers/' + brand('selipar laju', '0a8f5a'), '#shelf', () => page.click('label:has([value=boba])')],
   ['guides-campaign-site-cost', 'what does a campaign site cost?', '#fff', ...arcade('chope')], ['guides-campaign-calendar-2027', '2027 campaign calendar, malaysia and singapore', '#baf300', null],
+  // Build notes. Drafts need: DRAFTS=1 npm run build
+  ['notes', 'how we made it, and what broke.', '#fff', '/notes/', '.fig'],
+  ['notes-chope', 'a thumb is faster than a mouse', '#fff', '/notes/chope/', '.fig'],
+  ['notes-four-dates', 'a stack needs walls', '#fff', '/notes/four-dates/', '.fig'],
+  ['notes-packs', 'the can showed us its back', '#fff', '/notes/packs/', '.fig'],
+  ['notes-tangkap', 'the bot that got worse with practice', '#fff', '/notes/tangkap/', '.fig'],
+  ['notes-tarik', 'twelve seconds is too long', '#fff', '/notes/tarik/', '.fig'],
+  ['notes-the-tub', 'a launch page for nothing', '#fff', '/notes/the-tub/', '.fig'],
+  ['notes-your-brand', 'your logo never leaves the room', '#fff', '/notes/your-brand/', '.fig'],
 ];
 for (const [slug, title, ground, path, pick, prep, play] of pages) {
   if (only && !only.includes(slug)) continue;
