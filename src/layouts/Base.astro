@@ -44,6 +44,8 @@ const here = Astro.url.pathname;
       <p>it's just me in malaysia, but "we" sounds better on a logo.</p>
       <nav aria-label="Footer">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/tub/">the tub</a>
+        <a href="/open-source/">open source</a>
         <a href={`mailto:${EMAIL}`}>email</a>
         <a href={GITHUB}>github</a>
       </nav>

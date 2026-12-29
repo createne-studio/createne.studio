@@ -1,4 +1,5 @@
 // The rules of the game, with no drawing. The page and the bot's training both run on this.
+import { brain } from '../../../packages/latih/index.js';
 export const W = 100, H = 130, TRAY_Y = 112, TRAY_W = 20, SPEED = 150, LENGTH = 30;
 export const POINTS = { ketupat: 1, duit: 3, mercun: -2 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -59,14 +60,5 @@ export function see(w) {
   return out;
 }
 
-// The bot's whole brain: 16 inputs, 12 middle cells, 1 output.
-export const IN = 16, MID = 12, SIZE = MID * (IN + 1) + MID + 1;
-export function think(brain, input) {
-  let k = 0, out = brain[SIZE - 1];
-  for (let m = 0; m < MID; m++) {
-    let sum = brain[k++];
-    for (let n = 0; n < IN; n++) sum += brain[k++] * input[n];
-    out += Math.tanh(sum) * brain[MID * (IN + 1) + m];
-  }
-  return Math.tanh(out);
-}
+// The bot's whole brain: 16 inputs, 12 cells in the middle, 1 output. 217 numbers.
+export const IN = 16, MID = 12, { size: SIZE, think } = brain(IN, MID);

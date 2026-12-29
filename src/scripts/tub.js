@@ -1,5 +1,6 @@
 // A 3D tub of createne, drawn without a 3D library: the label is wrapped round a cylinder one thin slice at a time.
 import { fit, run } from './run.js';
+import { wrap as wrapRound, drum, shine } from '../../packages/balut/index.js';
 import { onTop } from '../games/kit.js';
 
 const LID = new Path2D('M406 42H207L77 126 28 216 155 162 205 111H348z');
@@ -29,10 +30,6 @@ export function label({ name, color, brand = '', logo = null }, k = 1) {
   return el;
 }
 
-function drum(c, x, y, r, tall, m) {
-  c.beginPath(); c.moveTo(x - r, y); c.lineTo(x - r, y + tall); c.ellipse(x, y + tall, r, m, 0, Math.PI, 0, true); c.lineTo(x + r, y); c.ellipse(x, y, r, m, 0, 0, Math.PI); c.closePath();
-}
-
 export function tub(canvas) {
   let angle = -0.35, spin = 0.5, held = false, flavour = 0, wraps = flavours.map((f) => label(f));
   let own = null, tint = null;
@@ -41,15 +38,10 @@ export function tub(canvas) {
     const r = Math.min(w * 0.36, h * 0.29), tall = r * 1.68, m = r * 0.17, x = w / 2, y = h / 2 - tall / 2 + r * 0.12;
     c.clearRect(0, 0, w, h);
     c.fillStyle = 'rgba(0,0,0,.13)'; c.beginPath(); c.ellipse(x, y + tall + m * 1.05, r * 1.22, m * 1.1, 0, 0, 7); c.fill();
-    for (let i = -r; i < r; i += 0.5) {
-      const a = Math.asin(Math.min(1, Math.abs(i + 0.25) / r)) * Math.sign(i + 0.25), u = 0.5 + (a - angle) / 6.283185;
-      c.drawImage(wrap, Math.min(1677, (u - Math.floor(u)) * 1680), 0, 2, 440, x + i, y + m * Math.cos(a), 1, tall);
-    }
-    const g = c.createLinearGradient(x - r, 0, x + r, 0);
-    [[0, 'rgba(0,0,0,.5)'], [0.16, 'rgba(0,0,0,.14)'], [0.32, 'rgba(255,255,255,.28)'], [0.46, 'rgba(255,255,255,0)'], [0.78, 'rgba(0,0,0,.12)'], [1, 'rgba(0,0,0,.52)']].forEach(([p, v]) => g.addColorStop(p, v));
-    drum(c, x, y, r, tall, m); c.fillStyle = g; c.fill();
+    const can = { x, y, r, tall, turn: angle };
+    wrapRound(c, wrap, can); shine(c, can);
     const R = r * 1.05, M = m * 1.05, top = y - r * 0.32, deep = r * 0.35;
-    drum(c, x, top, R, deep, M); c.fillStyle = '#111'; c.fill();
+    drum(c, { x, y: top, r: R, tall: deep }); c.fillStyle = '#111'; c.fill();
     c.lineWidth = 1.2;
     for (let i = 0; i < 52; i++) { const a = (i / 52) * 6.283185 + angle, z = Math.cos(a); if (z < 0.05) continue; const px = x + R * Math.sin(a), py = top + M * z; c.strokeStyle = `rgba(255,255,255,${0.04 + z * 0.24})`; c.beginPath(); c.moveTo(px, py + 2); c.lineTo(px, py + deep - 2); c.stroke(); }
     c.fillStyle = '#2b2b2b'; c.beginPath(); c.ellipse(x, top, R, M, 0, 0, 7); c.fill();

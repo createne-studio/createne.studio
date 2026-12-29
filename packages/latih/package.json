@@ -1,0 +1,20 @@
+{
+  "name": "latih",
+  "version": "0.1.0",
+  "description": "Teach a tiny brain to play your game by letting many of them try. No dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/createne-studio/createne.studio.git",
+    "directory": "packages/latih"
+  },
+  "homepage": "https://createne.studio/open-source/"
+}

@@ -1,5 +1,5 @@
 // Four small things to do, one per date. Each has: reset, tap, drag, step, paint and done.
-import { createPile } from './pile.js';
+import { createPile } from '../../packages/timbun/index.js';
 import { box, clamp, dot, fill, lerp, line, mix, oval, path, stamp, TAU } from '../games/kit.js';
 
 /* chinese new year: a pile of mandarin oranges ----------------------------- */

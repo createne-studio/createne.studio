@@ -1,5 +1,5 @@
 // The lime band: everything the big C makes lands here, and you can throw it around.
-import { createPile } from './pile.js';
+import { createPile } from '../../packages/timbun/index.js';
 import { draw } from './things.js';
 import { calm } from './run.js';
 
