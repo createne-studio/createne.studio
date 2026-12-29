@@ -1,0 +1,28 @@
+---
+// The list and every note come from here, so when nothing is approved yet, none of these pages exist.
+import Base from '../../layouts/Base.astro';
+import '../../styles/notes.css';
+import Fig from '../../components/Fig.astro';
+import { notes } from '../../data/notes.js';
+import { cta } from '../../data/site.js';
+export function getStaticPaths() {
+  if (!notes.length) return [];
+  return [{ params: { slug: undefined }, props: { note: null } }, ...notes.map((note) => ({ params: { slug: note.slug }, props: { note } }))];
+}
+const { note } = Astro.props, next = note && notes[(notes.findIndex((n) => n.slug === note.slug) + 1) % notes.length];
+---
+{note ? (
+  <Base title={`${note.title} | build notes | createne`} description={`${note.line[0].toUpperCase()}${note.line.slice(1)} How ${note.about} was made, and what went wrong.`}>
+    <article class="note-page">
+      <header class="section"><p class="mono"><a href="/notes/">build notes</a>, about {note.about}{note.draft && <b class="draft">draft, not published</b>}</p><h1>{note.title}</h1><p class="lede">{note.line}</p></header>
+      <figure><Fig id={note.fig} caption={note.caption} /><figcaption class="mono">{note.caption}</figcaption></figure>
+      <div class="section prose"><note.Content /></div>
+      <nav class="ends"><a class="go-demo" href={note.demo}><span>now that you know</span><b>play with {note.about}</b></a><a href={`/notes/${next.slug}/`}><span>next note</span><b>{next.title}</b></a></nav>
+    </article>
+  </Base>
+) : (
+  <Base title="Build notes: how the demos were made, and what broke | createne" description="How each createne demo was made, what went wrong, and what fixed it. Short, honest and with pictures.">
+    <section class="section notes-top"><h1>how we made it, and what broke.</h1><p class="lede">one note for each demo. the mistakes are the useful part.</p></section>
+    <ol class="notes">{notes.map((n) => <li><a href={`/notes/${n.slug}/`}><Fig id={n.fig} caption="" /><div><h2>{n.title}</h2><p>{n.line}</p>{n.draft && <b class="draft">draft</b>}</div></a></li>)}</ol>
+  </Base>
+)}

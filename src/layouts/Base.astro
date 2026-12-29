@@ -1,4 +1,5 @@
 ---
+import { notes } from '../data/notes.js';
 import '@fontsource-variable/gabarito';
 import '@fontsource-variable/martian-mono';
 import '../styles/base.css';
@@ -56,6 +57,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(
       <p>it's just me in malaysia, but "we" sounds better on a logo.</p>
       <nav aria-label="Footer">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        {notes.length > 0 && <a href="/notes/">build notes</a>}
         <a href="/tub/">the tub</a>
         <a href="/open-source/">open source</a>
         <a href="/guides/">guides</a>
