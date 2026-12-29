@@ -1,25 +1,25 @@
-// A small physics world for the hero: circles that fall, bounce, roll and pile up.
-// It knows nothing about the page. press.js gives it sizes and draws the result.
+// timbun: circles that fall, bounce, roll and pile up. MIT, createne.studio
+// It only does the numbers. You draw the result however you like.
 
-const GRAVITY = 2400; // px per second squared
-const DT = 1 / 120;
-const MAX_SPEED = 2200;
+const DT = 1 / 120; // it always steps in 1/120ths of a second, so it behaves the same on every screen
 
-export function createPile() {
+export function createPile({ gravity = 2400, bounce = 0.32, topSpeed = 2200, grip = 0.975 } = {}) {
+  const set = { gravity, bounce, topSpeed, grip };
   const bodies = [];
   let width = 0;
   let height = 0;
-  let posts = []; // fixed circles that stand in for the big C
+  let posts = []; // fixed circles to bump into
   let quiet = 0;
 
   const wake = () => { quiet = 0; };
 
-  function resize(w, h, fixed, radius) {
+  // Say how big the room is. Pass a radius to change every circle at once.
+  function resize(w, h, fixed = [], radius) {
     width = w;
     height = h;
     posts = fixed;
     for (const b of bodies) {
-      b.r = radius;
+      if (radius) b.r = radius;
       b.x = Math.min(Math.max(b.x, b.r), w - b.r);
       b.y = Math.min(b.y, h - b.r);
     }
@@ -27,7 +27,7 @@ export function createPile() {
   }
 
   function add(body) {
-    const b = { vx: 0, vy: 0, a: 0, w: 0, size: 0.35, ghost: 0.3, held: false, ...body };
+    const b = { x: 0, y: 0, r: 20, vx: 0, vy: 0, a: 0, w: 0, size: 0.35, ghost: 0.3, held: false, ...body };
     b.px = b.x;
     b.py = b.y;
     bodies.push(b);
@@ -67,7 +67,7 @@ export function createPile() {
       b.size = Math.min(1, b.size + DT * 5);
       b.ghost = Math.max(0, b.ghost - DT);
       if (b.held) continue;
-      b.vy += GRAVITY * DT;
+      b.vy += set.gravity * DT;
       b.fall = b.vy;
       b.px = b.x;
       b.py = b.y;
@@ -92,11 +92,11 @@ export function createPile() {
       if (b.held) { moving = true; continue; }
       b.vx = (b.x - b.px) / DT;
       b.vy = (b.y - b.py) / DT;
-      if (b.floor && b.fall > 320) b.vy = -b.fall * 0.32; // only hard landings bounce
+      if (b.floor && b.fall > 320) b.vy = -b.fall * set.bounce; // only hard landings bounce
       const speed = Math.hypot(b.vx, b.vy);
-      if (speed > MAX_SPEED) { b.vx *= MAX_SPEED / speed; b.vy *= MAX_SPEED / speed; }
+      if (speed > set.topSpeed) { b.vx *= set.topSpeed / speed; b.vy *= set.topSpeed / speed; }
       if (b.touching) {
-        b.vx *= 0.975;
+        b.vx *= set.grip;
         b.w = b.floor ? b.vx / b.r : b.w * 0.96;
       }
       b.a += b.w * DT;
@@ -105,6 +105,7 @@ export function createPile() {
     quiet = moving ? 0 : quiet + 1;
   }
 
+  // True when nothing has moved for a quarter of a second. Stop drawing and save the battery.
   const asleep = () => quiet > 30;
 
   // Run ahead without drawing, for the first paint and for reduced motion.
@@ -112,5 +113,5 @@ export function createPile() {
     for (let i = 0; i < 1800 && !asleep(); i++) step();
   }
 
-  return { bodies, add, remove, resize, step, settle, asleep, wake, DT };
+  return { set, bodies, add, remove, resize, step, settle, asleep, wake, DT };
 }

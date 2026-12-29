@@ -1,0 +1,20 @@
+{
+  "name": "balut",
+  "version": "0.1.0",
+  "description": "Wrap a flat picture round a cylinder on a plain 2D canvas. No WebGL.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/createne-studio/createne.studio.git",
+    "directory": "packages/balut"
+  },
+  "homepage": "https://createne.studio/open-source/"
+}
