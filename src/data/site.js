@@ -4,6 +4,7 @@ export const GITHUB = 'https://github.com/createne-studio';
 
 export const nav = [
   { href: '/arcade/', label: 'arcade' },
+  { href: '/your-brand/', label: 'your brand' },
   { href: '/#three', label: '3d' },
   { href: '/#sites', label: 'campaign sites' },
 ];

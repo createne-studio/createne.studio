@@ -4,7 +4,8 @@ import { GAMES } from '../games/all.js';
 import { tub, flavours } from './tub.js';
 import { heap } from './heap.js';
 import { calm } from './run.js';
-import './arcade.js';
+import { windows as cabinets } from './arcade.js';
+import * as brand from './brand.js';
 
 const $ = (q) => document.querySelector(q);
 
@@ -18,7 +19,7 @@ const large = tub($('#tub'));
 // The big C
 const board = $('.board'), hub = $('.hub'), wires = $('.wires'), windows = [...board.querySelectorAll('figure')];
 const made = $('#w-made .slot'), says = $('.says'), band = $('.band'), pile = heap(band, $('.things'));
-let bag = [];
+let bag = [], turn = 0;
 function next() {
   if (!bag.length) bag = things.map((t) => [Math.random(), t]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
   return bag.pop();
@@ -30,13 +31,20 @@ function make(where) {
 }
 const jaw = (el) => !calm && el.querySelector('.jaw').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-19deg)', offset: 0.25 }, { transform: 'rotate(-17deg)', offset: 0.5 }, { transform: 'rotate(2deg)', offset: 0.8 }, { transform: 'rotate(0)' }], 440);
 
+
+// One brand runs through every window on the page
+brand.bar($('.brandbar'));
+brand.onChange(() => { const l = brand.look(); for (const w of [game, ...cabinets]) { w.look = l; w.paint(); } small.dress(l); board.style.setProperty('--now', l?.main ?? '#baf300'); });
+brand.wake();
+
 hub.addEventListener('click', () => {
   jaw(hub);
   if (!calm) for (const p of wires.querySelectorAll('.pulse')) { const long = p.getTotalLength(); p.style.strokeDasharray = `46 ${long + 60}`; p.animate([{ strokeDashoffset: 46, opacity: 1 }, { strokeDashoffset: -long, opacity: 1 }], { duration: 480, easing: 'ease-in' }); }
   board.classList.add('hit'); setTimeout(() => board.classList.remove('hit'), 420); // phones have no cables, so the windows flash
   setTimeout(() => {
-    says.textContent = make().says;
-    small.pick(small.flavour + 1); game.reset();
+    const thing = make(), mine = brand.get()?.mine, b = mine ? null : brand.PRETEND[turn++ % brand.PRETEND.length];
+    if (b) brand.set({ ...b, logo: null, picture: null }, { keep: false });
+    says.textContent = b ? `plugged in ${b.name}, a made-up brand.` : thing.says; // never overwrite a brand they typed themselves
     if (!calm) made.firstElementChild.animate([{ transform: 'scale(.3) rotate(-30deg)' }, { transform: 'scale(1.12) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], 260);
   }, calm ? 0 : 440);
 });

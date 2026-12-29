@@ -1,0 +1,16 @@
+---
+// Name, colour, logo. Everything stays in the visitor's browser.
+const swatches = ['#e4002b', '#ff6a00', '#ffc400', '#0a8f5a', '#0077c8', '#1b2a57', '#7a5cff', '#e5267d'];
+---
+<div class="brandbar">
+  <label class="b-field"><span class="mono">brand name</span><input class="b-name" type="text" maxlength="22" placeholder="kucing cola" autocomplete="off" spellcheck="false" /></label>
+  <div class="b-field"><span class="mono">colour</span>
+    <div class="b-colors">{swatches.map((c) => <button class="swatch" type="button" data-c={c} style={`--c:${c}`} aria-label={`Colour ${c}`} aria-pressed="false" />)}
+      <label class="b-pick" title="any colour"><span class="hide">any colour</span><input class="b-color" type="color" value="#e4002b" /></label></div>
+  </div>
+  <div class="b-field"><span class="mono">logo</span>
+    <div class="b-row"><label class="b-logo btn quiet"><span>add a logo</span><input class="b-file hide" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
+    <button class="b-clear btn quiet" type="button" hidden>start over</button></div>
+  </div>
+  <p class="b-err mono" role="alert"></p>
+</div>

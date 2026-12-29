@@ -59,7 +59,10 @@ export function words(c, text, x, y, room, size, font, color) { // shrinks to fi
 }
 // Whatever the brand gave us, in this order: logo, name, our own mark.
 export function badge(c, look, x, y, w, h, font, ink) {
-  if (look?.logo) { const k = Math.min(w / look.logo.width, h / look.logo.height), lw = look.logo.width * k, lh = look.logo.height * k; c.drawImage(look.logo, x - lw / 2, y - lh / 2, lw, lh); }
+  if (look?.logo) {
+    if (look.logo.plate) { const q = h * 0.14; box(c, x - w / 2 - q, y - h / 2 - q, w + q * 2, h + q * 2, h * 0.16, look.logo.plate); }
+    const k = Math.min(w / look.logo.width, h / look.logo.height), lw = look.logo.width * k, lh = look.logo.height * k; c.drawImage(look.logo, x - lw / 2, y - lh / 2, lw, lh);
+  }
   else if (look?.name) words(c, look.name, x, y, w, h * 0.72, font, ink);
   else mark(c, x, y, Math.min(w * 0.8, h * 1.3), ink);
 }

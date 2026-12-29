@@ -1,9 +1,9 @@
 // Runs any game full size: menu, countdown, controls, result, sharing.
 import { GAMES } from '../games/all.js';
-import { beep, wakeSound, setLoud } from '../games/kit.js';
+import { beep, wakeSound, setLoud, onTop, mix } from '../games/kit.js';
 import { fit, calm } from './run.js';
 
-export function cabinet(root, { look = null, onEnd } = {}) {
+export function cabinet(root, { look = null, onEnd, onLeave } = {}) {
   const game = GAMES[root.dataset.game], $ = (q) => root.querySelector(q), canvas = $('canvas.stage');
   const STEP = 1 / 60, best = `best-${game.id}`;
   const me = { look, state: 'idle' };
@@ -74,7 +74,7 @@ export function cabinet(root, { look = null, onEnd } = {}) {
   addEventListener('keyup', (e) => { if (arrows[e.key] === input.keys) { input.keys = 0; input.x = null; } if (e.key === ' ') input.down = false; });
 
   me.menu = () => { me.state = 'idle'; root.dataset.state = 'idle'; g = game.start({ level: 1 }); $('.finish').hidden = true; $('.start').hidden = false; };
-  $('.go').addEventListener('click', me.play); $('.again').addEventListener('click', me.play); $('.back')?.addEventListener('click', me.menu);
+  $('.go').addEventListener('click', me.play); $('.again').addEventListener('click', me.play); $('.back')?.addEventListener('click', () => { me.menu(); onLeave?.(); }); $('.leave')?.addEventListener('click', () => { me.menu(); onLeave?.(); });
   $('.mute').addEventListener('click', (e) => { const loud = e.currentTarget.getAttribute('aria-pressed') !== 'true'; setLoud(loud); e.currentTarget.setAttribute('aria-pressed', loud); e.currentTarget.textContent = loud ? 'sound on' : 'sound off'; });
   $('.share')?.addEventListener('click', async (e) => {
     const n = game.score(g), url = `${location.origin}/play/${game.id}/?beat=${n}`, text = `i got ${n.toLocaleString('en')} ${game.unit} in ${game.id}. beat that:`;
@@ -82,6 +82,18 @@ export function cabinet(root, { look = null, onEnd } = {}) {
     try { await navigator.clipboard.writeText(`${text} ${url}`); e.target.textContent = 'copied. now paste it to them'; } catch { e.target.textContent = url; }
   });
 
+  // Put a brand on it, or take it off with null.
+  const plain = root.getAttribute('style');
+  me.dress = (next) => {
+    me.look = next; root.setAttribute('style', plain); const bar = $('.presents'), pic = bar.querySelector('canvas');
+    bar.hidden = !next || (!next.name && !next.logo);
+    if (next) {
+      const dark = mix(next.main, '#000000', 0.62); root.style.setProperty('--ink', dark); root.style.setProperty('--key', next.main); root.style.setProperty('--onkey', onTop(next.main)); root.style.setProperty('--paper', '#ffffff'); root.style.setProperty('--bg', next.b);
+      pic.hidden = !next.logo; bar.querySelector('b').textContent = next.logo ? '' : next.name; bar.style.background = next.logo?.plate ?? next.main; bar.style.color = onTop(next.main);
+      if (next.logo) { pic.width = next.logo.width; pic.height = next.logo.height; pic.getContext('2d').drawImage(next.logo, 0, 0); pic.setAttribute('aria-label', next.name || 'your logo'); }
+    }
+    me.paint();
+  };
   me.paint = () => { fresh = true; if (!on) paint(); };
   new ResizeObserver(() => { fresh = true; paint(); }).observe(canvas);
   new IntersectionObserver(([e]) => { if (e.isIntersecting === on) return; on = e.isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(frame); } }).observe(canvas);

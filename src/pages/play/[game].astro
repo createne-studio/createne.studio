@@ -1,7 +1,7 @@
 ---
-import '@fontsource/bagel-fat-one';
-import '@fontsource/shrikhand';
-import '@fontsource/bowlby-one';
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/shrikhand/latin.css';
+import '@fontsource/bowlby-one/latin.css';
 import '../../styles/cabinet.css';
 import Base from '../../layouts/Base.astro';
 import Cabinet from '../../components/Cabinet.astro';
@@ -10,9 +10,12 @@ export const getStaticPaths = () => games.map((g) => ({ params: { game: g.id }, 
 const { g } = Astro.props;
 ---
 <Base title={`${g.title} | createne`} description={g.description} color={g.bg} bare>
-  <Cabinet game={g} home />
+  <Cabinet game={g} home><a slot="more" href="/your-brand/">put your brand in it</a></Cabinet>
   <script>
     import { cabinet } from '../../scripts/play.js';
-    cabinet(document.querySelector('.cabinet'));
+    import * as brand from '../../scripts/brand.js';
+    const me = cabinet(document.querySelector('.cabinet')!);
+    brand.onChange(() => me.dress(brand.look()));
+    brand.wake();
   </script>
 </Base>
