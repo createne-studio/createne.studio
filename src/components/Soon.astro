@@ -1,0 +1,21 @@
+---
+// The two things we don't have samples for yet. A browser and a phone, both already moving.
+import '../styles/soon.css';
+import { soon } from '../data/site.js';
+---
+<div class="soon">
+  {soon.map((s) => (
+    <article class={`on-${s.id}`}>
+      <div class="art" aria-hidden="true">
+        {s.id === 'websites' ? (
+          <div class="win"><p><i></i><i></i><i></i><b>yourbrand.com</b></p><div class="page"><div class="roll">
+            {[0, 1].map(() => <><div class="s1"><b>hello.</b><img src="/gallery/cast/kucing.webp" alt="" width="250" height="250" loading="lazy" /></div><div class="s2"><i></i><i></i><i></i></div><div class="s3"><img src="/gallery/cast/durian.webp" alt="" width="250" height="250" loading="lazy" /><b>touch me.</b></div><div class="s4"><b>ok bye.</b></div></>)}
+          </div></div><svg class="arrow" viewBox="0 0 24 24"><path d="M5 3l14 8-6.4 1.6L9.4 19z" fill="#fff" stroke="#000" stroke-width="1.8" stroke-linejoin="round" /></svg></div>
+        ) : (
+          <div class="reel"><div class="lines"></div><img class="fly" src="/gallery/cast/teh.webp" alt="" width="250" height="250" loading="lazy" /><b class="cap"><span>pull it</span><span>higher</span><span>HIGHER</span><span>oh no</span></b><p class="bar"><i></i></p><p class="time mono">rec</p></div>
+        )}
+      </div>
+      <div class="blurb"><p class="pill">upcoming</p><h2>{s.label}.</h2><p>{s.line}</p><p><a class="btn" href={`/contact/?want=${s.id}`}>{s.ask}</a></p></div>
+    </article>
+  ))}
+</div>

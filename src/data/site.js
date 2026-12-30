@@ -12,4 +12,9 @@ export const nav = [
   { href: '/services/3d-product-viewers/', label: '3d' },
   { href: '/services/campaign-sites/', label: 'campaign sites' },
 ];
+// Not on sale as finished samples yet. Take a line out of here the day its first sample goes live.
+export const soon = [
+  { id: 'websites', label: 'websites', line: 'whole sites, made with the same silliness. the first samples are in the oven.', ask: 'ask about a website' },
+  { id: 'video', label: 'ads and video', line: 'short films that make a thumb stop. the first ones are in the oven too, on a different shelf.', ask: 'ask about a video' },
+];
 export const cta = { href: '/contact/', label: 'start a brief' };

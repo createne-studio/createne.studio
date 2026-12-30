@@ -1,6 +1,6 @@
 // The questions on /contact/, and how the answers turn into a message.
 export const questions = [
-  { id: 'want', ask: 'what do you want?', options: [['a game', 'a game'], ['3d', 'something in 3d'], ['a campaign site', 'a campaign site'], ['not sure yet', 'something, but we\'re not sure what yet']] },
+  { id: 'want', ask: 'what do you want?', options: [['a game', 'a game'], ['3d', 'something in 3d'], ['a campaign site', 'a campaign site'], ['a website', 'a website'], ['an ad or a video', 'an ad or a video'], ['not sure yet', 'something, but we\'re not sure what yet']] },
   { id: 'for', ask: "what's it for?", options: [['a launch', 'a launch'], ['raya', 'hari raya'], ['chinese new year', 'chinese new year'], ['deepavali', 'deepavali'], ['an event', 'an event'], ['our shops', 'getting people into our shops'], ['just for fun', 'no reason except that it\'s fun']] },
   { id: 'then', ask: 'and after they play with it?', options: [['visit a shop', 'visit a shop'], ['buy online', 'buy online'], ['sign up', 'sign up'], ['tell a friend', 'tell a friend'], ['remember us', 'remember us']], many: true },
 ];
@@ -23,4 +23,4 @@ export function write(a) {
   if (a.link) out.push(`here's one of your games with our brand in it: ${a.link}`, '');
   out.push(a.name?.trim() || '(your name)'); return out.join('\n');
 }
-export const subject = (a) => `${a.want && a.want !== 'not sure yet' ? { 'a game': 'a game', '3d': 'something in 3d', 'a campaign site': 'a campaign site' }[a.want] : 'an idea'}${a.brand?.trim() ? ` for ${a.brand.trim()}` : ''}`;
+export const subject = (a) => `${a.want && a.want !== 'not sure yet' ? { 'a game': 'a game', '3d': 'something in 3d', 'a campaign site': 'a campaign site', 'a website': 'a website', 'an ad or a video': 'an ad or a video' }[a.want] : 'an idea'}${a.brand?.trim() ? ` for ${a.brand.trim()}` : ''}`;

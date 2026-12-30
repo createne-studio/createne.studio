@@ -8,7 +8,7 @@ const brand = (n, c) => `#n=${encodeURIComponent(n)}&c=${c}`, wait = (ms) => pag
 const arcade = (id) => ['/arcade/', `[data-live=${id}]`], toy = (id, play) => ['/services/campaign-sites/', '.site canvas', async () => { await page.evaluate((v) => { const r = document.querySelector(`[value=${v}]`); r.checked = true; r.dispatchEvent(new Event('change')); }, id); }, play];
 const lamps = async () => { await page.mouse.move(640, 440); await page.mouse.down(); await page.mouse.move(1190, 440, { steps: 40 }); await page.mouse.up(); await wait(900); };
 const pages = [
-  ['gallery', 'campaigns you can play.', 'claw'], ['gallery-claw', 'win something.', 'claw'], ['gallery-bunga-api', 'write your raya wish.', 'bunga-api'], ['gallery-roti', 'how wide before it tears?', 'roti'], ['gallery-batik', 'draw your own batik.', 'batik'],
+  ['gallery', 'campaigns you can play.', 'claw'], ['gallery-claw', 'win something.', 'claw'], ['gallery-bunga-api', 'write your raya wish.', 'bunga-api'], ['gallery-buka', 'rip it open.', 'buka'], ['gallery-roti', 'how wide before it tears?', 'roti'], ['gallery-batik', 'draw your own batik.', 'batik'],
   ['home', 'we make brands playable.', '#baf300', ...arcade('tangkap')], ['arcade', 'three games. one thumb.', '#fff', ...arcade('chope')],
   ['play-tangkap', 'can you catch more than a bot?', '#ffb3d0', ...arcade('tangkap')], ['play-tarik', 'how high can you pull a teh tarik?', '#ffc21a', ...arcade('tarik')], ['play-chope', 'chope it before the aunties do.', '#aee4cd', ...arcade('chope')],
   ['your-brand', 'your brand, playable in ten seconds.', '#fff', '/your-brand/' + brand('nenek gym', 'd6186f'), '#booth'],
@@ -34,15 +34,15 @@ const pages = [
 ];
 for (const [slug, title, ground, path, pick, prep, play] of pages) {
   if (only && !only.includes(slug)) continue;
-  if (slug === 'home') { // the front page is its own best picture: caught halfway through a bite
+  if (slug === 'home') { // the front page is its own best picture: in our own green, before it has eaten anything
     await page.goto(`${base}/`, { waitUntil: 'networkidle' }); await page.addStyleTag({ content: '.top, .dock, .hud { display: none !important; } main { padding: 0 !important; } .hero { height: 630px !important; border-radius: 0 !important; } .pitch { top: 54px !important; }' }); await page.evaluate(() => dispatchEvent(new Event('resize'))); await wait(5200);
-    await page.evaluate(() => document.querySelector('[data-cart="1"]').click()); await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--main') === '#d6186f'); await wait(+(process.env.WAVE || 700)); await page.screenshot({ path: 'public/share/home.jpg', type: 'jpeg', quality: 84, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log('home'); continue;
+    await page.evaluate(() => { document.querySelector('.hero h1').innerHTML = '<span>we make cool stuff.</span>'; }); await page.addStyleTag({ content: '.pitch, .pitch * { color: #000 !important; transition: none !important; }' }); await wait(+(process.env.WAVE || 500)); await page.screenshot({ path: 'public/share/home.jpg', type: 'jpeg', quality: 84, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log('home'); continue;
   }
   if (slug.startsWith('gallery')) { // the still from scripts/posters.mjs, with the question on top
     await page.goto(`${base}/gallery/`, { waitUntil: 'load' }); await page.evaluate(async ({ title, id }) => {
       const card = document.createElement('div'), img = new Image(), logo = document.querySelector('.top .home svg').cloneNode(true), text = document.createElement('p'), light = id === 'batik'; img.src = `/gallery/${id}-wide.jpg`; await img.decode();
       card.style.cssText = `position:fixed;inset:0;width:1200px;height:630px;z-index:2147483600;overflow:hidden;color:${light ? '#1a1246' : '#fff'};background:#000`; img.style.cssText = `position:absolute;width:1200px;height:auto;top:${light ? -10 : -20}px;left:${light ? 340 : 240}px;transform:scale(${light ? 1.05 : 1})`;
-      const shade = document.createElement('div'); shade.style.cssText = `position:absolute;inset:0;background:linear-gradient(90deg, ${{ claw: '#2a0716', 'bunga-api': '#0b0a2c', roti: '#0a0820', batik: '#f1b7b4' }[id]} 24%, transparent 62%)`;
+      const shade = document.createElement('div'); shade.style.cssText = `position:absolute;inset:0;background:linear-gradient(90deg, ${{ claw: '#2a0716', 'bunga-api': '#0b0a2c', buka: '#2b0a1e', roti: '#0a0820', batik: '#f1b7b4' }[id]} 24%, transparent 62%)`;
       text.textContent = title; text.style.cssText = 'position:absolute;left:52px;bottom:44px;margin:0;width:560px;font:700 98px/.88 "Gabarito Variable";letter-spacing:-.055em;text-wrap:balance'; logo.style.cssText = 'position:absolute;left:52px;top:46px;width:230px;height:auto'; card.append(img, shade, text, logo); document.documentElement.append(card);
     }, { title, id: ground }); await wait(500); await page.screenshot({ path: `public/share/${slug}.jpg`, type: 'jpeg', quality: 82, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log(slug); continue;
   }

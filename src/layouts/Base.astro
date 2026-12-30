@@ -6,7 +6,7 @@ import '@fontsource/silkscreen/latin-400.css';
 import '../styles/base.css';
 import Logo from '../components/Logo.astro';
 import BigC from '../components/BigC.astro';
-import { nav, cta, EMAIL, GITHUB } from '../data/site.js';
+import { nav, soon, cta, EMAIL, GITHUB } from '../data/site.js';
 
 interface Props { title: string; description: string; bare?: boolean; color?: string; trail?: [string, string][]; ld?: object[]; hidden?: boolean }
 const { title, description, bare = false, color = '#000000', trail = [], ld = [], hidden = false } = Astro.props;
@@ -14,7 +14,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 const here = Astro.url.pathname;
 // Each page has its own picture, made by scripts/share.mjs: /play/chope/ uses /share/play-chope.jpg
 const picture = new URL(`/share/${here.split('/').filter(Boolean).join('-') || 'home'}.jpg`, Astro.site);
-const site = Astro.site!.origin, studio = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'createne', url: `${site}/`, logo: `${site}/icon-512.png`, email: EMAIL, description: 'A one-person studio in Malaysia that makes branded games, 3D product viewers and campaign sites.', areaServed: ['Malaysia', 'Singapore'], sameAs: [GITHUB] };
+const site = Astro.site!.origin, studio = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'createne', url: `${site}/`, logo: `${site}/icon-512.png`, email: EMAIL, slogan: 'we make cool stuff', description: 'We make cool stuff. A one-person studio in Malaysia that makes branded games, 3D product viewers and campaign sites, with websites, ads and video up next.', areaServed: ['Malaysia', 'Singapore'], sameAs: [GITHUB] };
 const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(trail.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['createne', '/'], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })) }] : [])] };
 ---
 <!doctype html>
@@ -49,7 +49,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(
       <a class="btn go" href={cta.href}>{cta.label}</a>
       <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><BigC /></button>
       <div id="menu" popover>
-        <nav aria-label="Menu">{[...nav, cta].map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <nav aria-label="Menu">{nav.map((n) => <a href={n.href}>{n.label}</a>)}{soon.map((n) => <a class="later" href="/#soon">{n.label} <small>upcoming</small></a>)}<a href={cta.href}>{cta.label}</a></nav>
         <button type="button" popovertarget="menu" popovertargetaction="hide" class="btn">close</button>
       </div>
     </header>
@@ -61,6 +61,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(
       <div class="small-end"><p>it's just me in malaysia, but "we" sounds better on a logo.</p>
       <nav aria-label="Footer">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        {soon.map((n) => <a href="/#soon">{n.label} (upcoming)</a>)}
         {notes.length > 0 && <a href="/notes/">build notes</a>}
         <a href="/tub/">the tub</a>
         <a href="/open-source/">open source</a>

@@ -27,7 +27,7 @@ form.addEventListener('submit', (e) => e.preventDefault());
 $('#copy').addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(message.textContent); b.textContent = 'copied'; } catch { getSelection().selectAllChildren(message); b.textContent = 'selected, now copy'; } setTimeout(() => { b.textContent = 'copy it'; }, 1800); });
 
 // Arrived from a service page: start with that answer
-const want = { games: 'a game', viewers: '3d', sites: 'a campaign site' }[new URLSearchParams(location.search).get('want')]; if (want) form.querySelector(`[name=want][value="${want}"]`).checked = true;
+const want = { games: 'a game', viewers: '3d', sites: 'a campaign site', websites: 'a website', video: 'an ad or a video' }[new URLSearchParams(location.search).get('want')]; if (want) form.querySelector(`[name=want][value="${want}"]`).checked = true;
 form.elements.when.min = today();
 if (await brand.wake() && brand.get().mine && brand.get().name) { $('#has-brand').hidden = false; $('#has-brand b').textContent = brand.get().name; form.elements.brand.value ||= brand.get().name; } else form.elements.link.checked = false;
 update();
