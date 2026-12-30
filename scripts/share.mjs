@@ -9,7 +9,7 @@ const arcade = (id) => ['/arcade/', `[data-live=${id}]`], toy = (id, play) => ['
 const lamps = async () => { await page.mouse.move(640, 440); await page.mouse.down(); await page.mouse.move(1190, 440, { steps: 40 }); await page.mouse.up(); await wait(900); };
 const pages = [
   ['gallery', 'campaigns you can play.', 'claw'], ['gallery-claw', 'win something.', 'claw'], ['gallery-bunga-api', 'write your raya wish.', 'bunga-api'], ['gallery-buka', 'rip it open.', 'buka'], ['gallery-roti', 'how wide before it tears?', 'roti'], ['gallery-batik', 'draw your own batik.', 'batik'],
-  ['home', 'we make brands playable.', '#baf300', ...arcade('tangkap')], ['arcade', 'three games. one thumb.', '#fff', ...arcade('chope')],
+  ['home', 'we create cool stuff.', '#baf300', ...arcade('tangkap')], ['arcade', 'three games. one thumb.', '#fff', ...arcade('chope')],
   ['play-tangkap', 'can you catch more than a bot?', '#ffb3d0', ...arcade('tangkap')], ['play-tarik', 'how high can you pull a teh tarik?', '#ffc21a', ...arcade('tarik')], ['play-chope', 'chope it before the aunties do.', '#aee4cd', ...arcade('chope')],
   ['your-brand', 'your brand, playable in ten seconds.', '#fff', '/your-brand/' + brand('nenek gym', 'd6186f'), '#booth'],
   ['tub', 'the tub.', '#baf300', '/tub/', '.stage', () => wait(2500)],
@@ -36,7 +36,7 @@ for (const [slug, title, ground, path, pick, prep, play] of pages) {
   if (only && !only.includes(slug)) continue;
   if (slug === 'home') { // the front page is its own best picture: in our own green, before it has eaten anything
     await page.goto(`${base}/`, { waitUntil: 'networkidle' }); await page.addStyleTag({ content: '.top, .dock, .hud { display: none !important; } main { padding: 0 !important; } .hero { height: 630px !important; border-radius: 0 !important; } .pitch { top: 54px !important; }' }); await page.evaluate(() => dispatchEvent(new Event('resize'))); await wait(5200);
-    await page.evaluate(() => { document.querySelector('.hero h1').innerHTML = '<span>we make cool stuff.</span>'; }); await page.addStyleTag({ content: '.pitch, .pitch * { color: #000 !important; transition: none !important; }' }); await wait(+(process.env.WAVE || 500)); await page.screenshot({ path: 'public/share/home.jpg', type: 'jpeg', quality: 84, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log('home'); continue;
+    await page.addStyleTag({ content: '.pitch, .pitch * { color: #000 !important; transition: none !important; }' }); await wait(+(process.env.WAVE || 500)); await page.screenshot({ path: 'public/share/home.jpg', type: 'jpeg', quality: 84, clip: { x: 0, y: 0, width: 1200, height: 630 } }); console.log('home'); continue;
   }
   if (slug.startsWith('gallery')) { // the still from scripts/posters.mjs, with the question on top
     await page.goto(`${base}/gallery/`, { waitUntil: 'load' }); await page.evaluate(async ({ title, id }) => {

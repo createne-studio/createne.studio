@@ -1,6 +1,6 @@
 # createne.studio
 
-The website of createne, a one-person studio that makes brands playable. Built with [Astro](https://astro.build). It comes out as plain files, with no server and nothing loaded from anyone else.
+The website of createne, a one-person studio that creates cool stuff. Built with [Astro](https://astro.build). It comes out as plain files, with no server and nothing loaded from anyone else.
 
 ```
 npm install

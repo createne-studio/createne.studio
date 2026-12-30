@@ -11,7 +11,7 @@ test('every page has its own title and description, at a length that isn\'t cut 
   for (const { f, html } of real) { const t = get(html, /<title>([^<]*)</), d = get(html, /name="description" content="([^"]*)"/); assert.ok(t && t.length <= 75, `${f} title ${t?.length}`); assert.ok(d && d.length >= 70 && d.length <= 170, `${f} description ${d?.length}`); assert.ok(!titles.has(t) && !abouts.has(d), f); titles.add(t); abouts.add(d); }
 });
 test('every page has one h1, a share picture that exists, and readable structured data', () => {
-  for (const { f, html } of real) { assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, f); const pic = get(html, /og:image" content="https:\/\/createne\.studio([^"]*)"/); assert.ok(existsSync(join(DIST, pic)), `${f} ${pic}`); assert.ok(JSON.parse(get(html, /ld\+json">(.*?)<\/script>/s))['@graph'].length, f); }
+  for (const { f, html } of real) { assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, f); const pic = get(html, /og:image" content="https:\/\/createne\.studio([^"?]*)[^"]*"/); assert.ok(existsSync(join(DIST, pic)), `${f} ${pic}`); assert.ok(JSON.parse(get(html, /ld\+json">(.*?)<\/script>/s))['@graph'].length, f); }
 });
 test('every link inside the site goes somewhere', () => {
   for (const { f, html } of pages) for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) { const [path, hash] = link.split('#'), clean = path.split('?')[0], file = join(DIST, clean.endsWith('/') ? `${clean}index.html` : clean); assert.ok(existsSync(file) && statSync(file).isFile(), `${f} -> ${link}`); if (hash) assert.ok(readFileSync(file, 'utf8').includes(`id="${hash}"`), `${f} -> ${link}`); }
