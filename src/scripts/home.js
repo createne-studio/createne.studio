@@ -6,7 +6,6 @@ import * as brand from './brand.js';
 import { plug as colour } from './plugged.js';
 import { tub } from './tub.js';
 import { stand } from './stand.js';
-import { toybox } from './toybox.js';
 import { wall } from './wall.js';
 import { loadFont, wallGame } from './dots.js';
 import { beep, clamp, makeLook, mix, onTop, setLoud, wakeSound } from '../games/kit.js';
@@ -75,7 +74,6 @@ new IntersectionObserver((all, me) => {
   if (!all[0].isIntersecting) return; me.disconnect(); const button = $('#tab');
   stand($('#can'), { shift: wide() ? 0.17 : 0 }).then((c) => { can = c; wear(); button.addEventListener('click', () => { button.textContent = can.toggle() ? 'close it again' : 'open the can'; }); }).catch((why) => { console.warn('3d is off:', why.message); const flat = tub($('#can')); can = { dress: (l) => flat.dress(l) }; wear(); button.hidden = true; });
 }, { rootMargin: '600px' }).observe(shown); wear();
-toybox($('#toy'), () => { $('#lit').textContent = 'all seven. on a real page, this is where the voucher goes.'; }).open('raya');
 
 /* Start: a dark room, then the first bite ------------------------------------ */
 $('#another').addEventListener('click', () => make());

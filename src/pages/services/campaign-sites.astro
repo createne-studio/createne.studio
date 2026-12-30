@@ -5,6 +5,7 @@ import ServiceRest from '../../components/ServiceRest.astro';
 import { service, about } from '../../data/services.js';
 import { dates } from '../../data/calendar.js';
 const s = service('sites');
+import Gal from '../../components/Gal.astro';
 ---
 <Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
   <section class="lead opening">
@@ -20,6 +21,7 @@ const s = service('sites');
       <div class="won" role="status" hidden><b id="wonhead"></b><p>they did something, so now they get something. your voucher goes here, then the way to your shop.</p><p class="btns"><button class="btn" id="keep" type="button" hidden>save my kolam</button><button class="btn quiet" id="again" type="button">start again</button></p></div>
     </div>
   </div>
+  <Gal ids={['bunga-api', 'batik']}><h2>the big ones.</h2><p class="lede">whole pages, made for the family group chat. both are ours, both are finished, both are waiting for a name.</p><p class="btns"><a class="btn volt" href="/gallery/">open the gallery</a></p></Gal>
   <section class="jobs section">
     <h2>when not to make one.</h2>
     <dl>

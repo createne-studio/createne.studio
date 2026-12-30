@@ -14,6 +14,7 @@ import Cart from '../components/Cart.astro';
 import { EMAIL } from '../data/site.js';
 import { PRETEND } from '../data/pretend.js';
 import { onTop } from '../games/kit.js';
+import Gal from '../components/Gal.astro';
 ---
 <Base title="createne: we make brands playable" description="A one-person studio in Malaysia making games, 3D products and campaign sites that people actually play with. For brands and agencies in Malaysia and Singapore.">
   <!-- The wall isn't a video. It's a real game on a few thousand tiles, and it's yours as soon as you move. -->
@@ -36,6 +37,7 @@ import { onTop } from '../games/kit.js';
     </div>
   </section>
 
+  <Gal ids={['claw', 'bunga-api', 'roti', 'batik']}><h2>four new ones, still warm.</h2><p class="lede">a claw machine, a raya night, flying roti, and a batik you draw yourself. type your brand once and it's on all of them.</p><p class="btns"><a class="btn volt" href="/gallery/">open the gallery</a></p></Gal>
   <section class="games section opening" id="play">
     <h2>three games. your name on all of them.</h2>
     <p class="lede">type a brand, pick a colour, drop in a logo. every screen on this page changes.</p>
@@ -46,10 +48,6 @@ import { onTop } from '../games/kit.js';
   <section class="slab slot" id="three">
     <canvas id="can" tabindex="0" role="img" aria-label="A drinks can in 3D, wearing the brand you picked. Drag it, or use the arrow keys, to turn it."></canvas>
     <div class="pitch-in"><h2>3d you can pick up.</h2><p class="lede">that label was printed by your browser a moment ago. turn it. open it.</p><p class="btns"><button class="btn" id="tab" type="button">open the can</button><a class="btn quiet" href="/services/3d-product-viewers/">3d product viewers</a></p></div>
-  </section>
-  <section class="slab night slot" id="sites">
-    <canvas id="toy" role="img" aria-label="Seven oil lamps at dusk. Run your finger along them to light them."></canvas>
-    <div class="pitch-in"><h2>pages with something to do.</h2><p class="lede" id="lit" role="status">run your finger along the lamps. it's a raya page. there are three more, for other days.</p><p class="btns"><a class="btn quiet" href="/services/campaign-sites/">campaign sites</a></p></div>
   </section>
   <a class="tubrow slot" href="/tub/"><img src="/tub.webp" width="640" height="640" alt="" loading="lazy" /><span><b>we launched an empty tub.</b> it isn't a real product. it has nine scenes, four flavours and nothing inside.</span></a>
 

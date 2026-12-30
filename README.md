@@ -31,6 +31,9 @@ npm run check      # after a build: titles, links, share pictures, sitemap
 | `src/guides/` | the guides, as Markdown |
 | `packages/` | the open source pieces. The site uses these exact files |
 | `scripts/share.mjs` | makes the pictures people see when a page is shared |
+| `scripts/posters.mjs` | makes the still picture behind every gallery piece |
+| `src/gallery/` | the 3D pieces: `claw`, `bunga`, `roti`, `batik`, and `stage.js`, which runs them |
+| `src/data/gallery.js` | the gallery's order and words |
 
 ## Rules this site keeps
 
