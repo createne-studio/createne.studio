@@ -38,7 +38,7 @@ function plain(canvas, { size, draw, color }) {
   const c = canvas.getContext('2d'); if (!c) return null; let cols = 0, rows = 0, cell = size, W = 0, H = 0, seen = false, last = 0; canvas.classList.add('plain');
   const me = {
     plain: true, get cols() { return cols; }, get rows() { return rows; }, get cell() { return cell; }, color, was: color, front: 1e4, slot: [0.7, 0.45], ptr: [-999, -999], time: 0, ring() {}, frame,
-    flood(next, point, then) { me.due?.(); me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; if (then) { me.far = Math.hypot(point[0] - me.slot[0] * W, point[1] - me.slot[1] * H) / cell; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; } frame(0); if (calm) me.due?.(); },
+    flood(next, point, then) { me.due?.(); me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; if (then) { me.far = Math.hypot(point[0] - me.slot[0] * canvas.clientWidth, point[1] - me.slot[1] * canvas.clientHeight) / cell; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; } frame(0); if (calm) me.due?.(); },
   };
   function frame(dt) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; cols = Math.max(12, Math.round(w / size)); cell = w / cols; rows = Math.ceil(h / cell); canvas.width = cols; canvas.height = rows; canvas.parentElement.style.setProperty('--cell', `${cell}px`); }
@@ -71,7 +71,7 @@ export function wall(canvas, { size = 15, draw, color = '#0c0c0c' }) {
     // Pour a new colour out of the slot. `then` runs when the wave reaches a point (in pixels)
     flood(next, point, then) {
       me.due?.(); me.was = me.color; me.color = next; me.front = calm ? 1e4 : 0; if (calm) frame(0); if (!then) return;
-      const far = Math.hypot(point[0] - me.slot[0] * W, point[1] - me.slot[1] * H) / cell; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; me.far = far; if (calm) me.due();
+      const far = Math.hypot(point[0] - me.slot[0] * canvas.clientWidth, point[1] - me.slot[1] * canvas.clientHeight) / cell + 6; const late = setTimeout(() => me.due?.(), 2600); me.due = () => { clearTimeout(late); me.due = null; then(); }; me.far = far; if (calm) me.due();
     },
     frame,
   };
