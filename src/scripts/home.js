@@ -33,10 +33,10 @@ function lay() {
 addEventListener('resize', lay); document.fonts?.ready.then(lay);
 function light(b) { // the room takes the colour
   colour(b.color); hero.classList.add('lit'); $('meta[name=theme-color]').content = '#000000';
-  const say = () => { hero.style.setProperty('--say', onTop(b.color)); headline(b.color === VOLT.color && b.name === VOLT.name ? 'brands' : b.name || 'brands'); };
+  const say = () => { hero.style.setProperty('--say', onTop(b.color)); headline(b.color === VOLT.color && b.name === VOLT.name ? 'cool' : b.name || 'cool'); };
   if (!tiles) return say(); const h = hero.getBoundingClientRect(), r = who.getBoundingClientRect(); tiles.slot = eyes ? eyes.mouth() : spot(hub); tiles.flood(b.color, [r.left - h.left + r.width * 0.6, r.top - h.top + r.height / 2], say); // the words change when the wave gets to them
 }
-// "we make brands playable" turns into "we make nenek gym playable", one letter at a time
+// "we create cool stuff" turns into "we create nenek gym stuff", one letter at a time
 const who = $('.who'), JUNK = 'abcdefghikmnoprstuvwxyz'; let flip = 0;
 function headline(text) {
   const id = ++flip, t0 = performance.now(); who.dataset.name = text; if (calm) { who.textContent = text; return fit(); }

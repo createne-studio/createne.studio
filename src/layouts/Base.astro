@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { notes } from '../data/notes.js';
 import '@fontsource-variable/gabarito';
 import '@fontsource-variable/martian-mono';
@@ -13,8 +15,10 @@ const { title, description, bare = false, color = '#000000', trail = [], ld = []
 const url = new URL(Astro.url.pathname, Astro.site);
 const here = Astro.url.pathname;
 // Each page has its own picture, made by scripts/share.mjs: /play/chope/ uses /share/play-chope.jpg
-const picture = new URL(`/share/${here.split('/').filter(Boolean).join('-') || 'home'}.jpg`, Astro.site);
-const site = Astro.site!.origin, studio = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'createne', url: `${site}/`, logo: `${site}/icon-512.png`, email: EMAIL, slogan: 'we make cool stuff', description: 'We make cool stuff. A one-person studio in Malaysia that makes branded games, 3D product viewers and campaign sites, with websites, ads and video up next.', areaServed: ['Malaysia', 'Singapore'], sameAs: [GITHUB] };
+// The tag at the end changes when the picture does, otherwise chat apps keep showing the old one.
+const shot = `share/${here.split('/').filter(Boolean).join('-') || 'home'}.jpg`, file = `public/${shot}`;
+const picture = new URL(`/${shot}${existsSync(file) ? `?v=${createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 8)}` : ''}`, Astro.site);
+const site = Astro.site!.origin, studio = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'createne', url: `${site}/`, logo: `${site}/icon-512.png`, email: EMAIL, slogan: 'we create cool stuff', description: 'We create cool stuff. A one-person studio in Malaysia that makes branded games, 3D product viewers and campaign sites, with websites, ads and video up next.', areaServed: ['Malaysia', 'Singapore'], sameAs: [GITHUB] };
 const graph = { '@context': 'https://schema.org', '@graph': [studio, ...ld, ...(trail.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['createne', '/'], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })) }] : [])] };
 ---
 <!doctype html>
