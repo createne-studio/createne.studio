@@ -1,0 +1,41 @@
+---
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/shrikhand/latin.css';
+import '@fontsource/bowlby-one/latin.css';
+import '../../styles/piece.css';
+import '../../styles/feed.css';
+import Base from '../../layouts/Base.astro';
+import Wardrobe from '../../components/Wardrobe.astro';
+import { pieces } from '../../data/gallery.js';
+const href = (p: any) => p.at ?? `/gallery/${p.id}/`;
+const ld = [{ '@type': 'CollectionPage', name: 'The gallery', url: 'https://createne.studio/gallery/', hasPart: pieces.map((p) => ({ '@type': 'CreativeWork', name: p.name, description: p.what, url: `https://createne.studio${href(p)}` })) }];
+---
+<Base title="Gallery: playable campaigns you can try | createne" description="A claw machine, a Raya night, flying roti, a batik you draw yourself. Scroll, play, then put your own brand on every one of them." trail={[['gallery', '/gallery/']]} ld={ld}>
+  <div class="feed">
+    <h1 class="sr">the gallery: campaigns you can play</h1>
+    <div class="wear"><Wardrobe empty="your brand" /></div>
+    <nav class="pips" aria-label="Jump to a piece">{pieces.map((p) => <a href={`#${p.id}`} aria-label={p.name}><i style={`background:${p.bg === '#f6efe0' ? '#f0355e' : p.id === 'claw' ? '#ff2e63' : p.id === 'bunga-api' ? '#8a4dff' : p.id === 'roti' ? '#ffcf1f' : p.bg}`}></i></a>)}</nav>
+    {pieces.map((p, i) => (
+      <section class="clip" id={p.id} data-piece={p.id} data-exposure={p.exposure ?? 1} data-flat={p.at ? '' : undefined} data-light={p.ink === '#ffffff' ? undefined : ''} style={`--bg:${p.bg};--ink:${p.ink}`} aria-labelledby={`n-${p.id}`}>
+        <a class="screen" href={href(p)} tabindex="-1" aria-hidden="true">
+          {!p.at && <picture><source media="(min-aspect-ratio: 1/1)" srcset={`/gallery/${p.id}-wide.jpg`} /><img class="poster" src={`/gallery/${p.id}.jpg`} alt="" width="720" height="1440" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} /></picture>}
+        </a>
+        <div class="about">
+          <p class="for">for {p.for}</p>
+          <h2 id={`n-${p.id}`}>{p.name}</h2>
+          <p class="what">{p.what}</p>
+          <p class="acts"><a class="k main" href={href(p)}>{p.does}</a><button class="k send" type="button">send it</button></p>
+        </div>
+      </section>
+    ))}
+    <section class="clip last" id="yours">
+      <div class="about">
+        <h2>and number seven is yours.</h2>
+        <p class="what">pick one. we change the brand, the prize and the rules. or bring your own silly idea, those are the best ones.</p>
+        <p class="acts"><a class="btn" href="/contact/">start a brief</a><a class="btn quiet" href="/tub/">see the tub too</a></p>
+        <p class="small">everything here is our own idea, made to show what we can do. no real campaigns, no real clients.</p>
+      </div>
+    </section>
+  </div>
+  <script>import '../../scripts/feed.js';</script>
+</Base>

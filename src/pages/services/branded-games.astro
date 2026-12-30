@@ -7,6 +7,7 @@ import BrandBar from '../../components/BrandBar.astro';
 import ServiceRest from '../../components/ServiceRest.astro';
 import { service, about } from '../../data/services.js';
 const s = service('games');
+import Gal from '../../components/Gal.astro';
 ---
 <Base title={s.title} description={s.description} trail={[[s.name, s.href]]} ld={about(s)}>
   <section class="lead opening">
@@ -30,6 +31,7 @@ const s = service('games');
       <div><dt>keep a queue or a booth busy</dt><dd>very short rounds, big buttons, and today's best score on a screen.</dd></div>
     </dl>
   </section>
+  <Gal ids={['claw', 'roti']}><h2>or in full 3d.</h2><p class="lede">same idea, bigger show. a claw machine full of your prizes, or a roti that gets wider until it tears.</p><p class="btns"><a class="btn volt" href="/gallery/">open the gallery</a></p></Gal>
   <ServiceRest s={s} />
   <script>
     import * as brand from '../../scripts/brand.js';

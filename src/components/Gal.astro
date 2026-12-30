@@ -1,0 +1,10 @@
+---
+import '../styles/gal.css';
+import { pieces } from '../data/gallery.js';
+interface Props { ids: string[] }
+const { ids } = Astro.props, shown = ids.map((id) => pieces.find((p) => p.id === id)!);
+---
+<section class:list={['gal', { two: ids.length === 2 }]}>
+  <div class="galtop"><slot /></div>
+  <ul>{shown.map((p) => <li><a href={`/gallery/${p.id}/`}><img src={`/gallery/${p.id}-small.jpg`} alt="" width="480" height="720" loading="lazy" /><b>{p.name}</b><span>for {p.for}</span></a></li>)}</ul>
+</section>

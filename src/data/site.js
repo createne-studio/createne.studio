@@ -5,6 +5,7 @@ export const WHATSAPP = null;
 export const GITHUB = 'https://github.com/createne-studio';
 
 export const nav = [
+  { href: '/gallery/', label: 'gallery' },
   { href: '/arcade/', label: 'arcade' },
   { href: '/your-brand/', label: 'your brand' },
   { href: '/services/branded-games/', label: 'games' },

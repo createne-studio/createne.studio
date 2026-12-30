@@ -1,0 +1,11 @@
+---
+const { empty = 'your brand here' } = Astro.props;
+// The key that says "your brand here", and the little form behind it.
+---
+<button class="k mono" id="dress" type="button" aria-expanded="false" aria-controls="wardrobe"><i></i><span>{empty}</span></button>
+<form class="wardrobe" id="wardrobe" hidden>
+  <label><span>name</span><input type="text" id="w-name" maxlength="18" autocomplete="off" placeholder="your brand" /></label>
+  <label><span>colour</span><input type="color" id="w-color" value="#ff6a00" /></label>
+  <label class="k mono" for="w-logo">logo<input type="file" id="w-logo" accept="image/*" /></label>
+  <button class="k main" type="submit">wear it</button>
+</form>
