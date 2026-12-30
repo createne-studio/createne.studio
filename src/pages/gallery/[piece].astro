@@ -1,0 +1,35 @@
+---
+import '@fontsource/bagel-fat-one/latin.css';
+import '../../styles/piece.css';
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import { pieces } from '../../data/gallery.js';
+export const getStaticPaths = () => pieces.filter((p) => !p.old).map((p) => ({ params: { piece: p.id }, props: { p } }));
+const { p } = Astro.props;
+const ld = [{ '@type': 'CreativeWork', name: p.name, description: p.description, url: `https://createne.studio/gallery/${p.id}/`, image: `https://createne.studio/share/gallery-${p.id}.jpg`, inLanguage: 'en', creator: { '@type': 'Organization', name: 'createne' } }];
+---
+<Base title={`${p.title} | createne`} description={p.description} color={p.bg} bare trail={[['gallery', '/gallery/'], [p.name, `/gallery/${p.id}/`]]} ld={ld}>
+  <div class="piece" data-piece={p.id} data-exposure={p.exposure} data-keep={p.keep} data-state="idle" style={`--bg:${p.bg};--ink:${p.ink}`}>
+    <canvas class="live" tabindex="0" role="img" aria-label={p.description}></canvas>
+    <img class="poster" src={`/gallery/${p.id}.jpg`} alt="" width="900" height="1125" />
+    <div class="above">
+      <a class="k" href="/gallery/" aria-label="back to the gallery"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      <button class="k mono" id="dress" type="button" aria-expanded="false" aria-controls="wardrobe"><i></i><span>your brand here</span></button>
+      <button class="k" id="hush" type="button" aria-pressed="true" aria-label="sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor" /><path class="waves" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+    </div>
+    <form class="wardrobe" id="wardrobe" hidden>
+      <label><span>name</span><input type="text" id="w-name" maxlength="18" autocomplete="off" placeholder="your brand" /></label>
+      <label><span>colour</span><input type="color" id="w-color" value="#ff6a00" /></label>
+      <label class="k mono" for="w-logo">logo<input type="file" id="w-logo" accept="image/*" /></label>
+      <button class="k main" type="submit">wear it</button>
+    </form>
+    <div class="below">
+      <div class="say"><h1>{p.name}</h1><p class="hint" role="status">{p.line}</p></div>
+      <p class="score" hidden></p>
+      <p class="acts"><button class="k main" id="go" type="button" hidden></button><button class="k main" id="keep" type="button" hidden>keep it</button><button class="k" id="again" type="button" hidden>again</button></p>
+    </div>
+    <dialog class="kept" id="kept"><img alt="the picture you made" width="1080" height="1350" /><div><h2>yours.</h2><p>in a real campaign, this is where they post it, get the voucher, or join the list.</p><p class="acts"><button class="k main" id="share" type="button">share it</button><a class="k" id="save">save it</a><button class="k" id="close" type="button">back</button></p><p class="sell"><a href="/contact/?want=games">want this for your client? start a brief.</a></p></div></dialog>
+    <noscript><p class="nojs">this one needs javascript. <a href="/gallery/">see the others</a>.</p></noscript>
+  </div>
+  <script>import '../../scripts/piece.js';</script>
+</Base>
