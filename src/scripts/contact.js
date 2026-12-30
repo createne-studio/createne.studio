@@ -8,7 +8,7 @@ import * as brand from './brand.js';
 const $ = (q) => document.querySelector(q), form = $('.brief'), letter = $('.letter'), pile = heap(letter, $('.letter .things')), message = $('#message'), mail = $('#mail'), wa = $('#whatsapp');
 const given = new Set(), peek = $('.peek'); let n = 0, letterSeen = false;
 new IntersectionObserver(([e]) => { letterSeen = e.isIntersecting; update(); }, { rootMargin: '0px 0px -90px' }).observe(letter); peek.addEventListener('click', () => letter.scrollIntoView({ behavior: 'smooth' }));
-const read = () => { const f = new FormData(form), a = Object.fromEntries(f); a.then = f.getAll('then'); a.link = a.link && brand.get()?.mine ? brand.linkFor('/your-brand/').replace(location.origin, 'https://createne.studio') : null; return a; };
+const read = () => { const f = new FormData(form), a = Object.fromEntries(f); a.then = f.getAll('then'); a.link = a.link && brand.get()?.mine ? brand.linkFor('/your-brand/') : null; return a; };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 function update() {
